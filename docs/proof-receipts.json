@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "proofCommit": "d0b969001ca092cde3c2e4f71485909523686788",
+  "ciRun": 52343171230,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "auditCount": 14,
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "verification": "Exact proof commit: warning-fatal source and regression builds, standard-only named axioms and independent kernel replay. Hosted CI receipt is linked; this is not a claim about future heads.",
+  "entries": [
+    {
+      "name": "AgriLib.Nutrition.supply_mono",
+      "family": "Feasibility",
+      "summary": "Nonnegative nutrient yields make every nutrient total monotone in the basket.",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 43,
+      "sourceSHA256": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+    },
+    {
+      "name": "AgriLib.Nutrition.feasible_iff_fullStock",
+      "family": "Feasibility",
+      "summary": "An adequate divisible basket exists exactly when all usable stock covers every minimum requirement.",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 50,
+      "sourceSHA256": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+    },
+    {
+      "name": "AgriLib.Nutrition.infeasible_iff_shortage",
+      "family": "Feasibility",
+      "summary": "Physical infeasibility is equivalent to a strictly positive shortage in at least one nutrient.",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 60,
+      "sourceSHA256": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+    },
+    {
+      "name": "AgriLib.Nutrition.shortage_le_added",
+      "family": "Procurement",
+      "summary": "Every feasible addition of usable supply must cover each original nutrient shortage.",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 68,
+      "sourceSHA256": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+    },
+    {
+      "name": "AgriLib.Nutrition.repair_cost_certificate",
+      "family": "Procurement",
+      "summary": "A nutrient-yield-per-cost upper bound yields a lower bound on any feasible repair expenditure.",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 84,
+      "sourceSHA256": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.nonneg_yield",
+      "family": "Regression",
+      "summary": "The two-food example has nonnegative nutrient yields.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 30,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.nonneg_stock",
+      "family": "Regression",
+      "summary": "The two-food example has nonnegative initial stock.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 33,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.exact_shortage",
+      "family": "Regression",
+      "summary": "The initial supply of nutrient B is short by exactly one unit.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 36,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.impossible",
+      "family": "Regression",
+      "summary": "No basket is physically adequate with the initial stocks.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 39,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.repair",
+      "family": "Regression",
+      "summary": "The example's one-unit stock addition is nonnegative.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 43,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.repaired",
+      "family": "Regression",
+      "summary": "The example's added stock restores feasibility.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 46,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.yield_per_cost",
+      "family": "Regression",
+      "summary": "Every available food satisfies the example's quarter-unit yield-per-cost ceiling for nutrient B.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 53,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.every_repair_cost",
+      "family": "Regression",
+      "summary": "Any feasible stock repair costs at least four illustrative cost units.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 57,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    },
+    {
+      "name": "AgriLibTest.Nutrition.sharp",
+      "family": "Regression",
+      "summary": "The one-unit repair attains the cost floor of four exactly.",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 64,
+      "sourceSHA256": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f"
+    }
+  ]
+}

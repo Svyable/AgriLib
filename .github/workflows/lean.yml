@@ -3,7 +3,25 @@ name: Lean verification
 on:
   push:
     branches: [main]
+    paths:
+      - 'AgriLib.lean'
+      - 'AgriLib/**'
+      - 'AgriLibTest.lean'
+      - 'AgriLibTest/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean.yml'
   pull_request:
+    paths:
+      - 'AgriLib.lean'
+      - 'AgriLib/**'
+      - 'AgriLibTest.lean'
+      - 'AgriLibTest/**'
+      - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - '.github/workflows/lean.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,8 +43,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          lake exe cache get
-          lake build
+          mapfile -t imports < <(find AgriLib AgriLibTest -name '*.lean' -print0 |
+            xargs -0 sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' |
+            sort -u)
+          if ((${#imports[@]})); then
+            lake exe cache get "${imports[@]}"
+          fi
+          mapfile -t modules < <(find AgriLib AgriLibTest -name '*.lean' |
+            sed 's/\.lean$//; s|/|.|g' | sort)
+          lake build AgriLib AgriLibTest "${modules[@]}"
           lake env lean -DwarningAsError=true AgriLib/Nutrition.lean
           lake env lean -DwarningAsError=true AgriLibTest/Nutrition.lean
           cat > "$RUNNER_TEMP/Audit.lean" <<'AUDIT'

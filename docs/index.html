@@ -13,7 +13,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav shell">
     <a class="brand" href="./" aria-label="AgriLib home"><span class="mark" aria-hidden="true">✳</span>AgriLib<span class="version">v0.1</span></a>
-    <nav aria-label="Main navigation"><a href="#library">Library</a><a href="#explore">Explore</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
+    <nav aria-label="Main navigation"><a href="#library">Library</a><a href="#catalog">Catalog</a><a href="#explore">Explore</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section class="hero shell">
@@ -56,6 +56,18 @@
         <article class="card"><span class="tag">NUTRITION · PROCUREMENT</span><h3>Repair cost</h3><p>When each additional unit has a bounded nutrient yield per cost, every feasible repair must meet a certified expense floor.</p><code>repair_cost_certificate</code><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLibTest/Nutrition.lean">Read exact example ↗</a></article>
       </div>
     </section>
+    <section id="catalog" class="catalog shell">
+      <div class="section-heading"><p class="eyebrow">THEOREM CATALOG</p><h2>Find a checked declaration.</h2><p>Search current public source declarations and mathematical summaries. Filter by family. A source-only result is not a kernel certificate, and a pinned proof is verified only at its recorded head.</p></div>
+      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipt…</div>
+      <div class="catalog-controls">
+        <label for="theorem-search">Search the catalog<input type="search" id="theorem-search" placeholder="Try shortage, repair, feasibility…" autocomplete="off"></label>
+        <label for="theorem-family">Theorem family<select id="theorem-family"><option value="all">All families</option><option value="Feasibility">Feasibility</option><option value="Procurement">Procurement</option><option value="Regression">Checked regression</option></select></label>
+      </div>
+      <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+      <div id="catalog-results" class="catalog-results" aria-label="Theorem results"></div>
+      <noscript><p>JavaScript is needed to filter the catalog. <a href="catalog.json">View the complete source-backed manifest.</a></p></noscript>
+      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. A matched file is not a claim that the latest dependency environment has been reverified.</p>
+    </section>
     <section id="explore" class="explore">
       <div class="shell explore-grid">
         <div><p class="eyebrow">EXAMPLE CERTIFICATE</p><h2>When money is not<br>the only constraint.</h2><p>Two nutrients, two foods. Nutrient A is covered; nutrient B requires two units. Each missing unit of B costs four illustrative cost units to obtain. Move the usable-stock slider to see the shortage and repair expense.</p><div class="formula">shortage = max(0, 2 − stock)<br>minimum repair cost = 4 × shortage</div><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLibTest/Nutrition.lean">Open the actual checked regression ↗</a><p class="small">The Lean regression fixes stock at 1 and verifies the sharp repair cost of 4. The slider applies the same simple arithmetic; it is not a Lean runtime or dietary advice.</p></div>
@@ -65,6 +77,26 @@
           <div class="meter"><span id="meter-fill"></span><i></i></div><div class="meter-labels"><span>0</span><span>requirement 2</span><span>4</span></div>
           <div class="results" aria-live="polite"><div><span>Physical shortage</span><strong id="shortage">1</strong></div><div><span>Repair cost</span><strong id="cost">4</strong></div></div>
           <p id="verdict" class="verdict">Infeasible without added supply</p>
+          <div class="plot">
+            <div class="plot-header"><strong>Repair expenditure vs usable supply</strong><span>Exact model curve</span></div>
+            <svg viewBox="0 0 340 184" role="img" aria-labelledby="plot-title plot-desc">
+              <title id="plot-title">Repair cost decreases to zero at two stock units</title>
+              <desc id="plot-desc">Linear cost from eight at zero stock to zero at two stock units; stays at zero afterward. The marker updates with the slider.</desc>
+              <g stroke="#e1e9dd" stroke-width="1">
+                <path d="M42 28H316M42 64H316M42 100H316M42 136H316M42 28V136M110.5 28V136M179 28V136M247.5 28V136M316 28V136" fill="none"/>
+              </g>
+              <g fill="#627767" font-family="system-ui" font-size="10">
+                <text x="22" y="32">8</text><text x="22" y="86">4</text><text x="22" y="140">0</text>
+                <text x="39" y="153">0</text><text x="107" y="153">1</text><text x="176" y="153">2</text><text x="244" y="153">3</text><text x="313" y="153">4</text>
+                <text x="6" y="13">COST</text><text x="219" y="176">USABLE STOCK</text>
+              </g>
+              <path d="M42 28L179 136H316L42 136Z" fill="#d9ead1" opacity=".7"/>
+              <path d="M42 28L179 136H316" stroke="#28654e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path id="plot-guide" d="M110.5 82V136" stroke="#ba9545" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle id="plot-point" cx="110.5" cy="82" r="6" stroke="#fff" stroke-width="2" fill="#b88b36"/>
+              <text id="plot-label" x="122.5" y="74" font-family="system-ui" font-size="12" font-weight="700" fill="#75521b">4</text>
+            </svg>
+          </div>
         </div>
       </div>
     </section>
@@ -76,6 +108,22 @@
         <article><span class="phase">PLANNED</span><h3>Farm finance</h3><p>Liquidity, affordability and harvest-season constraints.</p></article>
         <article><span class="phase">PLANNED</span><h3>Distribution</h3><p>Transport, market access, and regional infrastructure.</p></article>
         <article><span class="phase">PLANNED</span><h3>Economic integration</h3><p>MathEconLib-compatible models once shared APIs are available.</p></article>
+      </div>
+    </section>
+    <section id="tasks" class="shell tasks section">
+      <div class="section-heading"><p class="eyebrow">CONTRIBUTION TASKS</p><h2>Find the next useful proof.</h2><p>Open project opportunities, not claimed or assigned work. Each has a specific mathematical acceptance gate.</p></div>
+      <div class="task-grid">
+        <article class="card"><span class="phase">OPEN · FIRST CONTRIBUTION</span><h3>Nutrient upper limits</h3><p>Show where the minimum-only full-stock criterion fails if upper nutrient requirements are imposed.</p><h4>Acceptance gate</h4><ul><li>Reuse the existing finite nutrient matrix.</li><li>Give an explicit Lean counterexample.</li><li>State the changed feasibility assumptions.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
+        <article class="card"><span class="phase">OPEN · FOUNDATIONS</span><h3>Seasonal stock conservation</h3><p>Model harvest inflows, withdrawals, and bounded spoilage over a finite time horizon.</p><h4>Acceptance gate</h4><ul><li>Prove a telescoping balance identity.</li><li>Verify nonnegative stocks and a boundary case.</li><li>Provide a reusable interface and regression.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
+        <article class="card"><span class="phase">OPEN · INTEGRATION</span><h3>Shared LP bridge</h3><p>Connect physical feasibility to an existing general optimization interface when the relevant dependency lands.</p><h4>Acceptance gate</h4><ul><li>Confirm a pinned public dependency.</li><li>Reuse its native constraints and certificate API.</li><li>Verify a compiling import client, without duplicating an LP solver.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
+      </div>
+      <div class="ecosystem"><div><p class="eyebrow">RELATED LIBRARIES</p><h3>Open mathematics, complementary domains.</h3><p>These repositories are related projects and potential integration partners, not current AgriLib dependencies. The starter imports Mathlib directly.</p></div>
+        <div class="ecosystem-links">
+          <a href="https://github.com/Svyable/WaveLib"><span>WaveLib</span><small>Wave mathematics · sister project ↗</small></a>
+          <a href="https://github.com/Svyable/EnergyLib"><span>EnergyLib</span><small>Energy systems · sister project ↗</small></a>
+          <a href="https://github.com/matheconlib/matheconlib"><span>MathEconLib</span><small>Economics · future adapter target ↗</small></a>
+          <a href="https://github.com/FormalChem/FormalChem"><span>FormalChem</span><small>Chemistry · potential future bridge ↗</small></a>
+        </div>
       </div>
     </section>
     <section id="contribute" class="contribute"><div class="shell contribute-grid"><div><p class="eyebrow">OPEN TO CONTRIBUTORS</p><h2>Help formalize a more resilient food system.</h2><p>Agronomists, engineers, economists and Lean contributors are welcome. Start with one precise theorem, name its assumptions, and prove a real example or a counterexample.</p><a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div><div class="terminal"><div><span></span><span></span><span></span> START HERE</div><pre><code>git clone https://github.com/Svyable/AgriLib.git

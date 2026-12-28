@@ -12,7 +12,94 @@
     const verdict = document.getElementById('verdict');
     verdict.textContent = deficit ? 'Infeasible without added supply' : 'Minimum requirements physically feasible';
     verdict.classList.toggle('ok', deficit === 0);
+    const x = 42 + 274 * supply / 4;
+    const y = 136 - 108 * (4 * deficit) / 8;
+    const guide = document.getElementById('plot-guide');
+    const point = document.getElementById('plot-point');
+    const label = document.getElementById('plot-label');
+    guide.setAttribute('d', 'M' + x + ' ' + y + 'V136');
+    point.setAttribute('cx', x);
+    point.setAttribute('cy', y);
+    label.setAttribute('x', supply > 3.4 ? x - 15 : x + 12);
+    label.setAttribute('y', Math.max(17, y - 8));
+    label.textContent = fmt(4 * deficit);
   }
   stock.addEventListener('input', update);
   update();
+})();
+
+/* Search exact declaration names and summaries from a pinned source inventory. */
+(async () => {
+  const receipt = document.getElementById('proof-receipt');
+  const query = document.getElementById('theorem-search');
+  const family = document.getElementById('theorem-family');
+  const results = document.getElementById('catalog-results');
+  const count = document.getElementById('catalog-count');
+  const repo = 'https://github.com/Svyable/AgriLib';
+  const make = (tag, value, cls) => {
+    const el = document.createElement(tag);
+    if (value !== undefined) el.textContent = value;
+    if (cls) el.className = cls;
+    return el;
+  };
+  try {
+    const response = await fetch('catalog.json');
+    if (!response.ok) throw new Error('catalog unavailable');
+    const data = await response.json();
+    receipt.replaceChildren();
+    const proof = data.proofReceipt;
+    const matched = data.entries.filter(e => e.status === 'pinned-proof').length;
+    receipt.append(make('strong', 'Pinned proof receipt'), make('code', proof.proofCommit.slice(0, 12)),
+      make('span', proof.auditCount + ' named standard-only audits · independent kernel replay'),
+      make('span', matched + ' matching source declarations · current inventory ' + data.inventoryCommit.slice(0, 12)));
+    for (const f of [...new Set(data.entries.map(e => e.family))]) {
+      if (![...family.options].some(o => o.value === f)) {
+        const option = make('option', f);
+        option.value = f;
+        family.append(option);
+      }
+    }
+    const ci = make('a', 'View exact CI ↗');
+    ci.setAttribute('aria-label','View exact Lean proof CI run on GitHub');
+    ci.href = repo + '/actions/runs/' + proof.ciRun;
+    receipt.append(ci);
+    const manifest = make('a', 'Source manifest ↗');
+    manifest.href = 'catalog.json';
+    receipt.append(manifest);
+    const show = () => {
+      const term = query.value.trim().toLowerCase();
+      const selected = family.value;
+      const matches = data.entries.filter(e =>
+        (selected === 'all' || e.family === selected) &&
+        (e.name + ' ' + e.summary + ' ' + e.family + ' ' + e.statementExcerpt + ' ' + e.status).toLowerCase().includes(term)
+      );
+      count.textContent = matches.length + ' of ' + data.entries.length + ' declarations';
+      results.replaceChildren();
+      if (!matches.length) {
+        results.append(make('p', 'No matching declarations. Try a different search or family.'));
+      }
+      for (const e of matches) {
+        const item = make('article', undefined, 'theorem');
+        const pinned = e.status === 'pinned-proof';
+        item.append(make('span', e.family.toUpperCase(), 'tag'), make('strong', e.name),
+          make('span', pinned ? 'PINNED PROOF · MATCHED SOURCE' : 'SOURCE ONLY · NOT VERIFIED',
+            'theorem-status ' + (pinned ? 'verified' : 'discovered')),
+          make('p', e.summary));
+        const link = make('a', pinned ? 'Pinned Lean source ↗' : 'Discovered source ↗');
+        link.href = repo + '/blob/' + e.sourceCommit + '/' + e.file + '#L' + e.line;
+        item.append(link);
+        results.append(item);
+      }
+    };
+    query.addEventListener('input', show);
+    query.addEventListener('keydown', event => { if (event.key === 'Escape') { query.value = ''; show(); } });
+    family.addEventListener('change', show);
+    show();
+  } catch (e) {
+    receipt.textContent = 'Catalog could not load. Open the source manifest directly.';
+    const link = make('a', ' Open manifest ↗');
+    link.href = 'catalog.json';
+    receipt.append(link);
+    count.textContent = 'Catalog unavailable';
+  }
 })();

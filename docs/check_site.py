@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: 0BSD
+"""Check local anchors/assets and validate that the source catalog is reachable in the site."""
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+class Site(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids = set()
+        self.refs = []
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, attrs["id"]
+            self.ids.add(attrs["id"])
+        for attr in ("href", "src"):
+            if attr in attrs:
+                self.refs.append(attrs[attr])
+site = Site()
+site.feed((ROOT / "index.html").read_text())
+for ref in site.refs:
+    if ref.startswith("#"):
+        assert ref[1:] in site.ids, ref
+    elif not ref.startswith("https://") and ref not in ("./", "catalog.json"):
+        assert (ROOT / ref).exists(), ref
+assert {"theorem-search", "theorem-family", "catalog-results", "proof-receipt",
+        "stock", "stock-value", "shortage", "cost", "verdict", "plot-point"} <= site.ids
+assert (ROOT / "proof-receipts.json").exists()
+assert (ROOT / "generate_catalog.py").exists()
+print(f"Site anchors, assets, and controls passed: {len(site.ids)} unique IDs.")
