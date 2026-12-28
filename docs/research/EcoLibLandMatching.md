@@ -1,6 +1,6 @@
 # EcoLib → AgriLib: least matching land, labor and capital
 
-**Status: held unverified candidate.** Do not infer Lean compilation or project approval from this branch. The shared executor currently has no usable Lean binary or Mathlib compiled cache; no additional heavyweight download or hosted CI was started. Source/test/audit and umbrella wiring are staged for focused verification once the designated shared cache is ready.
+**Status: source-inspected candidate; verification pending.** Do not infer Lean compilation or project approval from this branch. A normal native PR workflow runs the source/test, 25 named axiom checks and two independent target replays on the exact submitted head. Local executor recovery is deferred; no second cache fleet is launched.
 
 ## Provenance and scope
 
@@ -23,6 +23,6 @@ Exact Python Fraction sweep of 19,683 two-crop systems: all sole yields 1..3, mi
 - `lake build AgriLibTest.SoilCrops.LandMatching` on pinned 4.36.0/Mathlib, then direct `lake env lean -DwarningAsError=true` source/test and importing audit alone.
 - Re-run importing `docs/research/EcoLibLandMatchingAudit.lean` and inspect named declaration axioms (only propext, Classical.choice, Quot.sound allowed).
 - Sequential independent `lake env leanchecker --verbose AgriLib.SoilCrops.LandMatching` and `lake env leanchecker --verbose AgriLibTest.SoilCrops.LandMatching`.
-- Verify exact published blobs; update receipt only after observed gates, then consider one narrow draft PR and actual reviewer consent.
+- Verify exact published blobs and update the receipt only after observed gates. A draft PR is a verification and review surface; not a claim that the theorem is proved.
 
-AI-assisted candidate. No PR, merge, hosted CI, external outreach or verified-proof claim.
+AI-assisted candidate. No merge, external outreach, or verified-proof claim. Verification runs are reported only from their actual exact-head receipts.
