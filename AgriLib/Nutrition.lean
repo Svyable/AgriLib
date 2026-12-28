@@ -4,10 +4,12 @@ SPDX-License-Identifier: 0BSD
 Released under the Zero-Clause BSD license as described in LICENSE.
 Authors: Sven Hardy Benson
 -/
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Finite nutrition and usable food supplies
@@ -19,6 +21,8 @@ An upper bound on nutrient yield per unit of procurement expense gives a lower b
 expense required to repair that shortage. These are illustrative model results, not dietary
 advice. Shared meals, nutrient maxima, and storage losses need additional constraints.
 -/
+
+@[expose] public section
 
 namespace AgriLib.Nutrition
 

@@ -1,2 +1,4 @@
 -- SPDX-License-Identifier: 0BSD
-import AgriLib.Nutrition
+module
+
+public import AgriLib.Nutrition

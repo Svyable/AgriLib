@@ -4,13 +4,17 @@ SPDX-License-Identifier: 0BSD
 Released under the Zero-Clause BSD license as described in LICENSE.
 Authors: Sven Hardy Benson
 -/
-import AgriLib.Nutrition
-import Mathlib.LinearAlgebra.Matrix.Notation
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.FinCases
-import Mathlib.Tactic.NormNum
+module
+
+public import AgriLib.Nutrition
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum
 
 /-! Exact two-food illustration: a one-unit shortfall costs at least four to repair. -/
+
+@[expose] public section
 
 namespace AgriLibTest.Nutrition
 
