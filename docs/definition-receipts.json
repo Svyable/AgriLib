@@ -1,0 +1,1414 @@
+{
+  "schema": 1,
+  "proofCommit": "aa0e46ccc425b22b21a674badd3373e92141cc70",
+  "ciRun": 52349538078,
+  "ciJob": 161913324095,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "auditCount": 100,
+  "verification": "Exact source definitions compiled warning-fatal, each named definition axiom-audited, ten modules independently replayed; proposed follow-up theorem tasks remain open.",
+  "dependencySHA256": {
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "AgriLib/Nutrition.lean": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24"
+  },
+  "entries": [
+    {
+      "name": "AgriLib.SoilCrops.bulkDensity",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Dry soil mass divided by sampled core volume (kg/m³ if SI units are used).",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 31,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.porosity",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Pore volume fraction inferred from bulk and particle densities; the model requires positive particle density and compatible units.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 36,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.rootWaterCapacity",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Available root-zone water depth, from root depth and volumetric moisture fractions.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 40,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.organicMatterStock",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Soil organic matter mass for a uniform layer; area×depth×density gives dry mass.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 44,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientRemoval",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Total harvested nutrient mass summed over a finite set of distinct nutrient accounting categories.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 49,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientBalance",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Net nutrient mass in a modeled soil compartment after imports and exports.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 53,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.seedRequirement",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Seed count required to obtain a target stand given positive establishment probability; targetStand is plants per area.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 58,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.emergedPlants",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Expected established plants under multiplicative germination and conditional seedling survival fractions.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 63,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.growingDegreeDays",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Finite growing-degree-day sum with a base-temperature floor; temperatures must share units.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 68,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.landUseSlack",
+      "kind": "def",
+      "family": "Soil and crop establishment",
+      "summary": "Unallocated area after simultaneous crop uses; negative slack means oversubscription.",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 73,
+      "sourceSHA256": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.retainedStock",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Usable quantity retained after a storage period.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 31,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageLoss",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Physical stock lost under fractional retention.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 35,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockAfterFlow",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "End-of-period usable stock after retention, fresh harvest and withdrawal.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 39,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockShortfall",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Unserved physical stock demand after consuming available supply.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 43,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageCapacityExcess",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Usable quantity in excess of finite storage capacity.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 47,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.usableHarvest",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Market-usable harvest after physical losses and a quality acceptance fraction.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 51,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageCost",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "A linear inventory service bill containing fixed and volume-duration charges.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 55,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.carryOverValue",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Future sale value of retained inventory net of storage expense (before time discount).",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 59,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.seasonalCoverageRatio",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Demand-weighted fraction of seasonal requirements served, capped at each season's requirement.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 64,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.discountedStorageCost",
+      "kind": "def",
+      "family": "Seasons and storage",
+      "summary": "Present value of a finite sequence of period storage bills.",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 68,
+      "sourceSHA256": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Crop water demand not met by effective rainfall.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 31,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.grossIrrigationDemand",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Diversion volume needed to deliver net demand at positive conveyance/application efficiency.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 36,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Reservoir volume accounting for all specified inflows and withdrawals.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 40,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Idealized pump input energy in joules if SI parameters are used; efficiency must be positive.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 45,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Electricity bill including explicit conversion from joules to billing units and fixed charges.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 50,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Harvest output per unit of consumed water; waterUsed is positive in meaningful comparisons.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 55,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "A normalized absolute delivery-error measure relative to target volumes (not a standardized field index).",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 60,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.safeReservoirRelease",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Maximum nonnegative planned release leaving a reserve when reserve survival is possible.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 64,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.tieredWaterBill",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Two-tier volumetric water tariff with fixed charge and capped lower-price quantity.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 68,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit",
+      "kind": "def",
+      "family": "Water and irrigation",
+      "summary": "Total unmet irrigation need across farms without allowing oversupply to offset other farms' shortage.",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 73,
+      "sourceSHA256": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.usableFoodStock",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Edible retained food mass available for purchase/preparation.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 30,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.nutrientUpperSlack",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Remaining allowable quantity of nutrient j before its upper bound; negative means excess.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 34,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.dietBudgetSlack",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Money remaining after purchasing a divisible food basket at supplied prices.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 39,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.nutrientCoverageRatio",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Fraction of a positive single nutrient requirement covered, capped at one.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 44,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.servingCost",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Cost of a specified quantity of servings from a batch with divisible portions.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 48,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.sharedMealDemand",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Total required amount of one ingredient for common-recipe portions serving multiple households/people.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 53,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.weightedShortage",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Weighted aggregate physical shortages, retaining the native minimum-stock certificate.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 58,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.mealRangePenalty",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Piecewise-linear penalty outside a target nutrient interval.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 63,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.foodPricesAfterLoss",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Purchase cost per unit of usable food after edible and retained fractions; denominator must be positive.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 68,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.restorationBudgetGap",
+      "kind": "def",
+      "family": "Nutrition and food access",
+      "summary": "Minimum cash addition required to cover a supplied repair expense, separate from physical feasibility.",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 73,
+      "sourceSHA256": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.cropRevenue",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Gross receipts from finite delivered crop quantities and unit sale prices.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 31,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.contributionMargin",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Operating contribution before fixed expense, accounting for variable unit cost.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 35,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.farmOperatingSurplus",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Operating surplus after variable and fixed expenses.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 40,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.periodCashAfter",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "End-of-period liquid cash with receipts and three expense categories.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 44,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.simpleLoanRepayment",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Single-period total principal and simple interest at supplied rate.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 49,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.capitalizedDebt",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Outstanding debt under compounding and no intervening repayments.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 53,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.cashBalancePrefix",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Cash balance after a finite prefix of operating net flows.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 57,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.peakBridgeNeed",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Maximum nonnegative liquidity injection covering every prefix of a finite cash-flow schedule.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 62,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.discountedFarmProfit",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Finite-horizon present value of net operating profits by period.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 67,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.debtCoverageMargin",
+      "kind": "def",
+      "family": "Farm cash flow and finance",
+      "summary": "Cash remaining after scheduled debt service; negative means a shortfall.",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 71,
+      "sourceSHA256": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.meanReturn",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Weighted scenario return; this is an expectation when weights are a probability law.",
+      "file": "AgriLib/Risk.lean",
+      "line": 31,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.returnVariance",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Weighted squared deviation from mean return for normalized weights.",
+      "file": "AgriLib/Risk.lean",
+      "line": 35,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.downsideExposure",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Expected amount by which a target is missed, ignoring positive excess.",
+      "file": "AgriLib/Risk.lean",
+      "line": 39,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.shortageProbability",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Total probability weight assigned to outcomes strictly below target; equality is not shortage.",
+      "file": "AgriLib/Risk.lean",
+      "line": 45,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.worstScenarioLoss",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Maximum loss attainable across a finite nonempty scenario family, regardless of probabilities.",
+      "file": "AgriLib/Risk.lean",
+      "line": 53,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailRiskAtThreshold",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Rockafellar-style tail-risk objective at one supplied threshold; minimization over thresholds is a separate theorem.",
+      "file": "AgriLib/Risk.lean",
+      "line": 58,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.defaultProbability",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Probability weight of situations where liquid cash is below scheduled debt service.",
+      "file": "AgriLib/Risk.lean",
+      "line": 63,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.certaintyEquivalent",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Mean-variance certainty-equivalent proxy, assuming compatible cardinal units.",
+      "file": "AgriLib/Risk.lean",
+      "line": 70,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.realizedRegret",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Nonnegative shortfall from a supplied scenario-specific benchmark.",
+      "file": "AgriLib/Risk.lean",
+      "line": 75,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.returnCovariance",
+      "kind": "def",
+      "family": "Agricultural risk and resilience",
+      "summary": "Weighted covariance of two scenario return sequences under normalized weights.",
+      "file": "AgriLib/Risk.lean",
+      "line": 79,
+      "sourceSHA256": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.limitingFactorYield",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Leontief-style output cap determined by potential and two separately supplied supported yields.",
+      "file": "AgriLib/Yield.lean",
+      "line": 32,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Illustrative Michaelis–Menten-style response to nonnegative fertilizer and positive half-saturation; not an empirical law.",
+      "file": "AgriLib/Yield.lean",
+      "line": 37,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.incrementalYieldGain",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Output gain caused by a supplied change in yield-per-area over a fixed harvested area.",
+      "file": "AgriLib/Yield.lean",
+      "line": 41,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.harvestIndex",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Economic harvested mass fraction of above-ground biomass, denominator positive.",
+      "file": "AgriLib/Yield.lean",
+      "line": 45,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.marketableOutput",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Marketable mass from area, gross yield per area, grading fraction and post-harvest loss.",
+      "file": "AgriLib/Yield.lean",
+      "line": 49,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldGap",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Nonnegative difference between supplied attainable and actual yield levels.",
+      "file": "AgriLib/Yield.lean",
+      "line": 53,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.standYield",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Yield per area determined by plant density, conditional survival and mass per surviving plant.",
+      "file": "AgriLib/Yield.lean",
+      "line": 58,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldResponseRatio",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Average incremental yield response per positive added input unit, not an infinitesimal derivative.",
+      "file": "AgriLib/Yield.lean",
+      "line": 63,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.laborProductivity",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Marketable output per positive labor hour.",
+      "file": "AgriLib/Yield.lean",
+      "line": 67,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.rotationAverageYield",
+      "kind": "def",
+      "family": "Yield response and output",
+      "summary": "Area-weighted average yield across crop rotation parcels with positive total area; units must be comparable.",
+      "file": "AgriLib/Yield.lean",
+      "line": 72,
+      "sourceSHA256": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.inputRequirement",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Total resource consumption under a finite linear production-activity model.",
+      "file": "AgriLib/Production.lean",
+      "line": 31,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.remainingResource",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Resource capacity left after all production activities.",
+      "file": "AgriLib/Production.lean",
+      "line": 36,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.productionFeasible",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Feasibility of nonnegative activities under all resource capacity constraints.",
+      "file": "AgriLib/Production.lean",
+      "line": 41,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.fixedVariableCost",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Production cost with a shared fixed expense and linear variable activity costs.",
+      "file": "AgriLib/Production.lean",
+      "line": 46,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.averageProductionCost",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Average total cost per positive physical output.",
+      "file": "AgriLib/Production.lean",
+      "line": 51,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.discreteMarginalCost",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Finite-change average cost of an output increment; increment must be positive.",
+      "file": "AgriLib/Production.lean",
+      "line": 55,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.laborRequirement",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Total labor hours required by finite task frequencies and duration coefficients.",
+      "file": "AgriLib/Production.lean",
+      "line": 59,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.capacityUtilization",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Fraction of a positive production capacity used by actual throughput.",
+      "file": "AgriLib/Production.lean",
+      "line": 63,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.processingOutput",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Usable processed output from raw input, conversion fraction and recovery fraction.",
+      "file": "AgriLib/Production.lean",
+      "line": 67,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.netResourceValue",
+      "kind": "def",
+      "family": "Farm production and scarce inputs",
+      "summary": "Economic surplus after charging all specified resource usages at supplied prices.",
+      "file": "AgriLib/Production.lean",
+      "line": 71,
+      "sourceSHA256": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeDelivered",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Usable delivery from dispatched quantity and route retention fraction.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 31,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeCost",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Transport charge with a fixed fee and mass-distance variable rate.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 35,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeCapacitySlack",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Unused route capacity; negative signals overload.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 39,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.hubBalance",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Net stock at a logistics hub after route arrivals, departures and losses.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 43,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.shipmentMassDistance",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Total freight mass-distance work from route quantities and lengths.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 48,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.deliveryTimeCost",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "A supplied linear time cost for delaying usable deliveries.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 52,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delayAdjustedDelivery",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Delivered stock after repeated route-period retention.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 56,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.procurementBill",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Divisible supplier procurement bill including per-unit freight only (fixed fees are separate).",
+      "file": "AgriLib/Logistics.lean",
+      "line": 61,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.inventoryTransitExposure",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Value at risk of physical transit loss under supplied scenario loss fractions (not statistical VaR).",
+      "file": "AgriLib/Logistics.lean",
+      "line": 67,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.minimumTruckCount",
+      "kind": "def",
+      "family": "Food logistics and market delivery",
+      "summary": "Integer vehicle count using ceiling division, with positive truck capacity.",
+      "file": "AgriLib/Logistics.lean",
+      "line": 72,
+      "sourceSHA256": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+      "axioms": []
+    },
+    {
+      "name": "AgriLib.Cooperative.householdGap",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Nonnegative cash shortfall relative to a supplied adequate basket cost, without asserting physical feasibility.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 32,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.effectiveGrant",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Grant amount applied to a supplied household affordability deficit, excluding excess funding.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 37,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.contributionCapacity",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Maximum nonnegative cooperative contribution from cash after retaining essential reserves.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 41,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.cooperativePool",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Total maximum internal cooperative pool consistent with each member's reserve convention.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 45,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.sharedEquipmentBill",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Net cost of shared equipment over one accounting horizon, including an estimated salvage credit.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 51,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.proportionalCostShare",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Cost share proportional to a nonnegative allocation weight vector with positive total weight.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 56,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.memberArrears",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Unpaid part of a scheduled contribution, ignoring overpayment.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 61,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.externalFundingGap",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Minimum outside funding required to meet the specified bill given independent internal contribution caps.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 66,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.cooperativeServiceCoverage",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Requested-service-weighted delivered fraction, capped per member to avoid hiding unmet needs.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 72,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.postContributionAffordability",
+      "kind": "def",
+      "family": "Cooperatives and affordability",
+      "summary": "Cash margin for buying a supplied adequate basket after cooperative contribution and grant.",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 78,
+      "sourceSHA256": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

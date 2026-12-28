@@ -204,10 +204,10 @@
       "declaration": "AgriLib.SeasonsStorage.storageLoss",
       "module": "AgriLib.SeasonsStorage",
       "description": "Physical stock lost under fractional retention.",
-      "statement": "For stock≥0 and retention∈[0,1], storageLoss≥0 and retention plus loss equals initial stock.",
+      "statement": "For stock≥0 and retention∈[0,1], storageLoss≥0 and retainedStock stock retention + storageLoss stock retention = stock.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about storageLoss, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: 10 and .8 gives loss 2; full retention gives zero.",
+        "Verify a concrete boundary or counterexample: Stock 10 and retention .8 gives retained stock 8, loss 2, sum 10; full retention gives zero loss.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -492,10 +492,10 @@
       "declaration": "AgriLib.WaterIrrigation.safeReservoirRelease",
       "module": "AgriLib.WaterIrrigation",
       "description": "Maximum nonnegative planned release leaving a reserve when reserve survival is possible.",
-      "statement": "If opening+inflow≥reserve+loss, release≤safeReservoirRelease iff final stock≥reserve; prove infeasibility if pre-release stock is below reserve.",
+      "statement": "For nonnegative release, if opening+inflow≥reserve+loss, release≤safeReservoirRelease iff opening+inflow−loss−release≥reserve. If pre-release stock is below reserve, no nonnegative release can preserve reserve.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about safeReservoirRelease, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Opening 10, inflow 2, reserve 4, loss 1 gives release 7.",
+        "Verify a concrete boundary or counterexample: Opening 10, inflow 2, reserve 4, loss 1 permits release 7. Pre-release stock 1, reserve 2 cannot be repaired by a nonnegative release; release −1 would spuriously meet it.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -564,10 +564,10 @@
       "declaration": "AgriLib.NutritionData.nutrientUpperSlack",
       "module": "AgriLib.NutritionData",
       "description": "Remaining allowable quantity of nutrient j before its upper bound; negative means excess.",
-      "statement": "Prove upper slack≥0 iff j-total≤upper j; provide two-food counterexample to minimum-only full-stock feasibility when upper limits added.",
+      "statement": "Prove upper slack≥0 iff j-total≤upper j; construct an adequate smaller basket with nutrient maxima where full stock violates a maximum, so minimum-only full-stock equivalence does not extend to maxima.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about nutrientUpperSlack, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: A identity, upper j=2, stock j=3 gives slack -1.",
+        "Verify a concrete boundary or counterexample: A=I, requirements (1,1), upper bounds (2,2), stock (3,3): basket (1,1) is adequate within both bounds; full-stock upper slack is −1 in both nutrients.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [],
@@ -1220,10 +1220,10 @@
       "declaration": "AgriLib.Yield.yieldResponseRatio",
       "module": "AgriLib.Yield",
       "description": "Average incremental yield response per positive added input unit, not an infinitesimal derivative.",
-      "statement": "For positive input increments, compare response ratios by cross-multiplication; characterize when added input pays at given crop price and unit input cost.",
+      "statement": "For positive input increments, compare response ratios by cross-multiplication. Additional input pays iff cropPrice×deltaYield≥unitInputCost×deltaInput; only for cropPrice>0 divide further to compare ratio with unitInputCost/cropPrice.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about yieldResponseRatio, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Increment 5 from input 2 gives 2.5; price 2 covers cost 4 per input.",
+        "Verify a concrete boundary or counterexample: Increment 5 from input 2 gives 2.5; price 2 covers cost 4 per input. At crop price zero and positive input cost, additional input does not pay.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -1294,10 +1294,10 @@
       "declaration": "AgriLib.Production.remainingResource",
       "module": "AgriLib.Production",
       "description": "Resource capacity left after all production activities.",
-      "statement": "Prove margin≥0 iff activity requirements≤stock, and monotonicity under nonnegative intensities.",
+      "statement": "Margin≥0 iff activity requirements≤capacity; under nonnegative intensities remainingResource is antitone in activity quantities and monotone in capacity.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about remainingResource, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Capacity 12, demand 11 leaves 1.",
+        "Verify a concrete boundary or counterexample: Capacity 12, demand 11 leaves 1; increasing demand to 12 leaves 0.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -1332,10 +1332,10 @@
       "declaration": "AgriLib.Production.fixedVariableCost",
       "module": "AgriLib.Production",
       "description": "Production cost with a shared fixed expense and linear variable activity costs.",
-      "statement": "Show nonnegative costs imply total≥fixed and exact variable cost difference between two activity vectors.",
+      "statement": "For componentwise nonnegative unit costs and activities, total≥fixed; prove exact price-weighted cost difference between two activity vectors.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about fixedVariableCost, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Fixed 4, unit costs 2,3, activities 4,1 yield 15.",
+        "Verify a concrete boundary or counterexample: Fixed 4, costs (2,3), activities (4,1) yield 15. Dropping activity nonnegativity: fixed 4, unit cost 2 and activity −1 gives 2 < fixed.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [],
@@ -1349,10 +1349,10 @@
       "declaration": "AgriLib.Production.averageProductionCost",
       "module": "AgriLib.Production",
       "description": "Average total cost per positive physical output.",
-      "statement": "For fixed total nonnegative cost, increasing positive output weakly lowers average cost; positive fixed cost strict under strictly increasing output.",
+      "statement": "For fixed total cost fixed+variableExpense≥0, increasing positive output weakly lowers average cost. Strict decrease holds for strictly increasing positive output when total cost>0 (e.g. fixed>0 and variableExpense≥0).",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about averageProductionCost, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Total cost 12, output 3 gives 4; doubled output gives 2.",
+        "Verify a concrete boundary or counterexample: Total cost 12 at output 3 gives 4; output 6 gives 2. Fixed cost 1 with variable expense −1 gives average 0 at outputs 1 and 2.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -1510,10 +1510,10 @@
       "declaration": "AgriLib.Logistics.hubBalance",
       "module": "AgriLib.Logistics",
       "description": "Net stock at a logistics hub after route arrivals, departures and losses.",
-      "statement": "Show zero-loss conservation when summing hub balances with paired inbound/outbound flows; local nonnegative iff withdrawals within available stock.",
+      "statement": "Show zero-loss conservation over a finite set of hubs when paired inbound/outbound flows match exactly. Locally, hubBalance≥0 iff total outbound+loss≤opening+total inbound.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about hubBalance, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Opening 3, arrival 10, departure 8, loss 1 leaves 4.",
+        "Verify a concrete boundary or counterexample: Opening 3, arrivals 10, departures 8, loss 1 leaves 4. Opening 1, no arrivals/departures, loss 2 leaves −1 even with no withdrawals.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [],
@@ -1527,10 +1527,10 @@
       "declaration": "AgriLib.Logistics.shipmentMassDistance",
       "module": "AgriLib.Logistics",
       "description": "Total freight mass-distance work from route quantities and lengths.",
-      "statement": "Under nonnegative route distances/work, metric≥0; linear in shipped amounts; constant distance factorization.",
+      "statement": "For nonnegative shipped quantities and route distances, mass-distance metric≥0; prove linearity in shipped amounts and factorization for a constant distance.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about shipmentMassDistance, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Shipments (2,3), distances (5,4) yields 22.",
+        "Verify a concrete boundary or counterexample: Shipments (2,3), distances (5,4) yield 22; zero shipments yield zero.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -1692,10 +1692,10 @@
       "declaration": "AgriLib.Cooperative.cooperativePool",
       "module": "AgriLib.Cooperative",
       "description": "Total maximum internal cooperative pool consistent with each member's reserve convention.",
-      "statement": "Prove any contribution vector bounded by each capacity has sum≤pool; choose capacities to attain bound.",
+      "statement": "If every member's cash≥essential reserve, prove any nonnegative contribution vector preserving each reserve has total≤cooperativePool; choose capacities to attain bound. If any member starts below reserve, no nonnegative contribution vector satisfies all original reserve constraints.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about cooperativePool, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Cash (6,10), reserves (5,7) yields pool 4.",
+        "Verify a concrete boundary or counterexample: Cash (6,10), reserves (5,7) yields pool 4 and an attaining contribution vector (1,3). Cash 1, reserve 2 gives capacity 0, but even zero contribution does not restore reserve.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [
@@ -1764,10 +1764,10 @@
       "declaration": "AgriLib.Cooperative.externalFundingGap",
       "module": "AgriLib.Cooperative",
       "description": "Minimum outside funding required to meet the specified bill given independent internal contribution caps.",
-      "statement": "Show any budget-covering feasible member contributions plus nonnegative grant require grant≥externalFundingGap, and capacity contributions attain it.",
+      "statement": "If each member's cash≥reserve, prove every reserve-preserving nonnegative contribution vector and nonnegative grant covering bill requires grant≥externalFundingGap, attained by capacity contributions and that grant. If initial reserve constraints are violated, absolute feasibility needs additional reserve repair outside this model.",
       "acceptance": [
         "Prove the stated claim as a reusable Lean theorem about externalFundingGap, with the stated hypotheses (not a duplicated definition).",
-        "Verify a concrete boundary or counterexample: Pool 4, bill 7 needs external funding 3.",
+        "Verify a concrete boundary or counterexample: Pool 4, bill 7 needs grant 3. Cash 1 below reserve 2 cannot preserve reserve even at zero contribution; do not claim feasibility from externalFundingGap alone.",
         "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
       ],
       "dependencies": [

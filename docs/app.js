@@ -64,6 +64,14 @@
     ci.setAttribute('aria-label','View exact Lean proof CI run on GitHub');
     ci.href = repo + '/actions/runs/' + proof.ciRun;
     receipt.append(ci);
+    const checkedCount = data.entries.filter(e => e.status === 'kernel-checked-definition').length;
+    if (data.definitionReceipt) {
+      receipt.append(make('span', checkedCount + ' of ' + data.definitionReceipt.auditCount +
+        ' definition receipts match exact source and dependency pins · follow-up proofs open'));
+      const definitionCI = make('a','Definition verification CI ↗');
+      definitionCI.href = repo + '/actions/runs/' + data.definitionReceipt.ciRun;
+      receipt.append(definitionCI);
+    }
     const manifest = make('a', 'Source manifest ↗');
     manifest.href = catalogURL;
     receipt.append(manifest);
@@ -82,11 +90,12 @@
       for (const e of matches) {
         const item = make('article', undefined, 'theorem');
         const pinned = e.status === 'pinned-proof';
+        const checked = e.status === 'kernel-checked-definition';
         item.append(make('span', e.family.toUpperCase(), 'tag'), make('strong', e.name),
-          make('span', pinned ? 'PINNED PROOF · MATCHED SOURCE' : 'SOURCE ONLY · NOT VERIFIED',
-            'theorem-status ' + (pinned ? 'verified' : 'discovered')),
+          make('span', pinned ? 'PINNED PROOF · MATCHED SOURCE' : checked ? 'KERNEL-CHECKED DEFINITION · NOT A THEOREM' : 'SOURCE ONLY · NOT VERIFIED',
+            'theorem-status ' + (pinned ? 'verified' : checked ? 'definition' : 'discovered')),
           make('p', e.summary));
-        const link = make('a', pinned ? 'Pinned Lean source ↗' : 'Discovered source ↗');
+        const link = make('a', pinned || checked ? 'Pinned Lean source ↗' : 'Discovered source ↗');
         link.href = repo + '/blob/' + e.sourceCommit + '/' + e.file + '#L' + e.line;
         item.append(link);
         results.append(item);

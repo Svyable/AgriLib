@@ -17,10 +17,10 @@
     return el;
   };
   try {
-    const [tasksResponse, catalogResponse] = await Promise.all([fetch(taskURL), fetch(catalogURL)]);
+    const [tasksResponse, catalog] = await Promise.all([fetch(taskURL), fetch(catalogURL)
+      .then(r => r.ok ? r.json() : {entries:[]}).catch(() => ({entries:[]}))]);
     if (!tasksResponse.ok) throw Error('task manifest not found');
     const tasks = (await tasksResponse.json()).tasks;
-    const catalog = catalogResponse.ok ? await catalogResponse.json() : {entries:[]};
     const sources = new Map(catalog.entries.map(e => [e.name, e]));
     for (const f of [...new Set(tasks.map(t => t.family))]) {
       const option = make('option', f);
@@ -43,14 +43,17 @@
       for (const t of selected) {
         const item = make('article',undefined,'seed-task');
         item.id = t.id;
+        item.tabIndex = -1;
         const head = make('div',undefined,'seed-task-head');
         head.append(make('span',t.id,'task-id'),make('span',t.family,'tag'),
           make('span',t.difficulty.toUpperCase(),'phase'),make('span','OPEN','theorem-status discovered'));
         item.append(head,make('h2',t.title),make('code',t.declaration,'declaration-name'),
           make('p',t.description));
         const source = sources.get(t.declaration);
-        const sourceStatus = make('p',source && source.kind === 'def' ?
-          'Definition present in scanned source · follow-up theorem open' :
+        const checked = source?.kind === 'def' && source.status === 'kernel-checked-definition';
+        const sourceStatus = make('p',checked ?
+          'Kernel-checked definition at pinned source and dependency hashes · follow-up theorem open' :
+          source && source.kind === 'def' ? 'Definition present in scanned source · no matching verification receipt · follow-up theorem open' :
           'Definition not confirmed by this inventory · follow-up theorem open','small');
         item.append(sourceStatus);
         const details = make('details');
@@ -67,7 +70,11 @@
             link.href = '#' + id;
             link.addEventListener('click', e => {
               e.preventDefault(); reset(); render(); location.hash = id;
-              document.getElementById(id)?.scrollIntoView({block:'start'});
+              const target = document.getElementById(id);
+              target?.scrollIntoView({block:'start'});
+              target?.focus({preventScroll:true});
+              const targetDetails = target?.querySelector?.('details');
+              if (targetDetails) targetDetails.open = true;
             });
             deps.append(link);
           }
@@ -81,6 +88,11 @@
         const guide = make('a','Contribution guide ↗');
         guide.href = repo + '/blob/main/CONTRIBUTING.md';
         links.append(src,guide);
+        if (checked) {
+          const evidence = make('a','Definition audit ↗');
+          evidence.href = repo + '/actions/runs/' + source.ciRun;
+          links.append(evidence);
+        }
         item.append(links);
         results.append(item);
       }
