@@ -12,6 +12,7 @@ module
 
 public import AgriLib.SoilCrops
 public import AgriLib.Production
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
