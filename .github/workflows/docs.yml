@@ -22,7 +22,9 @@ jobs:
           persist-credentials: false
       - run: python3 docs/check_manifest.py
       - run: python3 docs/check_site.py
+      - run: python3 docs/check_tasks.py
       - run: python3 docs/test_generator.py
       - run: node --check docs/app.js
       - run: python3 docs/generate_catalog.py --output "$RUNNER_TEMP/catalog.json" --commit "$GITHUB_SHA"
       - run: node docs/test_site.js "$RUNNER_TEMP/catalog.json"
+      - run: node docs/test_tasks.js "$RUNNER_TEMP/catalog.json" docs/tasks.json

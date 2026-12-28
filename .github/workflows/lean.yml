@@ -82,3 +82,19 @@ jobs:
           PY
           lake env leanchecker -v AgriLib.Nutrition
           lake env leanchecker -v AgriLibTest.Nutrition
+          # Verify the seed inventory and all declared definitions, not their open follow-up tasks.
+          python3 docs/check_tasks.py --audit-file "$RUNNER_TEMP/SeedAudit.lean" \
+            --modules-file "$RUNNER_TEMP/seed-modules.txt"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/SeedAudit.lean" | tee "$RUNNER_TEMP/seed-audit.log"
+          python3 - <<'PY'
+          import os, re
+          text = open(os.path.join(os.environ['RUNNER_TEMP'], 'seed-audit.log')).read()
+          groups = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          assert len(groups) + text.count('does not depend on any axioms') == 100, text
+          for group in groups:
+              assert set(x.strip() for x in group.split(',')) <= {'propext','Classical.choice','Quot.sound'}, group
+          PY
+          while read -r module; do
+            lake env lean -DwarningAsError=true "${module//.//}.lean"
+            lake env leanchecker -v "$module"
+          done < "$RUNNER_TEMP/seed-modules.txt"

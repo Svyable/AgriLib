@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: 0BSD; original prose/data dedicated under CC0-1.0. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123e35">
+  <meta name="description" content="AgriLib's 100 open community proof tasks, linked to real Lean definitions.">
+  <title>AgriLib · Community proof tasks</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#task-search">Skip to task search</a>
+  <header class="nav shell">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span>AgriLib</a>
+    <nav aria-label="Main navigation"><a href="../#catalog">Catalog</a><a href="../#explore">Explore</a><a href="./" aria-current="page">Tasks</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
+  </header>
+  <main class="shell section task-page">
+    <div class="task-hero"><div><p class="eyebrow"><span class="dot"></span>COMMUNITY PROOF PROGRAM</p><h1>100 foundations.<br><em>100 invitations.</em></h1><p class="lede">Each open task points to an actual public Lean definition and a precise next proof. Pick a family, inspect the conditions, and contribute a theorem with a boundary example.</p></div>
+      <div class="task-dashboard"><div><strong>100</strong><span>open proof tasks</span></div><div><strong>10</strong><span>agricultural families</span></div><div><strong>1</strong><span>statement per task</span></div><p>Definitions are mathematical models; follow-up claims remain open until a verified theorem is contributed. Presence in source does not itself certify the proposed theorem.</p></div></div>
+    <div class="task-controls">
+      <label for="task-search">Search tasks<input type="search" id="task-search" placeholder="Try irrigation, yield, A048…" autocomplete="off"></label>
+      <label for="task-family">Family<select id="task-family"><option value="all">All families</option></select></label>
+      <label for="task-difficulty">Difficulty<select id="task-difficulty"><option value="all">All levels</option><option value="starter">Starter</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></label>
+      <button class="button secondary" id="task-clear" type="button">Clear filters</button>
+    </div>
+    <div class="task-count-row"><p id="task-count" class="catalog-count" aria-live="polite">Loading tasks…</p><a href="../tasks.json">Download machine-readable manifest ↗</a></div>
+    <div id="task-results" class="seed-results" aria-label="Community tasks"></div>
+    <noscript><p>Filtering needs JavaScript. <a href="../tasks.json">Read all tasks in JSON</a>.</p></noscript>
+    <div class="task-footer"><h2>Contribution gates</h2><p>Use the existing definition, prove the task's stated claim in Lean, include the proposed regression or a sharper one, and independently check named axioms and imported kernel replay. Open a scoped issue if choosing a substantial change; do not claim a task is solved until its exact proof has passed.</p><a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div>
+  </main>
+  <footer class="shell footer"><a class="brand" href="../"><span class="mark" aria-hidden="true">✳</span>AgriLib</a><p>Open foundations. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant.</a></p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a></footer>
+  <script src="tasks.js" defer></script>
+</body>
+</html>

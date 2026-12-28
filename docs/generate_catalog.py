@@ -52,7 +52,7 @@ def inventory(root, file):
                 scope.pop()
         else:
             decl = re.match(r"^(?:@\[[^\]]+\]\s*)?(?:(?:public|protected|noncomputable)\s+)*"
-                            r"(theorem|lemma)\s+([^\s({:\[]+)", line)
+                            r"(theorem|lemma|def)\s+([^\s({:\[]+)", line)
             if not decl:
                 continue
             kind, short = decl.groups()
@@ -76,7 +76,7 @@ def generate(root, commit):
                               "status": "pinned-proof", "sourceCommit": receipts["proofCommit"],
                               "proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"]})
             else:
-                entry.update({"family": "Regression" if entry["file"].startswith("AgriLibTest/") else "Source inventory",
+                entry.update({"family": "Regression" if entry["file"].startswith("AgriLibTest/") else ("Definition" if entry["kind"] == "def" else "Source inventory"),
                               "summary": "Discovered in source; no matching pinned verification receipt.",
                               "status": "source-only", "sourceCommit": commit})
             entries.append(entry)

@@ -28,6 +28,17 @@ def package(root, output, commit):
     (output / catalog).write_text(encoded)
     # Stable, machine-readable catalog endpoint; the interactive page uses the versioned alias.
     (output / "catalog.json").write_text(encoded)
+    tasks = f"tasks-{version}.json"
+    shutil.copyfile(site / "tasks.json", output / tasks)
+    shutil.copyfile(site / "tasks.json", output / "tasks.json")
+    (output / "tasks").mkdir(exist_ok=True)
+    tasks_script = f"tasks-{version}.js"
+    shutil.copyfile(site / "tasks/tasks.js", output / "tasks" / tasks_script)
+    tasks_html = (site / "tasks/index.html").read_text()
+    tasks_html = tasks_html.replace('href="../style.css"', f'href="../{stylesheet}"')
+    tasks_html = tasks_html.replace('src="tasks.js" defer',
+        f'src="{tasks_script}" data-tasks="../{tasks}" data-catalog="../{catalog}" defer')
+    (output / "tasks/index.html").write_text(tasks_html)
     html = (site / "index.html").read_text()
     assert 'href="style.css"' in html and 'src="app.js" defer' in html
     html = html.replace('href="style.css"', f'href="{stylesheet}"')
