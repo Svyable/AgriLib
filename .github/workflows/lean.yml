@@ -111,11 +111,15 @@ jobs:
           for group in groups:
               assert set(x.strip() for x in group.split(',')) <= {'propext','Classical.choice','Quot.sound'}, group
           PY
-          ulimit -s 65536
           while read -r module; do
             echo "Checking source $module"
-            lake env lean -s65536 -DwarningAsError=true "${module//.//}.lean"
+            lake env lean -DwarningAsError=true "${module//.//}.lean"
             echo "Replaying $module"
-            lake env leanchecker -v "$module"
+            # SoilCrops also names a module subtree. Replay it in a fresh environment.
+            if [[ "$module" == AgriLib.SoilCrops ]]; then
+              lake env leanchecker --fresh -v "$module"
+            else
+              lake env leanchecker -v "$module"
+            fi
             echo "Verified $module"
           done < "$RUNNER_TEMP/seed-modules.txt"
