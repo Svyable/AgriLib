@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install pinned Lean release
         run: |
@@ -43,6 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           mapfile -t imports < <(find AgriLib AgriLibTest -name '*.lean' -print0 |
             xargs -0 sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' |
             sort -u)

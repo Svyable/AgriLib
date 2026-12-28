@@ -48,8 +48,8 @@ noncomputable def fixedVariableCost {C : Type*} [Fintype C] (fixed : ℝ) (unitC
   fixed + ∑ c, unitCost c * activity c
 
 /-- Average total cost per positive physical output. -/
-noncomputable def averageProductionCost (fixed variable output : ℝ) : ℝ :=
-  (fixed + variable) / output
+noncomputable def averageProductionCost (fixed variableExpense output : ℝ) : ℝ :=
+  (fixed + variableExpense) / output
 
 /-- Finite-change average cost of an output increment; increment must be positive. -/
 noncomputable def discreteMarginalCost (cost : ℝ → ℝ) (output increment : ℝ) : ℝ :=
