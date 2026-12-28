@@ -111,7 +111,11 @@ jobs:
           for group in groups:
               assert set(x.strip() for x in group.split(',')) <= {'propext','Classical.choice','Quot.sound'}, group
           PY
+          ulimit -s 65536
           while read -r module; do
-            lake env lean -DwarningAsError=true "${module//.//}.lean"
+            echo "Checking source $module"
+            lake env lean -s65536 -DwarningAsError=true "${module//.//}.lean"
+            echo "Replaying $module"
             lake env leanchecker -v "$module"
+            echo "Verified $module"
           done < "$RUNNER_TEMP/seed-modules.txt"
