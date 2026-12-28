@@ -9,6 +9,10 @@ public import AgriLib.NutritionData
 public import AgriLib.Production
 public import AgriLib.Risk
 public import AgriLib.SeasonsStorage
+public import AgriLib.GrainReserve
 public import AgriLib.SoilCrops
 public import AgriLib.WaterIrrigation
 public import AgriLib.Yield
+public import AgriLib.GrainCapacity
+public import AgriLib.RemovalValue
+public import AgriLib.SurplusSales
