@@ -94,8 +94,9 @@ theorem land_bottleneck :
       0 ≤ landUseSlack 1 planted ∧ fixedVariableCost 2 price planted ≤ 100 := by
   rintro ⟨planted, hmatch, _, hland, _⟩
   have h := matchingArea_slack_ge 1 1 sole mixture planted sole_pos hmatch
-  rw [landUseSlack, total_matchingArea, matching_land] at h
-  linarith
+  have hcanon := hland.trans h
+  rw [landUseSlack, total_matchingArea, matching_land] at hcanon
+  norm_num at hcanon
 
 /-- Nor does ample land and cash compensate inadequate modeled labor. -/
 theorem labor_bottleneck :
