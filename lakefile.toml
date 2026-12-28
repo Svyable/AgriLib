@@ -1,0 +1,20 @@
+name = "agrilib"
+version = "0.1.0"
+description = "Machine-checked foundations for agriculture, food systems, and resource allocation"
+license = "0BSD"
+defaultTargets = ["AgriLib", "AgriLibTest"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "AgriLib"
+
+[[lean_lib]]
+name = "AgriLibTest"
