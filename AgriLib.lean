@@ -16,3 +16,4 @@ public import AgriLib.Yield
 public import AgriLib.GrainCapacity
 public import AgriLib.RemovalValue
 public import AgriLib.SurplusSales
+public import AgriLib.Sharing

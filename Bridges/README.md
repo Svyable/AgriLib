@@ -1,0 +1,19 @@
+# Cooperative grain transport
+
+The farms share once after current storage losses and harvest, while settling today's deliveries. Flows are divisible, lossless and can relay through other farms. Storage limits apply at boundaries. Each farm then runs its own finite schedule with controlled surplus removal. Retention in future rows must be positive, and physical examples use at most 100%. The model excludes later transfers, vehicle indivisibility, congestion, storage charges and terminal salvage.
+
+Write dᵢ for A013's future opening reserve minus the current balance at farm i. Negative need is exportable grain. First check room at each farm, including all future suffixes. A failure there cannot be repaired by shipping once. Then for every subset S sum the needs and subtract the capacities of directed roads entering S.
+
+* `sharing_iff` in namespace AgriLib.Cooperative.Sharing tests whether all these deficits are nonpositive. Check the whole network as well as smaller groups.
+* least_external gives the maximum deficit, including zero from the empty group, as the least total replacement grain. Purchases are possible at all farms.
+* For a road plan L + tW with nonnegative L and W, a positive deficit with zero added incoming capacity blocks every scale. Otherwise least_transport gives the maximum positive ratio of deficit to added incoming capacity. A single proposed road with unit coefficient measures its required capacity in tonnes.
+* ConnectionValue.lean allows different local purchase prices and linear freight rates. It proves attainment, monotonicity and the largest connection fee relative to isolation. Costs in this application are nonnegative. With uniform unit price and free transport one worst deficit prices all emergency purchases. Otherwise the least-cost plan can buy more tonnes than the physical minimum.
+
+In SharingExample.lean, the sender has five spare tonnes. The receiver has two now but needs six to cover a future three-tonne delivery with half retention. The road must carry at least four tonnes. At $10/t replacement and $3/t freight its value is $7 times the lesser of capacity and four. Cutting the receiver's store to five makes every receipt fail.
+
+Run the optional check from the AgriLib root with Svyable/matheconlib at be6aed147eeeaeef264c4805275f0115e3586110. The source blob is checked separately. This reuses the existing AidEntry directed routing theorem without a core dependency.
+
+    lake --wfail build AgriLibTest.Sharing
+    lake env bash Bridges/check-sharing.sh /path/to/matheconlib
+
+See .github/workflows/sharing.yml for dependency cache setup. AgriLib and the adapter use 0BSD. The imported MathEconLib source remains under its own Apache 2.0 terms. OpenAI Codex assisted with the proofs, examples and checks.
