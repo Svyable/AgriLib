@@ -1,0 +1,26 @@
+import AgriLibTest.SoilCrops.LandMatching
+#print axioms AgriLib.SoilCrops.matchingArea
+#print axioms AgriLib.SoilCrops.MatchesMixture
+#print axioms AgriLib.SoilCrops.matchingArea_le
+#print axioms AgriLib.SoilCrops.matchingArea_output
+#print axioms AgriLib.SoilCrops.matchingArea_nonneg
+#print axioms AgriLib.SoilCrops.landEquivalentRatio
+#print axioms AgriLib.SoilCrops.total_matchingArea
+#print axioms AgriLib.SoilCrops.matchingArea_slack_ge
+#print axioms AgriLib.SoilCrops.matchingArea_resource_le
+#print axioms AgriLib.SoilCrops.matchingArea_cost_gap
+#print axioms AgriLib.SoilCrops.matchingArea_cost_le
+#print axioms AgriLib.SoilCrops.exists_matching_budget_iff
+#print axioms AgriLibTest.SoilCrops.LandMatching.sole
+#print axioms AgriLibTest.SoilCrops.LandMatching.mixture
+#print axioms AgriLibTest.SoilCrops.LandMatching.price
+#print axioms AgriLibTest.SoilCrops.LandMatching.labor
+#print axioms AgriLibTest.SoilCrops.LandMatching.matching_land
+#print axioms AgriLibTest.SoilCrops.LandMatching.matching_cost
+#print axioms AgriLibTest.SoilCrops.LandMatching.matching_labor
+#print axioms AgriLibTest.SoilCrops.LandMatching.simultaneous_boundary
+#print axioms AgriLibTest.SoilCrops.LandMatching.budget_bottleneck
+#print axioms AgriLibTest.SoilCrops.LandMatching.land_bottleneck
+#print axioms AgriLibTest.SoilCrops.LandMatching.labor_bottleneck
+#print axioms AgriLibTest.SoilCrops.LandMatching.land_advantage_cost_disadvantage
+#print axioms AgriLibTest.SoilCrops.LandMatching.negative_price_falsifier

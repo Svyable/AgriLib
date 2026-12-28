@@ -10,5 +10,6 @@ public import AgriLib.Production
 public import AgriLib.Risk
 public import AgriLib.SeasonsStorage
 public import AgriLib.SoilCrops
+public import AgriLib.SoilCrops.LandMatching
 public import AgriLib.WaterIrrigation
 public import AgriLib.Yield
