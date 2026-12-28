@@ -18,11 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
           persist-credentials: false
       - run: python3 docs/check_manifest.py
       - run: python3 docs/check_site.py
+      - run: python3 docs/check_tasks.py
       - run: python3 docs/test_generator.py
       - run: node --check docs/app.js
-      - run: python3 docs/generate_catalog.py --output "$RUNNER_TEMP/catalog.json" --commit "$GITHUB_SHA"
+      - run: python3 docs/generate_catalog.py --output "$RUNNER_TEMP/catalog.json" --commit "$(git rev-parse HEAD)"
       - run: node docs/test_site.js "$RUNNER_TEMP/catalog.json"
+      - run: node docs/test_tasks.js "$RUNNER_TEMP/catalog.json" docs/tasks.json
+      - run: python3 docs/package_site.py --output "$RUNNER_TEMP/site" --commit "$(git rev-parse HEAD)"

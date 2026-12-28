@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Install pinned Lean release
         run: |
@@ -43,6 +44,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           mapfile -t imports < <(find AgriLib AgriLibTest -name '*.lean' -print0 |
             xargs -0 sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' |
             sort -u)
@@ -82,3 +84,19 @@ jobs:
           PY
           lake env leanchecker -v AgriLib.Nutrition
           lake env leanchecker -v AgriLibTest.Nutrition
+          # Verify the seed inventory and all declared definitions, not their open follow-up tasks.
+          python3 docs/check_tasks.py --audit-file "$RUNNER_TEMP/SeedAudit.lean" \
+            --modules-file "$RUNNER_TEMP/seed-modules.txt"
+          lake env lean -DwarningAsError=true "$RUNNER_TEMP/SeedAudit.lean" | tee "$RUNNER_TEMP/seed-audit.log"
+          python3 - <<'PY'
+          import os, re
+          text = open(os.path.join(os.environ['RUNNER_TEMP'], 'seed-audit.log')).read()
+          groups = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          assert len(groups) + text.count('does not depend on any axioms') == 100, text
+          for group in groups:
+              assert set(x.strip() for x in group.split(',')) <= {'propext','Classical.choice','Quot.sound'}, group
+          PY
+          while read -r module; do
+            lake env lean -DwarningAsError=true "${module//.//}.lean"
+            lake env leanchecker -v "$module"
+          done < "$RUNNER_TEMP/seed-modules.txt"

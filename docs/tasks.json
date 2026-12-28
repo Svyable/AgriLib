@@ -1,0 +1,1818 @@
+{
+  "schemaVersion": 1,
+  "library": "AgriLib",
+  "tasks": [
+    {
+      "id": "A001",
+      "family": "Soil and crop establishment",
+      "title": "Bulk density — exact certificate",
+      "declaration": "AgriLib.SoilCrops.bulkDensity",
+      "module": "AgriLib.SoilCrops",
+      "description": "Dry soil mass divided by sampled core volume (kg/m³ if SI units are used).",
+      "statement": "If dryMass ≥ 0 and coreVolume > 0, bulkDensity ≥ 0; increasing dryMass with fixed positive volume cannot reduce it.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about bulkDensity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: dryMass=6, volume=2 gives density 3; test zero mass.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A002",
+      "family": "Soil and crop establishment",
+      "title": "Porosity — exact certificate",
+      "declaration": "AgriLib.SoilCrops.porosity",
+      "module": "AgriLib.SoilCrops",
+      "description": "Pore volume fraction inferred from bulk and particle densities; the model requires positive particle density and compatible units.",
+      "statement": "If 0 ≤ soilDensity ≤ particleDensity and particleDensity > 0, porosity lies in [0,1].",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about porosity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Equal positive densities give 0; half particle density gives 1/2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A001"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A003",
+      "family": "Soil and crop establishment",
+      "title": "Root water capacity — exact certificate",
+      "declaration": "AgriLib.SoilCrops.rootWaterCapacity",
+      "module": "AgriLib.SoilCrops",
+      "description": "Available root-zone water depth, from root depth and volumetric moisture fractions.",
+      "statement": "For depth ≥ 0, capacity is nonnegative and monotone in fieldCapacity; if fieldCapacity ≤ wilting it vanishes.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about rootWaterCapacity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Depth 100, fractions .3 and .1 gives 20.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A004",
+      "family": "Soil and crop establishment",
+      "title": "Organic matter stock — exact certificate",
+      "declaration": "AgriLib.SoilCrops.organicMatterStock",
+      "module": "AgriLib.SoilCrops",
+      "description": "Soil organic matter mass for a uniform layer; area×depth×density gives dry mass.",
+      "statement": "For nonnegative area, depth, density, and 0≤fraction≤1, stock lies between zero and dry soil mass.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about organicMatterStock, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Area 2, depth 3, density 4, fraction 1/10 yields 12/5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A001"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A005",
+      "family": "Soil and crop establishment",
+      "title": "Nutrient removal — exact certificate",
+      "declaration": "AgriLib.SoilCrops.nutrientRemoval",
+      "module": "AgriLib.SoilCrops",
+      "description": "Total harvested nutrient mass summed over a finite set of distinct nutrient accounting categories.",
+      "statement": "For harvest≥0 and content≥0, removal≥0 and equals harvest × ∑j content j.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about nutrientRemoval, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Two contents 1/10 and 1/5, harvest 10 gives 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A006",
+      "family": "Soil and crop establishment",
+      "title": "Nutrient balance — exact certificate",
+      "declaration": "AgriLib.SoilCrops.nutrientBalance",
+      "module": "AgriLib.SoilCrops",
+      "description": "Net nutrient mass in a modeled soil compartment after imports and exports.",
+      "statement": "Define feasible nonnegative balance; prove added+mineralized ≥ removed+leached−initial iff balance≥0, and prove a one-unit loss changes balance by exactly one.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about nutrientBalance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Initial 5, additions 2, mineralized 1, removal 4, leaching 1 gives 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A005"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A007",
+      "family": "Soil and crop establishment",
+      "title": "Seed requirement — exact certificate",
+      "declaration": "AgriLib.SoilCrops.seedRequirement",
+      "module": "AgriLib.SoilCrops",
+      "description": "Seed count required to obtain a target stand given positive establishment probability; targetStand is plants per area.",
+      "statement": "For area,targetStand≥0 and 0<germination≤1, seedRequirement≥area×targetStand, and multiplying by germination restores the target exactly.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about seedRequirement, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Area 2, stand 100, germination .8 gives 250.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A008",
+      "family": "Soil and crop establishment",
+      "title": "Emerged plants — exact certificate",
+      "declaration": "AgriLib.SoilCrops.emergedPlants",
+      "module": "AgriLib.SoilCrops",
+      "description": "Expected established plants under multiplicative germination and conditional seedling survival fractions.",
+      "statement": "If seedCount≥0 and both fractions lie in [0,1], emergedPlants lies in [0,seedCount].",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about emergedPlants, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: 100 seeds × .8 × .5 yields 40; zero survival gives zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A007"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A009",
+      "family": "Soil and crop establishment",
+      "title": "Growing degree days — exact certificate",
+      "declaration": "AgriLib.SoilCrops.growingDegreeDays",
+      "module": "AgriLib.SoilCrops",
+      "description": "Finite growing-degree-day sum with a base-temperature floor; temperatures must share units.",
+      "statement": "Prove nonnegativity and antitonicity in base temperature; if all daily temperatures≤base, total is zero.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about growingDegreeDays, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Days 10, 20, 30 at base 15 yield 20.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A010",
+      "family": "Soil and crop establishment",
+      "title": "Land use slack — exact certificate",
+      "declaration": "AgriLib.SoilCrops.landUseSlack",
+      "module": "AgriLib.SoilCrops",
+      "description": "Unallocated area after simultaneous crop uses; negative slack means oversubscription.",
+      "statement": "Prove slack≥0 iff total planted area≤available area; moving area between two crops preserves slack if total area is unchanged.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about landUseSlack, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Available 10, planted 4 and 6 yields zero; 11 total is negative.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A011",
+      "family": "Seasons and storage",
+      "title": "Retained stock — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.retainedStock",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Usable quantity retained after a storage period.",
+      "statement": "For stock≥0 and retention∈[0,1], 0≤retainedStock≤stock; composition over two periods multiplies retentions.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about retainedStock, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Stock 10 retained at .8 then .5 gives 4.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A012",
+      "family": "Seasons and storage",
+      "title": "Storage loss — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.storageLoss",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Physical stock lost under fractional retention.",
+      "statement": "For stock≥0 and retention∈[0,1], storageLoss≥0 and retainedStock stock retention + storageLoss stock retention = stock.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about storageLoss, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Stock 10 and retention .8 gives retained stock 8, loss 2, sum 10; full retention gives zero loss.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A011"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A013",
+      "family": "Seasons and storage",
+      "title": "Stock after flow — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.stockAfterFlow",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "End-of-period usable stock after retention, fresh harvest and withdrawal.",
+      "statement": "Nonnegative final stock iff withdrawals≤retainedStock+harvest; show flow conservation with storageLoss.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about stockAfterFlow, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Stock 10, .8, harvest 3, withdrawal 5 gives 6.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A011",
+        "A012"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A014",
+      "family": "Seasons and storage",
+      "title": "Stock shortfall — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.stockShortfall",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Unserved physical stock demand after consuming available supply.",
+      "statement": "Prove stockShortfall=0 iff demand≤available, and exact nonnegativity; 1-Lipschitz in available amount.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about stockShortfall, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Available 3, demand 5 gives 2; equal quantities yield zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A015",
+      "family": "Seasons and storage",
+      "title": "Storage capacity excess — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.storageCapacityExcess",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Usable quantity in excess of finite storage capacity.",
+      "statement": "Prove capacity excess vanishes iff stock≤capacity; adding capacity by δ≥0 reduces excess by at most δ.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about storageCapacityExcess, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Stock 10, capacity 8 gives 2; capacity expansion to 12 gives zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A016",
+      "family": "Seasons and storage",
+      "title": "Usable harvest — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.usableHarvest",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Market-usable harvest after physical losses and a quality acceptance fraction.",
+      "statement": "If grossHarvest≥0 and rates∈[0,1], usableHarvest∈[0,grossHarvest]; lossRate=1 implies zero.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about usableHarvest, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: 100×.8×.9=72.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A017",
+      "family": "Seasons and storage",
+      "title": "Storage cost — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.storageCost",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "A linear inventory service bill containing fixed and volume-duration charges.",
+      "statement": "For nonnegative quantity, hours and fee, storage cost is monotone in each; exact marginal quantity cost = hours×unit fee.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about storageCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Fixed 4, quantity 3, hours 2, fee 1 gives 10.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A018",
+      "family": "Seasons and storage",
+      "title": "Carry over value — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.carryOverValue",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Future sale value of retained inventory net of storage expense (before time discount).",
+      "statement": "Storing beats immediate value iff futurePrice×retainedStock ≥ storageBill+currentPrice×stock.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about carryOverValue, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Stock 5, retention .8, future 3, bill 2 gives value 10.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A011",
+        "A017"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A019",
+      "family": "Seasons and storage",
+      "title": "Seasonal coverage ratio — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.seasonalCoverageRatio",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Demand-weighted fraction of seasonal requirements served, capped at each season's requirement.",
+      "statement": "With served,required≥0 and positive total requirement, ratio∈[0,1]; full coverage implies 1.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about seasonalCoverageRatio, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Required (2,2), served (3,1) yields 3/4 not 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A014"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A020",
+      "family": "Seasons and storage",
+      "title": "Discounted storage cost — exact certificate",
+      "declaration": "AgriLib.SeasonsStorage.discountedStorageCost",
+      "module": "AgriLib.SeasonsStorage",
+      "description": "Present value of a finite sequence of period storage bills.",
+      "statement": "Prove zero-horizon and successor decomposition; for discount≥0 and all bills≥0, present cost is nonnegative.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about discountedStorageCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Bills 4,6, discount .5 and horizon 2 gives 7.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A017"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A021",
+      "family": "Water and irrigation",
+      "title": "Net irrigation demand — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.netIrrigationDemand",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Crop water demand not met by effective rainfall.",
+      "statement": "Increasing rain weakly decreases residual requirement, and rain≥demand iff residual is zero.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about netIrrigationDemand, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Demand 12, rain 5 gives 7; rain 15 gives zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A022",
+      "family": "Water and irrigation",
+      "title": "Gross irrigation demand — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.grossIrrigationDemand",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Diversion volume needed to deliver net demand at positive conveyance/application efficiency.",
+      "statement": "If netDemand≥0 and 0<efficiency≤1, gross≥net and efficiency×gross=net.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about grossIrrigationDemand, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Net 8 and efficiency .8 gives gross 10.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A021"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A023",
+      "family": "Water and irrigation",
+      "title": "Water balance — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.waterBalance",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Reservoir volume accounting for all specified inflows and withdrawals.",
+      "statement": "Releasing δ additional volume decreases final stock by δ; nonnegative stock iff withdrawals≤supplies.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about waterBalance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 10, inflow 3, rain 1, release 5, evaporation 2, seepage 1 gives 6.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A024",
+      "family": "Water and irrigation",
+      "title": "Pump energy — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.pumpEnergy",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Idealized pump input energy in joules if SI parameters are used; efficiency must be positive.",
+      "statement": "With nonnegative physical inputs and efficiency∈(0,1], energy≥hydraulic work; for fixed positive efficiency linearity in volume.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about pumpEnergy, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Density 1, gravity 10, volume 2, head 3, efficiency .5 gives 120.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A025",
+      "family": "Water and irrigation",
+      "title": "Pumping cost — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.pumpingCost",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Electricity bill including explicit conversion from joules to billing units and fixed charges.",
+      "statement": "For positive conversion and nonnegative tariff, pumping cost increases monotonically with energy; zero energy leaves fixed charge.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about pumpingCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Energy 7200000 J, 3600000 J/unit, tariff 3, fixed 1 gives 7.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A024"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A026",
+      "family": "Water and irrigation",
+      "title": "Water use productivity — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.waterUseProductivity",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Harvest output per unit of consumed water; waterUsed is positive in meaningful comparisons.",
+      "statement": "For positive water use, comparing productivities is equivalent to cross-multiplying positive denominators.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about waterUseProductivity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Harvest 8/water 2 beats harvest 12/water 4; preserve equality.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A027",
+      "family": "Water and irrigation",
+      "title": "Uniformity coefficient — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.uniformityCoefficient",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "A normalized absolute delivery-error measure relative to target volumes (not a standardized field index).",
+      "statement": "For positive total target, coefficient≤1; coefficient=1 iff each absolute difference is zero. May be negative under severe error.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about uniformityCoefficient, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Target (2,2), actual (1,3) yields 1/2; exact deliveries give 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A028",
+      "family": "Water and irrigation",
+      "title": "Safe reservoir release — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.safeReservoirRelease",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Maximum nonnegative planned release leaving a reserve when reserve survival is possible.",
+      "statement": "For nonnegative release, if opening+inflow≥reserve+loss, release≤safeReservoirRelease iff opening+inflow−loss−release≥reserve. If pre-release stock is below reserve, no nonnegative release can preserve reserve.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about safeReservoirRelease, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 10, inflow 2, reserve 4, loss 1 permits release 7. Pre-release stock 1, reserve 2 cannot be repaired by a nonnegative release; release −1 would spuriously meet it.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A023"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A029",
+      "family": "Water and irrigation",
+      "title": "Tiered water bill — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.tieredWaterBill",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Two-tier volumetric water tariff with fixed charge and capped lower-price quantity.",
+      "statement": "If quantity,limit≥0 and rates≥0, bill monotone; establish exact formula on each side and equality at breakpoint.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about tieredWaterBill, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Limit 10, rates 1 and 2, quantity 12, fixed 3 gives 17.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A030",
+      "family": "Water and irrigation",
+      "title": "Allocation deficit — exact certificate",
+      "declaration": "AgriLib.WaterIrrigation.allocationDeficit",
+      "module": "AgriLib.WaterIrrigation",
+      "description": "Total unmet irrigation need across farms without allowing oversupply to offset other farms' shortage.",
+      "statement": "Show total deficit≥max 0 (sum needs−sum allocated); zero iff every farm is covered.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about allocationDeficit, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Needs (2,2), allocation (3,1): aggregate balanced but deficit 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A021"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A031",
+      "family": "Nutrition and food access",
+      "title": "Usable food stock — exact certificate",
+      "declaration": "AgriLib.NutritionData.usableFoodStock",
+      "module": "AgriLib.NutritionData",
+      "description": "Edible retained food mass available for purchase/preparation.",
+      "statement": "For gross≥0 and both fractions∈[0,1], usableFoodStock lies in [0,gross]; zero retention gives 0.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about usableFoodStock, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Gross 20, edible .75, retention .8 gives 12.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A032",
+      "family": "Nutrition and food access",
+      "title": "Nutrient upper slack — exact certificate",
+      "declaration": "AgriLib.NutritionData.nutrientUpperSlack",
+      "module": "AgriLib.NutritionData",
+      "description": "Remaining allowable quantity of nutrient j before its upper bound; negative means excess.",
+      "statement": "Prove upper slack≥0 iff j-total≤upper j; construct an adequate smaller basket with nutrient maxima where full stock violates a maximum, so minimum-only full-stock equivalence does not extend to maxima.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about nutrientUpperSlack, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: A=I, requirements (1,1), upper bounds (2,2), stock (3,3): basket (1,1) is adequate within both bounds; full-stock upper slack is −1 in both nutrients.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A033",
+      "family": "Nutrition and food access",
+      "title": "Diet budget slack — exact certificate",
+      "declaration": "AgriLib.NutritionData.dietBudgetSlack",
+      "module": "AgriLib.NutritionData",
+      "description": "Money remaining after purchasing a divisible food basket at supplied prices.",
+      "statement": "For nonnegative prices, increasing any quantity cannot increase slack; affordability iff slack≥0.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about dietBudgetSlack, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Prices (2,5), basket (1,2), budget 12 gives 0.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A034",
+      "family": "Nutrition and food access",
+      "title": "Nutrient coverage ratio — exact certificate",
+      "declaration": "AgriLib.NutritionData.nutrientCoverageRatio",
+      "module": "AgriLib.NutritionData",
+      "description": "Fraction of a positive single nutrient requirement covered, capped at one.",
+      "statement": "If required>0 and delivered≥0, ratio∈[0,1]; equals 1 iff requirement is covered.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about nutrientCoverageRatio, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Delivered 6, required 4 gives 1; delivered 2 gives 1/2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A035",
+      "family": "Nutrition and food access",
+      "title": "Serving cost — exact certificate",
+      "declaration": "AgriLib.NutritionData.servingCost",
+      "module": "AgriLib.NutritionData",
+      "description": "Cost of a specified quantity of servings from a batch with divisible portions.",
+      "statement": "For positive batchServings and nonnegative quantities, serving cost is linear in portions and equals batchCost at total servings.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about servingCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Batch cost 12, serves 6, portions 2 gives 4.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A036",
+      "family": "Nutrition and food access",
+      "title": "Shared meal demand — exact certificate",
+      "declaration": "AgriLib.NutritionData.sharedMealDemand",
+      "module": "AgriLib.NutritionData",
+      "description": "Total required amount of one ingredient for common-recipe portions serving multiple households/people.",
+      "statement": "Prove equals sum of individual recipe demands; monotone in portions if recipe quantity nonnegative.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about sharedMealDemand, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Portions 2 and 3, ingredient .2 units per serving gives 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A035"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A037",
+      "family": "Nutrition and food access",
+      "title": "Weighted shortage — exact certificate",
+      "declaration": "AgriLib.NutritionData.weightedShortage",
+      "module": "AgriLib.NutritionData",
+      "description": "Weighted aggregate physical shortages, retaining the native minimum-stock certificate.",
+      "statement": "With strictly positive weights, weighted shortage=0 iff every nutrient shortage is zero; combine native feasibility criterion under nonnegative yields/stocks.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about weightedShortage, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Two nutrient deficits 0,1 with weights 2,3 gives 3; zero-weight falsifier.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A038",
+      "family": "Nutrition and food access",
+      "title": "Meal range penalty — exact certificate",
+      "declaration": "AgriLib.NutritionData.mealRangePenalty",
+      "module": "AgriLib.NutritionData",
+      "description": "Piecewise-linear penalty outside a target nutrient interval.",
+      "statement": "If weights>0 and low≤high, penalty=0 iff nutrient lies in interval; nonnegative for all nutrient quantities.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about mealRangePenalty, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Range [2,4], weights 3 and 2: at 1 penalty 3, at 5 penalty 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A032"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A039",
+      "family": "Nutrition and food access",
+      "title": "Food prices after loss — exact certificate",
+      "declaration": "AgriLib.NutritionData.foodPricesAfterLoss",
+      "module": "AgriLib.NutritionData",
+      "description": "Purchase cost per unit of usable food after edible and retained fractions; denominator must be positive.",
+      "statement": "For purchasePrice≥0 and positive fractions≤1, effective usable-unit price≥purchasePrice; equality when fractions both one.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about foodPricesAfterLoss, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Purchase price 3, .75 edible × .8 retention gives 5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A031"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A040",
+      "family": "Nutrition and food access",
+      "title": "Restoration budget gap — exact certificate",
+      "declaration": "AgriLib.NutritionData.restorationBudgetGap",
+      "module": "AgriLib.NutritionData",
+      "description": "Minimum cash addition required to cover a supplied repair expense, separate from physical feasibility.",
+      "statement": "For nonnegative available budget, gap is least nonnegative subsidy making availableBudget+subsidy≥verifiedRepairCost; not claim of physical restoration.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about restorationBudgetGap, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Budget 3, specified repair cost 5 gives gap 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A033"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A041",
+      "family": "Farm cash flow and finance",
+      "title": "Crop revenue — exact certificate",
+      "declaration": "AgriLib.FarmFinance.cropRevenue",
+      "module": "AgriLib.FarmFinance",
+      "description": "Gross receipts from finite delivered crop quantities and unit sale prices.",
+      "statement": "Nonnegative quantities/prices give nonnegative revenue; exact linearity in sold quantities.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about cropRevenue, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Sold (2,3), prices (4,5) yield 23.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A042",
+      "family": "Farm cash flow and finance",
+      "title": "Contribution margin — exact certificate",
+      "declaration": "AgriLib.FarmFinance.contributionMargin",
+      "module": "AgriLib.FarmFinance",
+      "description": "Operating contribution before fixed expense, accounting for variable unit cost.",
+      "statement": "Prove revenue minus variable cost identity; for all sold≥0 and sales prices≥costs, margin≥0.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about contributionMargin, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Sale 5, cost 3, quantity 4 yields 8.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A041"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A043",
+      "family": "Farm cash flow and finance",
+      "title": "Farm operating surplus — exact certificate",
+      "declaration": "AgriLib.FarmFinance.farmOperatingSurplus",
+      "module": "AgriLib.FarmFinance",
+      "description": "Operating surplus after variable and fixed expenses.",
+      "statement": "Break-even iff revenue≥variable+fixed costs; adding cost δ reduces surplus by δ.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about farmOperatingSurplus, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Revenue 15, variable 8, fixed 7 breaks even.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A042"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A044",
+      "family": "Farm cash flow and finance",
+      "title": "Period cash after — exact certificate",
+      "declaration": "AgriLib.FarmFinance.periodCashAfter",
+      "module": "AgriLib.FarmFinance",
+      "description": "End-of-period liquid cash with receipts and three expense categories.",
+      "statement": "Derive nonnegative cash iff total paid obligations≤opening+receipts; exact conservation identity.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about periodCashAfter, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 4, receipt 5, expenses 2,3,1 gives 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A045",
+      "family": "Farm cash flow and finance",
+      "title": "Simple loan repayment — exact certificate",
+      "declaration": "AgriLib.FarmFinance.simpleLoanRepayment",
+      "module": "AgriLib.FarmFinance",
+      "description": "Single-period total principal and simple interest at supplied rate.",
+      "statement": "For principal,rate≥0, repayment≥principal, and rate increase δ adds principal×δ.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about simpleLoanRepayment, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Principal 10, rate .1 gives 11; zero rate principal unchanged.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A046",
+      "family": "Farm cash flow and finance",
+      "title": "Capitalized debt — exact certificate",
+      "declaration": "AgriLib.FarmFinance.capitalizedDebt",
+      "module": "AgriLib.FarmFinance",
+      "description": "Outstanding debt under compounding and no intervening repayments.",
+      "statement": "Nonnegative principal/rate imply debt nondecreasing in periods; prove successor relation and period-zero boundary.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about capitalizedDebt, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Principal 10 at .1 for two periods yields 12.1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A045"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A047",
+      "family": "Farm cash flow and finance",
+      "title": "Cash balance prefix — exact certificate",
+      "declaration": "AgriLib.FarmFinance.cashBalancePrefix",
+      "module": "AgriLib.FarmFinance",
+      "description": "Cash balance after a finite prefix of operating net flows.",
+      "statement": "Prove prefix successor identity, and monotonicity when all new net flows are nonnegative.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about cashBalancePrefix, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 3, flows -4,5 leaves balances -1 then 4.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A044"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A048",
+      "family": "Farm cash flow and finance",
+      "title": "Peak bridge need — exact certificate",
+      "declaration": "AgriLib.FarmFinance.peakBridgeNeed",
+      "module": "AgriLib.FarmFinance",
+      "description": "Maximum nonnegative liquidity injection covering every prefix of a finite cash-flow schedule.",
+      "statement": "Prove bridge need is the least nonnegative uniform injection keeping every prefix cash nonnegative; attained witness by finite sup'.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about peakBridgeNeed, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 3, flows -4,5: bridge 1; horizon zero covers negative opening if any.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A047"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A049",
+      "family": "Farm cash flow and finance",
+      "title": "Discounted farm profit — exact certificate",
+      "declaration": "AgriLib.FarmFinance.discountedFarmProfit",
+      "module": "AgriLib.FarmFinance",
+      "description": "Finite-horizon present value of net operating profits by period.",
+      "statement": "Prove exact additivity in profit flows, and zero-horizon/one-period cases; discount zero ignores later flows.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about discountedFarmProfit, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Profit 2,6, discount .5 gives 5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A043"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A050",
+      "family": "Farm cash flow and finance",
+      "title": "Debt coverage margin — exact certificate",
+      "declaration": "AgriLib.FarmFinance.debtCoverageMargin",
+      "module": "AgriLib.FarmFinance",
+      "description": "Cash remaining after scheduled debt service; negative means a shortfall.",
+      "statement": "Margin≥0 iff debt service can be covered by operating cash; under positive service connect to coverage ratio≥1.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about debtCoverageMargin, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cash 15, debt 12 gives margin 3; cash 8, service 10 gives -2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A045"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A051",
+      "family": "Agricultural risk and resilience",
+      "title": "Mean return — exact certificate",
+      "declaration": "AgriLib.Risk.meanReturn",
+      "module": "AgriLib.Risk",
+      "description": "Weighted scenario return; this is an expectation when weights are a probability law.",
+      "statement": "With nonnegative weights summing to one, mean lies between common lower/upper bounds and preserves constant outcomes.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about meanReturn, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Equal weights, outcomes 2 and 4 gives 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A052",
+      "family": "Agricultural risk and resilience",
+      "title": "Return variance — exact certificate",
+      "declaration": "AgriLib.Risk.returnVariance",
+      "module": "AgriLib.Risk",
+      "description": "Weighted squared deviation from mean return for normalized weights.",
+      "statement": "Nonnegative weights imply variance≥0; weights summing to one give variance zero for constant returns.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about returnVariance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Equal weights, outcomes 2 and 4: variance 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A053",
+      "family": "Agricultural risk and resilience",
+      "title": "Downside exposure — exact certificate",
+      "declaration": "AgriLib.Risk.downsideExposure",
+      "module": "AgriLib.Risk",
+      "description": "Expected amount by which a target is missed, ignoring positive excess.",
+      "statement": "With nonnegative weights, downside≥0; with all positive weights, zero iff every outcome reaches target.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about downsideExposure, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Outcomes (0,4), target 2, equal weights yield 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A054",
+      "family": "Agricultural risk and resilience",
+      "title": "Shortage probability — exact certificate",
+      "declaration": "AgriLib.Risk.shortageProbability",
+      "module": "AgriLib.Risk",
+      "description": "Total probability weight assigned to outcomes strictly below target; equality is not shortage.",
+      "statement": "For probability weights, result in [0,1] and monotone in target; strict cutoff treatment at equality.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about shortageProbability, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Outcomes 2,4, equal weights, target 2 gives 0; target 3 gives 1/2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A055",
+      "family": "Agricultural risk and resilience",
+      "title": "Worst scenario loss — exact certificate",
+      "declaration": "AgriLib.Risk.worstScenarioLoss",
+      "module": "AgriLib.Risk",
+      "description": "Maximum loss attainable across a finite nonempty scenario family, regardless of probabilities.",
+      "statement": "Prove each scenario loss≤worstScenarioLoss and an attaining scenario exists; no normalized weights needed.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about worstScenarioLoss, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Losses -1,5,2 yield 5; singleton exact.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A056",
+      "family": "Agricultural risk and resilience",
+      "title": "Tail risk at threshold — exact certificate",
+      "declaration": "AgriLib.Risk.tailRiskAtThreshold",
+      "module": "AgriLib.Risk",
+      "description": "Rockafellar-style tail-risk objective at one supplied threshold; minimization over thresholds is a separate theorem.",
+      "statement": "For 0<tau≤1 and probability weights, prove objective≥mean loss for every threshold; test constant losses.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about tailRiskAtThreshold, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Loss (0,8), equal probability, tau=.5 and threshold 0 gives 8.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051",
+        "A053"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A057",
+      "family": "Agricultural risk and resilience",
+      "title": "Default probability — exact certificate",
+      "declaration": "AgriLib.Risk.defaultProbability",
+      "module": "AgriLib.Risk",
+      "description": "Probability weight of situations where liquid cash is below scheduled debt service.",
+      "statement": "For probability weights, default probability∈[0,1]; increasing cash pointwise cannot increase default probability.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about defaultProbability, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cash 3,8 vs debt 5, equal probabilities gives .5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A050",
+        "A054"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A058",
+      "family": "Agricultural risk and resilience",
+      "title": "Certainty equivalent — exact certificate",
+      "declaration": "AgriLib.Risk.certaintyEquivalent",
+      "module": "AgriLib.Risk",
+      "description": "Mean-variance certainty-equivalent proxy, assuming compatible cardinal units.",
+      "statement": "For nonnegative weights and risk aversion, certainty equivalent≤mean and is antitone in risk aversion.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about certaintyEquivalent, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Mean 3, variance 1, risk aversion 2 gives 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051",
+        "A052"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A059",
+      "family": "Agricultural risk and resilience",
+      "title": "Realized regret — exact certificate",
+      "declaration": "AgriLib.Risk.realizedRegret",
+      "module": "AgriLib.Risk",
+      "description": "Nonnegative shortfall from a supplied scenario-specific benchmark.",
+      "statement": "Regret vanishes iff achieved≥benchmark; if benchmark is upper bound then equals benchmark−achieved.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about realizedRegret, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Benchmark 4, achieved 1 yields 3; achieved 5 yields zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A060",
+      "family": "Agricultural risk and resilience",
+      "title": "Return covariance — exact certificate",
+      "declaration": "AgriLib.Risk.returnCovariance",
+      "module": "AgriLib.Risk",
+      "description": "Weighted covariance of two scenario return sequences under normalized weights.",
+      "statement": "Prove symmetry and diagonal equals returnVariance; covariance vanishes for a constant variable with probability weights.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about returnCovariance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Equal-weight x=(1,3), y=(3,1) covariance -1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A051",
+        "A052"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A061",
+      "family": "Yield response and output",
+      "title": "Limiting factor yield — exact certificate",
+      "declaration": "AgriLib.Yield.limitingFactorYield",
+      "module": "AgriLib.Yield",
+      "description": "Leontief-style output cap determined by potential and two separately supplied supported yields.",
+      "statement": "Prove yield equals least of three constraints and nonnegative for nonnegative capacities; all constraints upper-bound yield.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about limitingFactorYield, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Potential 8, water 5, nutrients 6 gives 5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A062",
+      "family": "Yield response and output",
+      "title": "Saturating fertilizer yield — exact certificate",
+      "declaration": "AgriLib.Yield.saturatingFertilizerYield",
+      "module": "AgriLib.Yield",
+      "description": "Illustrative Michaelis–Menten-style response to nonnegative fertilizer and positive half-saturation; not an empirical law.",
+      "statement": "For potential≥0, fertilizer≥0, halfSaturation>0, response in [0,potential] and monotone in fertilizer; at half-saturation yield is potential/2.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about saturatingFertilizerYield, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Potential 10, half 3, fertilizer 3 yields 5; fertilizer zero yields zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A063",
+      "family": "Yield response and output",
+      "title": "Incremental yield gain — exact certificate",
+      "declaration": "AgriLib.Yield.incrementalYieldGain",
+      "module": "AgriLib.Yield",
+      "description": "Output gain caused by a supplied change in yield-per-area over a fixed harvested area.",
+      "statement": "If after≥before and area≥0, gain≥0; compare with actual total output difference at fixed area.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about incrementalYieldGain, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Yield rise 2→3 over area 5 gives 5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A064",
+      "family": "Yield response and output",
+      "title": "Harvest index — exact certificate",
+      "declaration": "AgriLib.Yield.harvestIndex",
+      "module": "AgriLib.Yield",
+      "description": "Economic harvested mass fraction of above-ground biomass, denominator positive.",
+      "statement": "If 0≤economicYield≤biomass and biomass>0, index∈[0,1].",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about harvestIndex, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Economic 3, biomass 6 gives .5; equal gives 1.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A065",
+      "family": "Yield response and output",
+      "title": "Marketable output — exact certificate",
+      "declaration": "AgriLib.Yield.marketableOutput",
+      "module": "AgriLib.Yield",
+      "description": "Marketable mass from area, gross yield per area, grading fraction and post-harvest loss.",
+      "statement": "Nonnegative yield/area and fractions∈[0,1] imply marketable output≤grossYield×area.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about marketableOutput, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Yield 2, area 10, grade .8, loss .25 gives 12.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A016"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A066",
+      "family": "Yield response and output",
+      "title": "Yield gap — exact certificate",
+      "declaration": "AgriLib.Yield.yieldGap",
+      "module": "AgriLib.Yield",
+      "description": "Nonnegative difference between supplied attainable and actual yield levels.",
+      "statement": "Prove gap=0 iff actual≥attainable; raising actual weakly lowers the gap.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about yieldGap, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Attainable 7, actual 4 gives 3; actual 8 gives zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A067",
+      "family": "Yield response and output",
+      "title": "Stand yield — exact certificate",
+      "declaration": "AgriLib.Yield.standYield",
+      "module": "AgriLib.Yield",
+      "description": "Yield per area determined by plant density, conditional survival and mass per surviving plant.",
+      "statement": "For nonnegative density/individual yield and survival in [0,1], standYield≤density×individualYield.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about standYield, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Density 100, survival .8, yield .02 gives 1.6.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A008"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A068",
+      "family": "Yield response and output",
+      "title": "Yield response ratio — exact certificate",
+      "declaration": "AgriLib.Yield.yieldResponseRatio",
+      "module": "AgriLib.Yield",
+      "description": "Average incremental yield response per positive added input unit, not an infinitesimal derivative.",
+      "statement": "For positive input increments, compare response ratios by cross-multiplication. Additional input pays iff cropPrice×deltaYield≥unitInputCost×deltaInput; only for cropPrice>0 divide further to compare ratio with unitInputCost/cropPrice.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about yieldResponseRatio, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Increment 5 from input 2 gives 2.5; price 2 covers cost 4 per input. At crop price zero and positive input cost, additional input does not pay.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A063"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A069",
+      "family": "Yield response and output",
+      "title": "Labor productivity — exact certificate",
+      "declaration": "AgriLib.Yield.laborProductivity",
+      "module": "AgriLib.Yield",
+      "description": "Marketable output per positive labor hour.",
+      "statement": "Scaling both mass and hours by the same positive factor preserves productivity; prove meaningful denominator condition.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about laborProductivity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Mass 20 per 5 hours equals 40 per 10 hours.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A065"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A070",
+      "family": "Yield response and output",
+      "title": "Rotation average yield — exact certificate",
+      "declaration": "AgriLib.Yield.rotationAverageYield",
+      "module": "AgriLib.Yield",
+      "description": "Area-weighted average yield across crop rotation parcels with positive total area; units must be comparable.",
+      "statement": "Under nonnegative areas and positive sum, average lies between common min/max crop yields; uniform yields give same value.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about rotationAverageYield, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Areas 1,3, yields 2,6 gives 5.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A010"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A071",
+      "family": "Farm production and scarce inputs",
+      "title": "Input requirement — exact certificate",
+      "declaration": "AgriLib.Production.inputRequirement",
+      "module": "AgriLib.Production",
+      "description": "Total resource consumption under a finite linear production-activity model.",
+      "statement": "With intensity≥0, monotone in activity quantities; exact linearity in activity addition.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about inputRequirement, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Intensities 2,3 and activities 4,1 yield 11.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A072",
+      "family": "Farm production and scarce inputs",
+      "title": "Remaining resource — exact certificate",
+      "declaration": "AgriLib.Production.remainingResource",
+      "module": "AgriLib.Production",
+      "description": "Resource capacity left after all production activities.",
+      "statement": "Margin≥0 iff activity requirements≤capacity; under nonnegative intensities remainingResource is antitone in activity quantities and monotone in capacity.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about remainingResource, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Capacity 12, demand 11 leaves 1; increasing demand to 12 leaves 0.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A071"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A073",
+      "family": "Farm production and scarce inputs",
+      "title": "Production feasible — exact certificate",
+      "declaration": "AgriLib.Production.productionFeasible",
+      "module": "AgriLib.Production",
+      "description": "Feasibility of nonnegative activities under all resource capacity constraints.",
+      "statement": "Under nonnegative capacities, zero production feasible; under nonnegative intensity any componentwise reduction of feasible nonnegative activities remains feasible.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about productionFeasible, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Two resources and activities: test one violated row and the zero vector.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A072"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A074",
+      "family": "Farm production and scarce inputs",
+      "title": "Fixed variable cost — exact certificate",
+      "declaration": "AgriLib.Production.fixedVariableCost",
+      "module": "AgriLib.Production",
+      "description": "Production cost with a shared fixed expense and linear variable activity costs.",
+      "statement": "For componentwise nonnegative unit costs and activities, total≥fixed; prove exact price-weighted cost difference between two activity vectors.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about fixedVariableCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Fixed 4, costs (2,3), activities (4,1) yield 15. Dropping activity nonnegativity: fixed 4, unit cost 2 and activity −1 gives 2 < fixed.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A075",
+      "family": "Farm production and scarce inputs",
+      "title": "Average production cost — exact certificate",
+      "declaration": "AgriLib.Production.averageProductionCost",
+      "module": "AgriLib.Production",
+      "description": "Average total cost per positive physical output.",
+      "statement": "For fixed total cost fixed+variableExpense≥0, increasing positive output weakly lowers average cost. Strict decrease holds for strictly increasing positive output when total cost>0 (e.g. fixed>0 and variableExpense≥0).",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about averageProductionCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Total cost 12 at output 3 gives 4; output 6 gives 2. Fixed cost 1 with variable expense −1 gives average 0 at outputs 1 and 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A074"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A076",
+      "family": "Farm production and scarce inputs",
+      "title": "Discrete marginal cost — exact certificate",
+      "declaration": "AgriLib.Production.discreteMarginalCost",
+      "module": "AgriLib.Production",
+      "description": "Finite-change average cost of an output increment; increment must be positive.",
+      "statement": "At affine cost c(x)=a+b*x and positive increment, marginal cost equals b independently of output.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about discreteMarginalCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cost 5+3*x, increment 2 gives 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A074"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A077",
+      "family": "Farm production and scarce inputs",
+      "title": "Labor requirement — exact certificate",
+      "declaration": "AgriLib.Production.laborRequirement",
+      "module": "AgriLib.Production",
+      "description": "Total labor hours required by finite task frequencies and duration coefficients.",
+      "statement": "For nonnegative job durations/counts, labor requirement≥0; show linearity when adding job frequencies.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about laborRequirement, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Jobs (2,3), hours (4,1) gives 11 hours.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A071"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A078",
+      "family": "Farm production and scarce inputs",
+      "title": "Capacity utilization — exact certificate",
+      "declaration": "AgriLib.Production.capacityUtilization",
+      "module": "AgriLib.Production",
+      "description": "Fraction of a positive production capacity used by actual throughput.",
+      "statement": "If 0≤actual≤capacity and capacity>0, utilization lies in [0,1]; equality to one iff actual equals capacity.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about capacityUtilization, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Actual 8, capacity 10 yields .8.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A079",
+      "family": "Farm production and scarce inputs",
+      "title": "Processing output — exact certificate",
+      "declaration": "AgriLib.Production.processingOutput",
+      "module": "AgriLib.Production",
+      "description": "Usable processed output from raw input, conversion fraction and recovery fraction.",
+      "statement": "For input≥0 and fractions∈[0,1], output≤raw input; exact losses split conversion and recovery sequentially.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about processingOutput, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Input 100, conversion .8, recovery .75 yields 60.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A080",
+      "family": "Farm production and scarce inputs",
+      "title": "Net resource value — exact certificate",
+      "declaration": "AgriLib.Production.netResourceValue",
+      "module": "AgriLib.Production",
+      "description": "Economic surplus after charging all specified resource usages at supplied prices.",
+      "statement": "For nonnegative prices and componentwise higher consumption at fixed gross value, net value weakly decreases; exact price-weighted changes.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about netResourceValue, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Gross 20, prices (2,3), use (1,2) yields 12.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A071"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A081",
+      "family": "Food logistics and market delivery",
+      "title": "Route delivered — exact certificate",
+      "declaration": "AgriLib.Logistics.routeDelivered",
+      "module": "AgriLib.Logistics",
+      "description": "Usable delivery from dispatched quantity and route retention fraction.",
+      "statement": "With shipped≥0 and retention∈[0,1], delivered≤shipped, and serial-route retentions compose multiplicatively.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about routeDelivered, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: 10 at .8 then .5 yields delivered 4.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A082",
+      "family": "Food logistics and market delivery",
+      "title": "Route cost — exact certificate",
+      "declaration": "AgriLib.Logistics.routeCost",
+      "module": "AgriLib.Logistics",
+      "description": "Transport charge with a fixed fee and mass-distance variable rate.",
+      "statement": "For nonnegative distance and rate, marginal shipped amount costs distance×rate; show nonnegative total under all nonnegative inputs.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about routeCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Qty 3, distance 5, rate 2, fee 4 yields 34.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A083",
+      "family": "Food logistics and market delivery",
+      "title": "Route capacity slack — exact certificate",
+      "declaration": "AgriLib.Logistics.routeCapacitySlack",
+      "module": "AgriLib.Logistics",
+      "description": "Unused route capacity; negative signals overload.",
+      "statement": "Prove slack≥0 iff shipped≤capacity; adding dispatch δ changes slack by exactly -δ.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about routeCapacitySlack, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Capacity 10, dispatch 8 gives slack 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A084",
+      "family": "Food logistics and market delivery",
+      "title": "Hub balance — exact certificate",
+      "declaration": "AgriLib.Logistics.hubBalance",
+      "module": "AgriLib.Logistics",
+      "description": "Net stock at a logistics hub after route arrivals, departures and losses.",
+      "statement": "Show zero-loss conservation over a finite set of hubs when paired inbound/outbound flows match exactly. Locally, hubBalance≥0 iff total outbound+loss≤opening+total inbound.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about hubBalance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Opening 3, arrivals 10, departures 8, loss 1 leaves 4. Opening 1, no arrivals/departures, loss 2 leaves −1 even with no withdrawals.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A085",
+      "family": "Food logistics and market delivery",
+      "title": "Shipment mass distance — exact certificate",
+      "declaration": "AgriLib.Logistics.shipmentMassDistance",
+      "module": "AgriLib.Logistics",
+      "description": "Total freight mass-distance work from route quantities and lengths.",
+      "statement": "For nonnegative shipped quantities and route distances, mass-distance metric≥0; prove linearity in shipped amounts and factorization for a constant distance.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about shipmentMassDistance, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Shipments (2,3), distances (5,4) yield 22; zero shipments yield zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A082"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A086",
+      "family": "Food logistics and market delivery",
+      "title": "Delivery time cost — exact certificate",
+      "declaration": "AgriLib.Logistics.deliveryTimeCost",
+      "module": "AgriLib.Logistics",
+      "description": "A supplied linear time cost for delaying usable deliveries.",
+      "statement": "For nonnegative quantity and hourly value, delay δ≥0 adds quantity×δ×value exactly.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about deliveryTimeCost, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Quantity 2, time 3, value 4 gives 24.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A087",
+      "family": "Food logistics and market delivery",
+      "title": "Delay adjusted delivery — exact certificate",
+      "declaration": "AgriLib.Logistics.delayAdjustedDelivery",
+      "module": "AgriLib.Logistics",
+      "description": "Delivered stock after repeated route-period retention.",
+      "statement": "Under shipped≥0 and survival∈[0,1], quantity weakly decreases with number of periods and composition over concatenated periods.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about delayAdjustedDelivery, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: 10 at .8 for 2 periods gives 6.4; 0 periods gives 10.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A081"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A088",
+      "family": "Food logistics and market delivery",
+      "title": "Procurement bill — exact certificate",
+      "declaration": "AgriLib.Logistics.procurementBill",
+      "module": "AgriLib.Logistics",
+      "description": "Divisible supplier procurement bill including per-unit freight only (fixed fees are separate).",
+      "statement": "For nonnegative prices/freight and amounts, nonnegative bill; exact separation into purchase and freight sums.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about procurementBill, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Amounts 2,3, prices 1,2, freight .5,1 gives 12.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A082"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A089",
+      "family": "Food logistics and market delivery",
+      "title": "Inventory transit exposure — exact certificate",
+      "declaration": "AgriLib.Logistics.inventoryTransitExposure",
+      "module": "AgriLib.Logistics",
+      "description": "Value at risk of physical transit loss under supplied scenario loss fractions (not statistical VaR).",
+      "statement": "With nonnegative quantities/values and fractions∈[0,1], exposure between zero and total transit value.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about inventoryTransitExposure, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Quantity 10, value 2, loss .1 gives exposure 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A081"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A090",
+      "family": "Food logistics and market delivery",
+      "title": "Minimum truck count — exact certificate",
+      "declaration": "AgriLib.Logistics.minimumTruckCount",
+      "module": "AgriLib.Logistics",
+      "description": "Integer vehicle count using ceiling division, with positive truck capacity.",
+      "statement": "For capacity>0, minimumTruckCount×capacity≥required and every n with n×capacity≥required satisfies count≤n.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about minimumTruckCount, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Required 11, capacity 5 gives 3; exact multiple 10 gives 2; required 0 gives 0.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A083"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A091",
+      "family": "Cooperatives and affordability",
+      "title": "Household gap — exact certificate",
+      "declaration": "AgriLib.Cooperative.householdGap",
+      "module": "AgriLib.Cooperative",
+      "description": "Nonnegative cash shortfall relative to a supplied adequate basket cost, without asserting physical feasibility.",
+      "statement": "Prove householdGap is least nonnegative grant covering cost with spendableCash; zero iff already affordable.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about householdGap, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cost 8, cash 5 yields 3; cash 9 yields zero.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A092",
+      "family": "Cooperatives and affordability",
+      "title": "Effective grant — exact certificate",
+      "declaration": "AgriLib.Cooperative.effectiveGrant",
+      "module": "AgriLib.Cooperative",
+      "description": "Grant amount applied to a supplied household affordability deficit, excluding excess funding.",
+      "statement": "With nonnegative grant/gap, applied amount lies in [0,gap], equals grant when grant≤gap, and residual gap nonnegative.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about effectiveGrant, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Grant 6, gap 4 applies 4; grant 2 applies 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A091"
+      ],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A093",
+      "family": "Cooperatives and affordability",
+      "title": "Contribution capacity — exact certificate",
+      "declaration": "AgriLib.Cooperative.contributionCapacity",
+      "module": "AgriLib.Cooperative",
+      "description": "Maximum nonnegative cooperative contribution from cash after retaining essential reserves.",
+      "statement": "If cash≥reserve, contribution≤capacity iff cash−contribution≥reserve for nonnegative contributions; if cash<reserve no positive contribution preserves reserve.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about contributionCapacity, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cash 10, reserve 7 yields capacity 3.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "intermediate",
+      "status": "open"
+    },
+    {
+      "id": "A094",
+      "family": "Cooperatives and affordability",
+      "title": "Cooperative pool — exact certificate",
+      "declaration": "AgriLib.Cooperative.cooperativePool",
+      "module": "AgriLib.Cooperative",
+      "description": "Total maximum internal cooperative pool consistent with each member's reserve convention.",
+      "statement": "If every member's cash≥essential reserve, prove any nonnegative contribution vector preserving each reserve has total≤cooperativePool; choose capacities to attain bound. If any member starts below reserve, no nonnegative contribution vector satisfies all original reserve constraints.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about cooperativePool, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cash (6,10), reserves (5,7) yields pool 4 and an attaining contribution vector (1,3). Cash 1, reserve 2 gives capacity 0, but even zero contribution does not restore reserve.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A093"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A095",
+      "family": "Cooperatives and affordability",
+      "title": "Shared equipment bill — exact certificate",
+      "declaration": "AgriLib.Cooperative.sharedEquipmentBill",
+      "module": "AgriLib.Cooperative",
+      "description": "Net cost of shared equipment over one accounting horizon, including an estimated salvage credit.",
+      "statement": "Break-even comparison against alternative service cost; salvage increase δ lowers bill by exactly δ.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about sharedEquipmentBill, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Purchase 20, maint 3, insurance 2, salvage 5 gives 20.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A096",
+      "family": "Cooperatives and affordability",
+      "title": "Proportional cost share — exact certificate",
+      "declaration": "AgriLib.Cooperative.proportionalCostShare",
+      "module": "AgriLib.Cooperative",
+      "description": "Cost share proportional to a nonnegative allocation weight vector with positive total weight.",
+      "statement": "If total weight>0, shares sum exactly to bill; for bill,weights≥0 each share≥0.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about proportionalCostShare, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Bill 12, weights 1 and 2 gives shares 4 and 8.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A095"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A097",
+      "family": "Cooperatives and affordability",
+      "title": "Member arrears — exact certificate",
+      "declaration": "AgriLib.Cooperative.memberArrears",
+      "module": "AgriLib.Cooperative",
+      "description": "Unpaid part of a scheduled contribution, ignoring overpayment.",
+      "statement": "Prove arrears vanish iff payment meets/exceeds schedule, and increasing actualPaid weakly reduces arrears.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about memberArrears, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Schedule 5, paid 3 yields arrears 2.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "starter",
+      "status": "open"
+    },
+    {
+      "id": "A098",
+      "family": "Cooperatives and affordability",
+      "title": "External funding gap — exact certificate",
+      "declaration": "AgriLib.Cooperative.externalFundingGap",
+      "module": "AgriLib.Cooperative",
+      "description": "Minimum outside funding required to meet the specified bill given independent internal contribution caps.",
+      "statement": "If each member's cash≥reserve, prove every reserve-preserving nonnegative contribution vector and nonnegative grant covering bill requires grant≥externalFundingGap, attained by capacity contributions and that grant. If initial reserve constraints are violated, absolute feasibility needs additional reserve repair outside this model.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about externalFundingGap, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Pool 4, bill 7 needs grant 3. Cash 1 below reserve 2 cannot preserve reserve even at zero contribution; do not claim feasibility from externalFundingGap alone.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A094",
+        "A095"
+      ],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A099",
+      "family": "Cooperatives and affordability",
+      "title": "Cooperative service coverage — exact certificate",
+      "declaration": "AgriLib.Cooperative.cooperativeServiceCoverage",
+      "module": "AgriLib.Cooperative",
+      "description": "Requested-service-weighted delivered fraction, capped per member to avoid hiding unmet needs.",
+      "statement": "For nonnegative requests/deliveries and positive total request, coverage in [0,1]; full coverage iff every request met.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about cooperativeServiceCoverage, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Requests (2,2), deliveries (3,1) yields 3/4.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [],
+      "difficulty": "advanced",
+      "status": "open"
+    },
+    {
+      "id": "A100",
+      "family": "Cooperatives and affordability",
+      "title": "Post contribution affordability — exact certificate",
+      "declaration": "AgriLib.Cooperative.postContributionAffordability",
+      "module": "AgriLib.Cooperative",
+      "description": "Cash margin for buying a supplied adequate basket after cooperative contribution and grant.",
+      "statement": "Prove nonnegative margin iff grant≥adequateBasketCost+contribution−cash; combine householdGap to give minimum nonnegative grant after contributions.",
+      "acceptance": [
+        "Prove the stated claim as a reusable Lean theorem about postContributionAffordability, with the stated hypotheses (not a duplicated definition).",
+        "Verify a concrete boundary or counterexample: Cash 10, contribution 3, basket cost 8: grant 1 breaks even.",
+        "Compile warning-fatal, no sorry/admit/custom axioms, standard-only axiom audit and independent kernel replay."
+      ],
+      "dependencies": [
+        "A091",
+        "A093"
+      ],
+      "difficulty": "intermediate",
+      "status": "open"
+    }
+  ]
+}

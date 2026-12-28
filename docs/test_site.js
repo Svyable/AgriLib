@@ -52,6 +52,8 @@ vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'u
     assert.equal(nodes['plot-point'].attrs.cx, px);
     assert.equal(nodes['plot-point'].attrs.cy, py);
   }
+  const checked = data.entries.filter(x=>x.status==='kernel-checked-definition').length;
+  assert.equal(nodes['catalog-results'].children.filter(x=>x.children.some(y=>y.textContent==='KERNEL-CHECKED DEFINITION · NOT A THEOREM')).length, checked);
   const n = data.entries.length;
   assert.equal(nodes['catalog-count'].textContent, n + ' of ' + n + ' declarations');
   if (n) {

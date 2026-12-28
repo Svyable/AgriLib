@@ -52,7 +52,7 @@ def inventory(root, file):
                 scope.pop()
         else:
             decl = re.match(r"^(?:@\[[^\]]+\]\s*)?(?:(?:public|protected|noncomputable)\s+)*"
-                            r"(theorem|lemma)\s+([^\s({:\[]+)", line)
+                            r"(theorem|lemma|def)\s+([^\s({:\[]+)", line)
             if not decl:
                 continue
             kind, short = decl.groups()
@@ -64,6 +64,12 @@ def inventory(root, file):
 def generate(root, commit):
     receipts = json.loads((root / "docs/proof-receipts.json").read_text())
     lookup = {r["name"]: r for r in receipts["entries"]}
+    definition_file = root / "docs/definition-receipts.json"
+    definitions = json.loads(definition_file.read_text()) if definition_file.exists() else None
+    definition_lookup = {r["name"]: r for r in definitions["entries"]} if definitions else {}
+    pins_match = bool(definitions) and all(
+        (root / p).is_file() and hashlib.sha256((root / p).read_bytes()).hexdigest() == digest
+        for p, digest in definitions["dependencySHA256"].items())
     entries = []
     # Only explicitly public source trees; no external or private workspaces.
     paths = sorted(p for folder in ("AgriLib", "AgriLibTest")
@@ -76,13 +82,28 @@ def generate(root, commit):
                               "status": "pinned-proof", "sourceCommit": receipts["proofCommit"],
                               "proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"]})
             else:
-                entry.update({"family": "Regression" if entry["file"].startswith("AgriLibTest/") else "Source inventory",
+                definition = definition_lookup.get(entry["name"])
+                if (pins_match and definition and entry["kind"] == "def"
+                        and definition["file"] == entry["file"]
+                        and definition["sourceSHA256"] == entry["sourceSHA256"]):
+                    entry.update({"family": definition["family"], "summary": definition["summary"],
+                                  "status": "kernel-checked-definition",
+                                  "sourceCommit": definitions["proofCommit"],
+                                  "proofCommit": definitions["proofCommit"],
+                                  "ciRun": definitions["ciRun"], "axioms": definition["axioms"]})
+                    entries.append(entry)
+                    continue
+                entry.update({"family": "Regression" if entry["file"].startswith("AgriLibTest/") else ("Definition" if entry["kind"] == "def" else "Source inventory"),
                               "summary": "Discovered in source; no matching pinned verification receipt.",
                               "status": "source-only", "sourceCommit": commit})
             entries.append(entry)
     return {"schema": 2, "inventoryCommit": commit,
             "proofReceipt": {"proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"],
                              "auditCount": receipts["auditCount"], "toolchain": receipts["toolchain"]},
+            "definitionReceipt": ({"proofCommit": definitions["proofCommit"], "ciRun": definitions["ciRun"],
+                                   "ciJob": definitions["ciJob"], "auditCount": definitions["auditCount"],
+                                   "toolchain": definitions["toolchain"], "dependencyPinsMatch": pins_match}
+                                  if definitions else None),
             "entries": entries}
 
 def main():
@@ -98,8 +119,9 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(data, indent=2) + "\n")
     matched = sum(e["status"] == "pinned-proof" for e in data["entries"])
-    print(f"Inventory: {len(data['entries'])} declarations; {matched} match pinned proof bytes; "
-          f"{len(data['entries'])-matched} source-only.")
+    checked = sum(e["status"] == "kernel-checked-definition" for e in data["entries"])
+    print(f"Inventory: {len(data['entries'])} declarations; {matched} matching pinned proofs; "
+          f"{checked} checked definitions; {len(data['entries'])-matched-checked} source-only.")
 
 if __name__ == "__main__":
     main()

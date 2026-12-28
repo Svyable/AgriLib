@@ -35,10 +35,12 @@ jobs:
           set -euo pipefail
           python3 docs/check_manifest.py
           python3 docs/check_site.py
+          python3 docs/check_tasks.py
           python3 docs/test_generator.py
           node --check docs/app.js
           python3 docs/package_site.py --output "$RUNNER_TEMP/pages" --commit "$GITHUB_SHA"
           node docs/test_site.js "$RUNNER_TEMP/pages/catalog.json"
+          node docs/test_tasks.js "$RUNNER_TEMP/pages/catalog.json" "$RUNNER_TEMP/pages/tasks.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

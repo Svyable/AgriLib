@@ -23,6 +23,10 @@ The two-food regression proves that one required nutrient is initially short by 
 
 These results concern nonnegative yields, minimum-only nutrient requirements, nonnegative stocks, and independent stock limits. They are not clinical nutritional recommendations, nor a calibrated model of a real community.
 
+## Community seed: 100 definitions and 100 open proof tasks
+
+The ten new domain modules supply 100 explicit definitions in soil and crop establishment, seasons and storage, irrigation, nutrition, farm finance, risk, yield, production, logistics and cooperative affordability. The follow-up mathematical statements are intentionally open, not asserted as theorems. Browse the [community task catalog](https://svyable.github.io/AgriLib/tasks/) and [machine-readable task manifest](docs/tasks.json). Run `python3 docs/check_tasks.py` to confirm exact declaration-to-task correspondence.
+
 ## Start contributing
 
 Requires Lean 4.36.0 and the pinned Mathlib revision. Install [Lean](https://lean-lang.org/lean4/doc/setup.html), then:

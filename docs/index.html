@@ -7,13 +7,14 @@
   <meta name="theme-color" content="#123e35">
   <meta name="description" content="AgriLib — an open Lean 4 library for verified agriculture, food systems and resource allocation.">
   <title>AgriLib · Verified agriculture</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav shell">
-    <a class="brand" href="./" aria-label="AgriLib home"><span class="mark" aria-hidden="true">✳</span>AgriLib<span class="version">v0.1</span></a>
-    <nav aria-label="Main navigation"><a href="#library">Library</a><a href="#catalog">Catalog</a><a href="#explore">Explore</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
+    <a class="brand" href="./" aria-label="AgriLib home"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib<span class="version">v0.1</span></a>
+    <nav aria-label="Main navigation"><a href="#library">Library</a><a href="#catalog">Catalog</a><a href="tasks/">Tasks</a><a href="#explore">Explore</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
   </header>
   <main id="main">
     <section class="hero shell">
@@ -112,7 +113,7 @@
     </section>
     <section id="tasks" class="shell tasks section">
       <div class="section-heading"><p class="eyebrow">CONTRIBUTION TASKS</p><h2>Find the next useful proof.</h2><p>Open project opportunities, not claimed or assigned work. Each has a specific mathematical acceptance gate.</p></div>
-      <div class="task-grid">
+      <p class="seed-callout"><strong>New: 100 open community proof tasks.</strong> Search the seed program across ten families, each linked to an actual Lean definition. <a href="tasks/">Open the task catalog ↗</a></p><div class="task-grid">
         <article class="card"><span class="phase">OPEN · FIRST CONTRIBUTION</span><h3>Nutrient upper limits</h3><p>Show where the minimum-only full-stock criterion fails if upper nutrient requirements are imposed.</p><h4>Acceptance gate</h4><ul><li>Reuse the existing finite nutrient matrix.</li><li>Give an explicit Lean counterexample.</li><li>State the changed feasibility assumptions.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
         <article class="card"><span class="phase">OPEN · FOUNDATIONS</span><h3>Seasonal stock conservation</h3><p>Model harvest inflows, withdrawals, and bounded spoilage over a finite time horizon.</p><h4>Acceptance gate</h4><ul><li>Prove a telescoping balance identity.</li><li>Verify nonnegative stocks and a boundary case.</li><li>Provide a reusable interface and regression.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
         <article class="card"><span class="phase">OPEN · INTEGRATION</span><h3>Shared LP bridge</h3><p>Connect physical feasibility to an existing general optimization interface when the relevant dependency lands.</p><h4>Acceptance gate</h4><ul><li>Confirm a pinned public dependency.</li><li>Reuse its native constraints and certificate API.</li><li>Verify a compiling import client, without duplicating an LP solver.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
@@ -131,6 +132,6 @@ cd AgriLib
 lake exe cache get
 lake build</code></pre><p>Lean 4.36.0 · machine-checked math, not a solver.</p></div></div></section>
   </main>
-  <footer class="shell footer"><a class="brand" href="./"><span class="mark" aria-hidden="true">✳</span>AgriLib</a><p>Open-source foundations by Svyable. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant</a>.</p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a></footer>
+  <footer class="shell footer"><a class="brand" href="./"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib</a><p>Open-source foundations by Svyable. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant</a>.</p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a></footer>
   <script src="app.js" defer></script>
 </body></html>

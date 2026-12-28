@@ -11,7 +11,7 @@ from generate_catalog import generate
 root = Path(__file__).resolve().parent.parent
 sha = "1234567890123456789012345678901234567890"
 current = generate(root, sha)
-assert all(e["status"] in {"pinned-proof", "source-only"} for e in current["entries"])
+assert all(e["status"] in {"pinned-proof", "source-only", "kernel-checked-definition"} for e in current["entries"])
 receipts = json.loads((root / "docs/proof-receipts.json").read_text())
 with tempfile.TemporaryDirectory() as d:
     fixture = Path(d)
@@ -40,3 +40,26 @@ with tempfile.TemporaryDirectory() as d:
     assert tested["AgriLib.Nutrition.feasible_iff_fullStock"]["status"] == "source-only"
     assert tested["AgriLibTest.Nutrition.sharp"]["status"] == "pinned-proof"
 print("Generator regression passed: new declaration discovered, stale receipt downgraded, unchanged proof retained.")
+
+# A changed definition or dependency pin must downgrade evidence conservatively.
+definition = json.loads((root / "docs/definition-receipts.json").read_text())
+with tempfile.TemporaryDirectory() as d:
+    fixture = Path(d)
+    (fixture / "docs").mkdir()
+    for manifest in ("proof-receipts.json", "definition-receipts.json"):
+        shutil.copy2(root / "docs" / manifest, fixture / "docs" / manifest)
+    for file in sorted({e["file"] for e in definition["entries"]} | set(definition["dependencySHA256"])):
+        target = fixture / file
+        target.parent.mkdir(parents=True, exist_ok=True)
+        data = subprocess.check_output(["git", "show", f"{definition['proofCommit']}:{file}"], cwd=root) if (root / ".git").exists() else (root / file).read_bytes()
+        target.write_bytes(data)
+    def checked():
+        return {e["name"] for e in generate(fixture, sha)["entries"] if e["status"] == "kernel-checked-definition"}
+    assert len(checked()) == 100
+    altered = fixture / definition["entries"][0]["file"]
+    altered.write_text(altered.read_text() + "\n-- changed definition source\n")
+    assert len(checked()) == 90
+    toolchain = fixture / "lean-toolchain"
+    toolchain.write_text(toolchain.read_text() + "\n")
+    assert len(checked()) == 0
+print("Definition receipt regression passed: all 100 matched, changed source downgraded, changed dependency pins invalidate receipt.")
