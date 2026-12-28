@@ -6,6 +6,8 @@ See LIBLICENSE.md for the project covenant.
 module
 
 public import AgriLib.SoilCrops.LandMatching
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.FinCases
 
