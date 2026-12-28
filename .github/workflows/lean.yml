@@ -100,3 +100,18 @@ jobs:
             lake env lean -DwarningAsError=true "${module//.//}.lean"
             lake env leanchecker -v "$module"
           done < "$RUNNER_TEMP/seed-modules.txt"
+
+          # EcoLib-inspired matching: compile the exact source/test and independently replay both.
+          lake env lean -DwarningAsError=true AgriLib/SoilCrops/LandMatching.lean
+          lake env lean -DwarningAsError=true AgriLibTest/SoilCrops/LandMatching.lean
+          lake env lean -DwarningAsError=true docs/research/EcoLibLandMatchingAudit.lean | tee "$RUNNER_TEMP/land-matching-audit.log"
+          python3 - <<'PY'
+          import os, re
+          text = open(os.path.join(os.environ['RUNNER_TEMP'], 'land-matching-audit.log')).read()
+          groups = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          assert len(groups) + text.count('does not depend on any axioms') == 25, text
+          for group in groups:
+              assert set(x.strip() for x in group.split(',')) <= {'propext','Classical.choice','Quot.sound'}, group
+          PY
+          lake env leanchecker -v AgriLib.SoilCrops.LandMatching
+          lake env leanchecker -v AgriLibTest.SoilCrops.LandMatching
