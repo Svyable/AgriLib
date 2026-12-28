@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 """Check local anchors/assets and validate that the source catalog is reachable in the site."""
 from html.parser import HTMLParser
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -35,9 +36,10 @@ assert (ROOT / "tasks.json").exists()
 tasks_site = Site()
 tasks_site.feed((ROOT / "tasks/index.html").read_text())
 assert {"task-search","task-family","task-difficulty","task-clear","task-count","task-results"} <= tasks_site.ids
+task_ids = {t['id'] for t in json.loads((ROOT / 'tasks.json').read_text())['tasks']}
 for ref in tasks_site.refs:
     if ref.startswith("#"):
-        assert ref[1:] in tasks_site.ids, ref
+        assert ref[1:] in tasks_site.ids or ref[1:] in task_ids, ref
     elif not ref.startswith("https://") and "#" not in ref:
         assert (ROOT / "tasks" / ref).exists(), ref
 print(f"Site anchors, assets, and controls passed: {len(site.ids)} unique IDs.")

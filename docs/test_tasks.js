@@ -15,10 +15,11 @@ const catalog=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));
 const payload=JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
 const ids=['task-search','task-family','task-difficulty','task-clear','task-results','task-count'];
 const nodes=Object.fromEntries(ids.map(n=>[n,new E()]));
+const lineageJump=new E('a'); lineageJump.getAttribute=()=> '#A071';
 nodes['task-family'].value='all'; nodes['task-difficulty'].value='all';
 vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'tasks/tasks.js'),'utf8'), {
   document:{getElementById:id=>nodes[id]||nodes['task-results'].children.find(x=>x.id===id),
-    createElement:tag=>new E(tag),currentScript:{dataset:{tasks:'taskData',catalog:'catalogData'}}},
+    createElement:tag=>new E(tag),querySelectorAll:()=>[lineageJump],currentScript:{dataset:{tasks:'taskData',catalog:'catalogData'}}},
   location:{hash:''},fetch:async url=>({ok:true,json:async()=>url==='taskData'?payload:catalog}),
   Map,Set
 });
@@ -44,6 +45,9 @@ vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'tasks/tasks.j
   nodes['task-clear'].events.click();
   nodes['task-search'].value='A100';nodes['task-search'].events.input();
   assert.equal(nodes['task-count'].textContent,'1 of 100 open tasks');
+  lineageJump.events.click({preventDefault(){}});
+  assert.equal(nodes['task-count'].textContent,'100 of 100 open tasks');
+  assert.ok(nodes['task-results'].children.some(x=>x.id==='A071'));
   nodes['task-search'].events.keydown({key:'Escape'});
   assert.equal(nodes['task-count'].textContent,'100 of 100 open tasks');
   nodes['task-difficulty'].value='advanced';nodes['task-difficulty'].events.change();

@@ -102,6 +102,16 @@
     family.addEventListener('change',render);
     difficulty.addEventListener('change',render);
     clear.addEventListener('click',() => { reset();render();search.focus(); });
+    for (const jump of document.querySelectorAll?.('[data-task-jump]') || []) {
+      jump.addEventListener('click', e => {
+        e.preventDefault();
+        const id = jump.getAttribute('href').slice(1);
+        reset(); render(); location.hash = id;
+        const target = document.getElementById(id);
+        target?.scrollIntoView({block:'start'}); target?.focus({preventScroll:true});
+        const details = target?.querySelector?.('details'); if (details) details.open = true;
+      });
+    }
     render();
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});
   } catch (e) {
