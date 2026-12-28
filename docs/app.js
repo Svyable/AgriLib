@@ -36,6 +36,7 @@
   const results = document.getElementById('catalog-results');
   const count = document.getElementById('catalog-count');
   const repo = 'https://github.com/Svyable/AgriLib';
+  const catalogURL = document.currentScript?.dataset?.catalog || 'catalog.json';
   const make = (tag, value, cls) => {
     const el = document.createElement(tag);
     if (value !== undefined) el.textContent = value;
@@ -43,7 +44,7 @@
     return el;
   };
   try {
-    const response = await fetch('catalog.json');
+    const response = await fetch(catalogURL);
     if (!response.ok) throw new Error('catalog unavailable');
     const data = await response.json();
     receipt.replaceChildren();
@@ -64,7 +65,7 @@
     ci.href = repo + '/actions/runs/' + proof.ciRun;
     receipt.append(ci);
     const manifest = make('a', 'Source manifest ↗');
-    manifest.href = 'catalog.json';
+    manifest.href = catalogURL;
     receipt.append(manifest);
     const show = () => {
       const term = query.value.trim().toLowerCase();
@@ -98,7 +99,7 @@
   } catch (e) {
     receipt.textContent = 'Catalog could not load. Open the source manifest directly.';
     const link = make('a', ' Open manifest ↗');
-    link.href = 'catalog.json';
+    link.href = catalogURL;
     receipt.append(link);
     count.textContent = 'Catalog unavailable';
   }

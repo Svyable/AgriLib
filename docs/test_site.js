@@ -33,8 +33,12 @@ for (const value of ['all','Feasibility','Procurement','Regression']) {
 }
 const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'utf8'), {
-  document: {getElementById: x => nodes[x], createElement: t => new Element(t)},
-  Number, Math, Set, fetch: async () => ({ok: true, json: async () => data})
+  document: {getElementById: x => nodes[x], createElement: t => new Element(t),
+    currentScript: {dataset: {catalog: 'catalog-versioned.json'}}},
+  Number, Math, Set, fetch: async url => {
+    assert.equal(url, 'catalog-versioned.json');
+    return {ok: true, json: async () => data};
+  }
 });
 (async () => {
   await new Promise(r => setTimeout(r, 10));

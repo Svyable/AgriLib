@@ -37,9 +37,7 @@ jobs:
           python3 docs/check_site.py
           python3 docs/test_generator.py
           node --check docs/app.js
-          mkdir -p "$RUNNER_TEMP/pages"
-          cp docs/index.html docs/style.css docs/app.js docs/.nojekyll docs/proof-receipts.json "$RUNNER_TEMP/pages/"
-          python3 docs/generate_catalog.py --output "$RUNNER_TEMP/pages/catalog.json" --commit "$GITHUB_SHA"
+          python3 docs/package_site.py --output "$RUNNER_TEMP/pages" --commit "$GITHUB_SHA"
           node docs/test_site.js "$RUNNER_TEMP/pages/catalog.json"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: 0BSD
+"""Create one immutable-revision site artifact, with cache-busted asset names."""
+from pathlib import Path
+import argparse
+import json
+import re
+import shutil
+from generate_catalog import generate
+
+ROOT = Path(__file__).resolve().parent.parent
+
+def package(root, output, commit):
+    assert re.fullmatch(r"[0-9a-f]{40}", commit), "Expected full source SHA."
+    site = root / "docs"
+    output.mkdir(parents=True, exist_ok=True)
+    version = commit[:12]
+    stylesheet = f"style-{version}.css"
+    script = f"app-{version}.js"
+    catalog = f"catalog-{version}.json"
+    for source, destination in (
+        ("style.css", stylesheet), ("app.js", script),
+        (".nojekyll", ".nojekyll"), ("proof-receipts.json", "proof-receipts.json")
+    ):
+        shutil.copyfile(site / source, output / destination)
+    data = generate(root, commit)
+    encoded = json.dumps(data, indent=2) + "\n"
+    (output / catalog).write_text(encoded)
+    # Stable, machine-readable catalog endpoint; the interactive page uses the versioned alias.
+    (output / "catalog.json").write_text(encoded)
+    html = (site / "index.html").read_text()
+    assert 'href="style.css"' in html and 'src="app.js" defer' in html
+    html = html.replace('href="style.css"', f'href="{stylesheet}"')
+    html = html.replace('src="app.js" defer', f'src="{script}" data-catalog="{catalog}" defer')
+    html = html.replace('href="catalog.json"', f'href="{catalog}"')
+    (output / "index.html").write_text(html)
+    assert all((output / file).exists() for file in [stylesheet, script, catalog, "index.html"])
+    assert f'data-catalog="{catalog}"' in html and f'href="{stylesheet}"' in html
+    matched = sum(e["status"] == "pinned-proof" for e in data["entries"])
+    print(f"Versioned asset package {version}: {len(data['entries'])} declarations; "
+          f"{matched} match pinned proof bytes; {len(data['entries'])-matched} source-only.")
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--commit", required=True)
+    args = parser.parse_args()
+    package(ROOT, args.output, args.commit)
