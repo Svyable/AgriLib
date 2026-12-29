@@ -4,6 +4,7 @@ module
 public import AgriLib.UniversalPrice
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
@@ -51,7 +52,8 @@ private theorem cell (b : S → Bool) (a : Bool) (x y : S → ℝ) (t : ℝ)
       unfold q
       ring
     rw [← div_le_div_iff_of_pos_right hm, zero_div, Finset.sum_div]
-    simp only [eq, mul_sub, mul_add, ← mul_div_assoc, Finset.sum_sub_distrib,
+    simp only [eq]
+    simp only [mul_sub, mul_add, ← mul_div_assoc, Finset.sum_sub_distrib,
       Finset.sum_add_distrib, ← Finset.sum_mul, hs, one_mul, ← Finset.sum_div]
     exact sub_nonpos.mpr h
   · have hz : ∀ i, w i = 0 := by
@@ -111,7 +113,7 @@ theorem restart_mean_le (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1)
     rw [Finset.sum_div, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro i _
-    cases hb : b i <;> simp [hb, mul_sub, mul_add, mul_div_assoc]
+    cases b i <;> simp [mul_sub, mul_add, mul_div_assoc]
 
 /-- Centering at any common lower endpoint handles signed losses. -/
 theorem bayes_price (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1)
@@ -181,7 +183,7 @@ theorem bayes_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
     cases i <;> cases j <;> simp [p, h0, mul_nonneg ht.le h0, mul_nonneg ht.le ht.le]
   have hs : ∑ i, p i = 1 := by
     rw [Fintype.sum_prod_type, Fintype.sum_bool]
-    simp [p, Fintype.sum_bool] <;> ring
+    simp [p]; ring
   have hw : ∀ i, 0 ≤ w i := by
     intro i
     unfold w
@@ -196,7 +198,7 @@ theorem bayes_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
     · exact hp i
   have mw : ∑ i, w i = τ := by
     rw [Fintype.sum_prod_type, Fintype.sum_bool]
-    simp [w, b, p, Fintype.sum_bool] <;> ring
+    simp [w, b, p]; ring
   have eq : normalizeCell p b true = q := by
     funext i
     change (if 0 < ∑ k, w k then (fun k => w k / ∑ j, w j) else p) i = q i
@@ -208,29 +210,29 @@ theorem bayes_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
     cases i <;> cases j <;> simp [q, ht.le, h0]
   have mq : ∑ i, q i = 1 := by
     rw [Fintype.sum_prod_type, Fintype.sum_bool]
-    simp [q, Fintype.sum_bool] <;> ring
+    simp [q]
   have hz : ∀ i, 0 ≤ z i := by intro i; unfold z; split <;> simp [ht.le]
   have bz : ∀ i, z i ≤ q i := by
     rintro ⟨i,j⟩
     cases i <;> cases j <;> simp [q, z, h0]
   have mz : ∑ i, z i = τ := by
     rw [Fintype.sum_prod_type, Fintype.sum_bool]
-    simp [z, Fintype.sum_bool]
+    simp [z]
   have hr : ∀ i, 0 ≤ r i := by intro i; unfold r; split <;> simp
   have hy : ∀ i, 0 ≤ y i := by intro i; unfold y; split <;> simp [ha0]
   have er : tailMean p r τ = τ := by
     rw [sparse τ p w r ht hp hw bw mw hr (by
-      simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, w, b, p, r])]
-    simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, w, b, p, r, ht.ne']
+      simp [meanReturn, Fintype.sum_prod_type, w, b, p, r])]
+    simp [meanReturn, Fintype.sum_prod_type, w, b, p, r, ht.ne']
   have ey : tailMean p y τ = a := by
     rw [sparse τ p w y ht hp hw bw mw hy (by
-      simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, w, b, p, y])]
+      simp [meanReturn, Fintype.sum_prod_type, w, b, p, y])]
     rw [div_eq_iff ht.ne']
-    simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, w, b, p, y] <;> ring
+    simp [meanReturn, Fintype.sum_prod_type, w, b, p, y]; ring
   have ec : tailMean q r τ = 1 := by
     rw [sparse τ q z r ht hq hz bz mz hr (by
-      simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, q, z, r])]
-    simp [meanReturn, Fintype.sum_prod_type, Fintype.sum_bool, z, r, ht.ne']
+      simp [meanReturn, Fintype.sum_prod_type, q, z, r])]
+    simp [meanReturn, Fintype.sum_prod_type, z, r, ht.ne']
   have cq := hu.trans_eq mq.symm
   have es : tailMean q s τ = a := by
     have h := tail_range q s τ a a hq ht cq (fun _ => ⟨le_rfl, le_rfl⟩)
