@@ -151,7 +151,8 @@ theorem price_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
   have ep : p = fun i => if i.1 then 1 / N else 0 := by
     funext i
     have e : (∑ k : Bool × Fin (n+1), if b k = true then (1:ℝ) else 0) = N := by
-      simp [b, Fintype.sum_prod_type, N]
+      rw [Fintype.sum_prod_type, Fintype.sum_bool]
+      simp [b, N]
     unfold p normalizeCell
     dsimp only
     rw [e, ite_eq_left hN]
