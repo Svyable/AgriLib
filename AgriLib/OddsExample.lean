@@ -168,6 +168,7 @@ private theorem take (K τ a : ℝ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
     refine ⟨(insured a, fun _ => 0), Finset.mem_product.mpr ⟨ih q hn hm qt h, ?_⟩, ?_⟩
     · simp [restart]
     · funext i
+      change (if alarm i then insured a i else 0) = insured a i
       unfold insured; cases alarm i <;> rfl
 
 
