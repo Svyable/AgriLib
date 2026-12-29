@@ -13,6 +13,7 @@ public import AgriLib.RobustTail
 public import AgriLib.AdaptiveStop
 public import AgriLib.TimeConsistency
 public import AgriLib.UniversalPrice
+public import AgriLib.BayesPrice
 public import AgriLib.ReportCover
 public import AgriLib.SeasonsStorage
 public import AgriLib.GrainReserve
