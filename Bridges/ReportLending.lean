@@ -69,8 +69,11 @@ theorem bankBill_eq (fixed funding loss : ℝ) (d : FinDist P) (spend : P → �
   have eq (a : P) :
       prior.expect (fun s => if cash s < (1+i)*b a then loss else 0) = loss * risk a := by
     unfold risk
-    simpa only [Pi.smul_apply,smul_eq_mul,mul_ite,mul_one,mul_zero] using
-      prior.expect_smul loss (fun s => if cash s < (1+i)*b a then (1 : ℝ) else 0)
+    refine Eq.trans ?_ (prior.expect_smul loss
+      (fun s => if cash s < (1+i)*b a then (1 : ℝ) else 0))
+    apply congrArg prior.expect
+    funext s
+    simp only [Pi.smul_apply,smul_eq_mul,mul_ite,mul_one,mul_zero]
   have e : bankBill prior K i cash fixed funding loss d spend =
       fixed + d.expect (((funding-i) • b) + (loss • risk)) := by
     unfold bankBill
