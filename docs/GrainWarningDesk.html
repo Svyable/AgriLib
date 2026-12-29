@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grain Warning Desk · AgriLib</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2e9;color:#183a34;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}header,nav,.line,.field,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid #bcc7b9;padding-bottom:15px;font-size:13px;letter-spacing:1.4px}header b{font-size:16px}h1,h2,p{margin:0}h1{font:normal clamp(36px,5vw,60px)/1.1 Georgia;margin:28px 0 10px;letter-spacing:-1.6px}h2{font-size:19px;margin-bottom:12px}p,small{color:#49635c}nav{justify-content:flex-start;margin:20px 0}button{cursor:pointer;border:1px solid #acbbae;background:transparent;color:inherit;border-radius:30px;font:inherit;font-size:14px;padding:8px 14px}button:hover,button[aria-pressed=true]{background:#16483e;color:white}article{display:grid;grid-template-columns:32% 1fr;gap:18px}section,aside{background:#fffef9;border:1px solid #d9ddcf;border-radius:18px;padding:22px;min-width:0}label{display:block;margin-top:18px;font-size:14px}output{font-weight:700;font-variant-numeric:tabular-nums}input{accent-color:#1c695b;width:100%;margin:9px 0;cursor:pointer}hr{border:none;border-top:1px solid #dde0d4;margin:18px 0}.lead{background:#163e37;color:white;border-radius:14px;padding:20px;margin-bottom:20px}.lead p{color:#d8e8db}.lead strong{font:normal 30px Georgia;display:block;margin:5px 0}.tag{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#ffc879}.bar{background:#eceee7;height:11px;border-radius:8px;margin:6px 0 14px}.bar i{height:100%;display:block;background:#9daea6;border-radius:8px}.item.win i{background:#147665}.item.win b{color:#147665}.line{font-size:15px}.line span{font-variant-numeric:tabular-nums}.lower{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:22px}.groups{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.group{border-radius:9px;border:1px solid #b6cbbf;padding:7px 10px;font-size:14px}.group:first-child{background:#f8e5bd;border-color:#dfbd76}.group b{margin-right:8px}.actions{margin:20px 0}details{padding:18px 0;border-top:1px solid #bbc9c0}summary{cursor:pointer;font-weight:bold}details p{margin:10px 0}code{overflow-wrap:anywhere}#chart{display:flex;height:134px;gap:4px;align-items:end;margin:16px 0}.col{flex:1;text-align:center;font-size:11px;min-width:0}.col i{display:block;border-radius:4px 4px 0 0;background:#c2d3ca;min-height:2px}.col.now i{background:#b66d23}.col.next i{background:#167566}.col b{display:block;font-weight:500}.col span{font-weight:700}.muted{font-size:13px;color:#49635c}@media(max-width:760px){main{padding:14px}article,.lower{grid-template-columns:1fr}section,aside{padding:16px}header{font-size:10px}button{font-size:13px;padding:7px 10px}.line{font-size:14px}nav{gap:6px}.lead strong{font-size:26px}}
+</style>
+<main>
+<header><b>AgriLib / Field instruments</b><span>GRAIN · 01 &nbsp; / &nbsp; OFFLINE</span></header>
+<h1>Grain Warning Desk</h1>
+<p>One farm will need a tonne. Trucks leave before you know which one. What would cut emergency purchases most?</p>
+<nav aria-label="Test scenarios"><button>Warning wins</button><button>Exact tie</button><button>Roads win</button><button>Storage wins</button><button>Message plateau</button></nav>
+<article>
+<aside><h2>Dispatch conditions</h2><div id="controls"></div><hr><small>Storage comes filled. Road limits apply to each dedicated route. Compare one change at a time, before costs.</small></aside>
+<section><div class="lead" aria-live="polite"><div class="tag">Smallest emergency purchase</div><strong id="winner"></strong><p id="why"></p></div>
+<h2>Worst case · tonnes needed</h2><div id="bars"></div><hr><p id="strong"></p></section>
+</article>
+<section class="lower"><div><h2>One extra label</h2><p id="summary"></p><div class="groups" id="groups"></div><p id="plan"></p></div>
+<div><h2>Value of more labels</h2><div id="chart"></div><div class="muted">Labels available → &nbsp; Brown is current, green adds one. Bar height shows emergency tonnes at current capacity.</div></div></section>
+<div class="actions"><small>Illustrative model · no live forecasts or cost data</small><button id="save">Save calculation ↓</button></div>
+<details><summary>Proof, assumptions and units</summary>
+<p>Each deterministic label groups possible recipients. One plan serves the whole group. With N farms and m labels, cycling through the labels achieves the smallest possible largest group k = ⌈N/m⌉. Unused labels are allowed.</p>
+<p>With s tonnes already stored and road limit t per farm, send min(t, s/k) to each of the k possible recipients. Buy the remainder locally before the uncertainty resolves. The two lower bounds are k − s and k(1 − t). The plan attains their maximum. Excess can be discarded. There is no subsequent redistribution, delivery loss, or truck indivisibility.</p>
+<p>The extra label beats every single storage or road expansion exactly when its requirement is strictly below both k − s and k(1 − t). A joint upgrade can do better. A new empty store alone supplies no grain.</p>
+<p>Lean sources in AgriLib PR #7, <code>Bridges/WarningDesign.lean</code>. The calculator uses integer eighths of a tonne for exact comparisons. Individual shipments shown to four decimal places may be rounded. This interface is a numerical implementation of the theorem.</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id), presets=[[7,2,16,4,16,4],[7,2,24,4,8,1],[7,2,24,4,8,2],[7,2,8,8,16,0],[6,3,8,4,0,0]];
+const fields=[['Possible farms',1,16],['Current labels',1,16],['Stocked depot',0,128],['Road per farm',0,8],['Extra stocked capacity',0,128],['Extra per road',0,8]];
+const names=['Current plan','One extra label','More stocked storage','Wider roads'];
+const fmt=v=>v/8+' t';
+const inputs=fields.map(([label,min,max],i)=>{
+ const el=document.createElement('label');el.htmlFor='i'+i;
+ el.innerHTML='<span class="field">'+label+'<output id="o'+i+'"></output></span><input type="range" id="i'+i+'" min="'+min+'" max="'+max+'">';
+ $('controls').append(el);return el.querySelector('input')
+});
+const buttons=[...document.querySelectorAll('nav button')];
+function calculate([N,m,s,t,ds,dt]){
+ const k=Math.ceil(N/m), l=Math.ceil(N/(m+1)), bill=(q,a,b)=>Math.max(8*q-a,q*(8-b));
+ const costs=[bill(k,s,t),bill(l,s,t),bill(k,s+ds,t),bill(k,s,t+dt)];
+ const groups=Array.from({length:Math.min(N,m+1)},()=>[]);
+ for(let i=0;i<N;i++)groups[i%(m+1)].push(i+1);
+ return {N,m,s,t,ds,dt,k,l,costs,groups,dominates:costs[1]<Math.min(8*k-s,k*(8-t))}
+}
+let state;
+function draw(){
+ inputs[1].max=inputs[0].value;inputs[5].max=8-Number(inputs[3].value);
+ const vals=inputs.map(x=>Number(x.value));
+ vals.forEach((v,i)=>{$('o'+i).textContent=i<2?v:fmt(v);inputs[i].setAttribute('aria-valuetext',$('o'+i).textContent)});
+ buttons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(vals.join()==presets[i].join())));
+ state=calculate(vals);
+ const {N,m,s,t,k,l,costs:c,groups,dominates}=state;
+ const best=Math.min(...c),wins=names.filter((_,i)=>i&&c[i]===best);
+ $('winner').textContent=best===c[0]?'No reduction':wins.length===1?wins[0]:wins.join(' + ')+' tie';
+ $('why').textContent=fmt(best)+' needed · '+fmt(c[0]-best)+' saved against the current plan.';
+ $('bars').innerHTML=c.map((v,i)=>'<div class="item '+(v===best?'win':'')+'"><div class="line"><b>'+names[i]+'</b><span>'+fmt(v)+'</span></div><div class="bar"><i style="width:'+100*v/Math.max(1,c[0])+'%"></i></div></div>').join('');
+ $('strong').textContent=dominates?'The extra label beats even unlimited stocked storage or full roads alone.':'Best with storage alone is '+fmt(k*(8-t))+'. Best with roads alone is '+fmt(Math.max(0,8*k-s))+'. The extra label needs '+fmt(c[1])+'.';
+ $('summary').textContent=m+' → '+(m+1)+' labels. Largest group moves from '+k+' to '+l+' farms. Each number below is a farm.';
+ $('groups').innerHTML=groups.map((g,i)=>'<div class="group"><b>'+String.fromCharCode(65+i)+'</b>'+g.join(' · ')+'</div>').join('');
+ const x=Math.min(t,s/l)/8;
+ $('plan').textContent='If A arrives, send '+Number(x.toFixed(4))+' t from the depot and buy '+Number((1-x).toFixed(4))+' t locally per listed farm. Total emergency purchase is '+fmt(c[1])+'.';
+ $('chart').innerHTML=Array.from({length:Math.max(N,m+1)},(_,i)=>{
+ let q=Math.ceil(N/(i+1)),v=Math.max(q*8-s,q*(8-t));
+ return '<div title="'+(i+1)+' labels, '+fmt(v)+'" class="col '+(i===m?'next':i===m-1?'now':'')+'"><span>'+(N<=8||i===m||i===m-1?v/8:'')+'</span><i style="height:'+86*v/Math.max(1,N*8-s,N*(8-t))+'px"></i><b>'+(i+1)+'</b></div>'
+ }).join('');
+}
+function preset(i){inputs[1].max=16;inputs[5].max=8;inputs.forEach((x,j)=>x.value=presets[i][j]);draw()}
+buttons.forEach((b,i)=>b.onclick=()=>preset(i));inputs.forEach(x=>x.oninput=draw);preset(0);
+$('save').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({units:'eighths of a tonne for s,t,ds,dt,costs',order:names,source:'WarningDesign.optimum',...state},null,2)],{type:'application/json'}));a.download='grain-warning.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>
