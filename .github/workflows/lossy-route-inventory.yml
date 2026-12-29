@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: 0BSD
+name: Lossy route inventory verification
+on:
+  push:
+    branches: ['research/lossy-route-inventory-liquidity']
+  pull_request:
+    paths:
+      - 'AgriLib/Logistics/LossyRouteInventory.lean'
+      - 'AgriLibTest/Logistics/LossyRouteInventory.lean'
+      - 'docs/research/LossyRouteInventoryAudit.lean'
+      - '.github/workflows/lossy-route-inventory.yml'
+permissions:
+  contents: read
+concurrency:
+  group: lossy-route-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+          use-github-cache: false
+          use-mathlib-cache: false
+          mk_all-check: false
+      - name: Verify exact source pins and build native modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          test "$(git hash-object --no-filters 'AgriLib/Logistics.lean')" = "7d2e637f31a57877bdccb9e83364ba7d3ae477d2"
+          test "$(git hash-object --no-filters 'AgriLib/GrainReserve.lean')" = "53458fc6ba1335de6279b6d88b85c3be6f5791fa"
+          test "$(git hash-object --no-filters 'AgriLib/SeasonsStorage.lean')" = "a942381a229798c89bf3ca3366be2085debc69d3"
+          test "$(git hash-object --no-filters 'AgriLib/FarmFinance.lean')" = "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3"
+          test "$(git hash-object --no-filters 'lakefile.toml')" = "e269cbe98618c8772ca52332e7bcb3d43ff6db29"
+          test "$(git hash-object --no-filters 'lean-toolchain')" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(git hash-object --no-filters 'lake-manifest.json')" = "611a11bf2d769e8a1bf31635251d7ef91668d86e"
+          test "$(git hash-object --no-filters 'AgriLib/Logistics/LossyRouteInventory.lean')" = "0030ae67dd6f47d54585f3b5ec30e2de4360db8d"
+          test "$(git hash-object --no-filters 'AgriLibTest/Logistics/LossyRouteInventory.lean')" = "3a388b8941cedfdb5607156a6fbfa0a6017f7adc"
+          test "$(git hash-object --no-filters 'docs/research/LossyRouteInventoryAudit.lean')" = "ebc0d1c0575054cf71e4ca0aada95831fe2cfc77"
+          lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Fintype.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
+          lake build AgriLibTest.Logistics.LossyRouteInventory
+          lake env lean -DwarningAsError=true AgriLib/Logistics/LossyRouteInventory.lean
+          lake env lean -DwarningAsError=true AgriLibTest/Logistics/LossyRouteInventory.lean
+      - name: Named declaration axiom audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env lean -DwarningAsError=true docs/research/LossyRouteInventoryAudit.lean | tee "$RUNNER_TEMP/audit.log"
+          python3 - <<'PY'
+          import os,re,pathlib
+          text=pathlib.Path(os.environ['RUNNER_TEMP'],'audit.log').read_text()
+          expected=sum(l.startswith('#print axioms ') for l in pathlib.Path('docs/research/LossyRouteInventoryAudit.lean').read_text().splitlines())
+          groups=re.findall(r'depends on axioms: \[([^\]]*)\]',text)
+          assert len(groups)+text.count('does not depend on any axioms')==expected,text
+          for g in groups:
+              assert set(x.strip() for x in g.split(',')) <= {'propext','Classical.choice','Quot.sound'},g
+          print(f'Standard-only named audits: {expected}')
+          PY
+      - name: Fresh independent module replays
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env leanchecker --fresh -v AgriLib.Logistics.LossyRouteInventory
+          lake env leanchecker --fresh -v AgriLibTest.Logistics.LossyRouteInventory
