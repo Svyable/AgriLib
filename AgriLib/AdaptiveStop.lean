@@ -115,7 +115,7 @@ private theorem in_grid (T : StopTree S) (x : S → ℝ) (h : T.Allows x) (i : S
     · exact Or.inr (ir v hv)
     · exact Or.inl (il u hu)
 
-private theorem cut_mem (T : StopTree S) (c x : S → ℝ) (τ : ℝ) (h : T.Allows x) :
+theorem cut_mem (T : StopTree S) (c x : S → ℝ) (τ : ℝ) (h : T.Allows x) :
     tailCut c x τ ∈ T.grid := by
   unfold tailCut
   dsimp only
