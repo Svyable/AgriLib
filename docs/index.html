@@ -59,7 +59,7 @@
     </section>
     <section id="catalog" class="catalog shell">
       <div class="section-heading"><p class="eyebrow">THEOREM CATALOG</p><h2>Find a checked declaration.</h2><p>Search current public source declarations and mathematical summaries. Filter by family. A source-only result is not a kernel certificate, and a pinned proof is verified only at its recorded head.</p></div>
-      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipt…</div>
+      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipts…</div>
       <div class="catalog-controls">
         <label for="theorem-search">Search the catalog<input type="search" id="theorem-search" placeholder="Try shortage, repair, feasibility…" autocomplete="off"></label>
         <label for="theorem-family">Theorem family<select id="theorem-family"><option value="all">All families</option><option value="Feasibility">Feasibility</option><option value="Procurement">Procurement</option><option value="Regression">Checked regression</option></select></label>
@@ -67,7 +67,7 @@
       <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
       <div id="catalog-results" class="catalog-results" aria-label="Theorem results"></div>
       <noscript><p>JavaScript is needed to filter the catalog. <a href="catalog.json">View the complete source-backed manifest.</a></p></noscript>
-      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. A matched file is not a claim that the latest dependency environment has been reverified.</p>
+      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. Source theorems and regression/control theorems are distinguished. A match is historical evidence tied to pinned source and any recorded dependency hashes, not a claim that the latest environment has been reverified.</p>
     </section>
     <section id="explore" class="explore">
       <div class="shell explore-grid">
@@ -113,7 +113,7 @@
     </section>
     <section id="tasks" class="shell tasks section">
       <div class="section-heading"><p class="eyebrow">CONTRIBUTION TASKS</p><h2>Find the next useful proof.</h2><p>Open project opportunities, not claimed or assigned work. Each has a specific mathematical acceptance gate.</p></div>
-      <p class="seed-callout"><strong>New: 100 open community proof tasks.</strong> Search the seed program across ten families, each linked to an actual Lean definition. <a href="tasks/">Open the task catalog ↗</a></p><div class="task-grid">
+      <p class="seed-callout"><strong>100 original community proof targets.</strong> Search ten families, each linked to an actual Lean definition. Seed status is not live availability; check current source, issues and PRs. <a href="tasks/">Open the task catalog ↗</a></p><div class="task-grid">
         <article class="card"><span class="phase">OPEN · FIRST CONTRIBUTION</span><h3>Nutrient upper limits</h3><p>Show where the minimum-only full-stock criterion fails if upper nutrient requirements are imposed.</p><h4>Acceptance gate</h4><ul><li>Reuse the existing finite nutrient matrix.</li><li>Give an explicit Lean counterexample.</li><li>State the changed feasibility assumptions.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
         <article class="card"><span class="phase">OPEN · FOUNDATIONS</span><h3>Seasonal stock conservation</h3><p>Model harvest inflows, withdrawals, and bounded spoilage over a finite time horizon.</p><h4>Acceptance gate</h4><ul><li>Prove a telescoping balance identity.</li><li>Verify nonnegative stocks and a boundary case.</li><li>Provide a reusable interface and regression.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
         <article class="card"><span class="phase">OPEN · INTEGRATION</span><h3>Shared LP bridge</h3><p>Connect physical feasibility to an existing general optimization interface when the relevant dependency lands.</p><h4>Acceptance gate</h4><ul><li>Confirm a pinned public dependency.</li><li>Reuse its native constraints and certificate API.</li><li>Verify a compiling import client, without duplicating an LP solver.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
@@ -127,11 +127,11 @@
         </div>
       </div>
     </section>
-    <section id="contribute" class="contribute"><div class="shell contribute-grid"><div><p class="eyebrow">OPEN TO CONTRIBUTORS</p><h2>Help formalize a more resilient food system.</h2><p>Agronomists, engineers, economists and Lean contributors are welcome. Start with one precise theorem, name its assumptions, and prove a real example or a counterexample.</p><a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contribution guide ↗</a></div><div class="terminal"><div><span></span><span></span><span></span> START HERE</div><pre><code>git clone https://github.com/Svyable/AgriLib.git
+    <section id="contribute" class="contribute"><div class="shell contribute-grid"><div><p class="eyebrow">OPEN TO CONTRIBUTORS</p><h2>Help formalize a more resilient food system.</h2><p>Agronomists, engineers, economists and Lean contributors are welcome. Check active work first, start with one precise theorem and its assumptions, or offer a worked field example without Lean.</p><a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contribution guide ↗</a> <a class="button secondary" href="tasks/">Find a first task →</a> <a class="button secondary" href="https://svyable.github.io/lightcone/libs/field/">Field Desk ↗</a></div><div class="terminal"><div><span></span><span></span><span></span> START HERE</div><pre><code>git clone https://github.com/Svyable/AgriLib.git
 cd AgriLib
 lake exe cache get
 lake build</code></pre><p>Lean 4.36.0 · machine-checked math, not a solver.</p></div></div></section>
   </main>
-  <footer class="shell footer"><a class="brand" href="./"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib</a><p>Open-source foundations by Svyable. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant</a>.</p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a></footer>
+  <footer class="shell footer"><a class="brand" href="./"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib</a><p>Open-source foundations by Svyable. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant</a>.</p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
   <script src="app.js" defer></script>
 </body></html>

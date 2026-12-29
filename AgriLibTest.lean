@@ -6,3 +6,5 @@ public import AgriLibTest.GrainReserve
 public import AgriLibTest.GrainCapacity
 public import AgriLibTest.Removal
 public import AgriLibTest.Sharing
+public import AgriLibTest.SoilCrops.LandMatching
+public import AgriLibTest.Logistics.LossyRouteInventory

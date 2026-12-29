@@ -63,3 +63,62 @@ with tempfile.TemporaryDirectory() as d:
     toolchain.write_text(toolchain.read_text() + "\n")
     assert len(checked()) == 0
 print("Definition receipt regression passed: all 100 matched, changed source downgraded, changed dependency pins invalidate receipt.")
+
+# Overlay evidence is independent: validate all bound bytes, exclude
+# definitions and donors, retain unrelated receipts, and fail closed on a duplicate.
+for manifest in sorted((root / "docs/proof-receipts.d").glob("*.json")):
+    overlay = json.loads(manifest.read_text())
+    with tempfile.TemporaryDirectory() as d:
+        fixture = Path(d)
+        (fixture / "docs/proof-receipts.d").mkdir(parents=True)
+        shutil.copy2(root / "docs/proof-receipts.json", fixture / "docs/proof-receipts.json")
+        shutil.copy2(manifest, fixture / "docs/proof-receipts.d" / manifest.name)
+        for file in set(overlay["dependencySHA256"]) | {e["file"] for e in receipts["entries"]}:
+            proof_commit = overlay["proofCommit"] if file in overlay["dependencySHA256"] else receipts["proofCommit"]
+            data = subprocess.check_output(["git", "show", f"{proof_commit}:{file}"], cwd=root) if (root / ".git").exists() else (root / file).read_bytes()
+            dest = fixture / file
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        def overlay_results():
+            result = generate(fixture, sha)
+            found = {e["name"]: e for e in result["entries"]}
+            summary = next(b for b in result["proofReceipts"] if b["receiptId"] == overlay["receiptId"])
+            return found, summary
+        found, batch = overlay_results()
+        declared = {e["name"] for e in overlay["entries"]}
+        assert {e["name"] for e in found.values() if e.get("receiptId") == overlay["receiptId"]} == declared
+        assert batch["matchedCount"] == overlay["auditCount"]
+        assert batch["sourceTheoremCount"] == overlay["sourceTheoremCount"]
+        assert batch["regressionTheoremCount"] == overlay["regressionTheoremCount"]
+        assert all(found[e["name"]]["kind"] == "theorem" and found[e["name"]]["ciRun"] == overlay["ciRun"]
+                   and found[e["name"]]["sourceCommit"] == overlay["proofCommit"] for e in overlay["entries"])
+        assert all(found[e["name"]]["status"] == "pinned-proof" for e in receipts["entries"])
+        for probe in (overlay["entries"][0]["file"], overlay["entries"][-1]["file"], "lake-manifest.json", overlay["auditFile"]):
+            file = fixture / probe
+            original = file.read_bytes()
+            file.write_bytes(original + b"\n")
+            found, batch = overlay_results()
+            assert batch["matchedCount"] == 0 and not batch["dependencyPinsMatch"]
+            assert all(found[n]["status"] == "source-only" for n in declared)
+            assert all(found[e["name"]]["status"] == "pinned-proof" for e in receipts["entries"])
+            file.write_bytes(original)
+        # Explicit donor-file pin regression, not only manifest/source changes.
+        donor = fixture / "AgriLib/GrainReserve.lean"
+        if donor.exists() and "AgriLib/GrainReserve.lean" in overlay["dependencySHA256"]:
+            original = donor.read_bytes()
+            donor.write_bytes(original + b"\n-- stale donor\n")
+            assert overlay_results()[1]["matchedCount"] == 0
+            donor.write_bytes(original)
+        duplicate = fixture / "docs/proof-receipts.d/duplicate.json"
+        dup = dict(overlay)
+        dup["receiptId"] = "duplicate"
+        duplicate.write_text(json.dumps(dup))
+        try:
+            generate(fixture, sha)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("Duplicate proof names must not be double-counted.")
+        duplicate.unlink()
+        assert overlay_results()[1]["matchedCount"] == overlay["auditCount"]
+    print(f"Overlay regression {overlay['receiptId']}: exact source/test and role counts; stale source, test, dependency and audit downgrade; duplicate names rejected; prior receipt preserved.")

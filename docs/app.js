@@ -48,11 +48,27 @@
     if (!response.ok) throw new Error('catalog unavailable');
     const data = await response.json();
     receipt.replaceChildren();
-    const proof = data.proofReceipt;
     const matched = data.entries.filter(e => e.status === 'pinned-proof').length;
-    receipt.append(make('strong', 'Pinned proof receipt'), make('code', proof.proofCommit.slice(0, 12)),
-      make('span', proof.auditCount + ' named standard-only audits · independent kernel replay'),
-      make('span', matched + ' matching source declarations · current inventory ' + data.inventoryCommit.slice(0, 12)));
+    const batches = data.proofReceipts || [{...data.proofReceipt, receiptId:'starter-nutrition',
+      receiptPath:'proof-receipts.json', matchedCount:matched}];
+    receipt.append(make('strong', 'Pinned proof receipts'),
+      make('span', matched + ' matching theorem declarations · current inventory ' + data.inventoryCommit.slice(0, 12)));
+    for (const proof of batches) {
+      const label = proof.receiptId === 'starter-nutrition' ? 'Starter nutrition' : proof.receiptId;
+      receipt.append(make('strong', label), make('code', proof.proofCommit.slice(0, 12)),
+        make('span', (proof.namedAuditCount || proof.auditCount) + ' named standard-only audits · independent kernel replay'));
+      if (proof.sourceTheoremCount !== undefined) {
+        receipt.append(make('span', proof.sourceTheoremCount + ' source theorems · ' +
+          proof.regressionTheoremCount + ' regression/control theorems matched'));
+      }
+      if (proof.dependencyPinsMatch === false) receipt.append(make('span', 'Dependency pins stale · no current proof matches'));
+      const ci = make('a', 'View exact CI ↗');
+      ci.setAttribute('aria-label','View exact Lean proof CI run on GitHub for ' + label);
+      ci.href = repo + '/actions/runs/' + proof.ciRun;
+      const raw = make('a','Pinned receipt ↗');
+      raw.href = proof.receiptPath;
+      receipt.append(ci, raw);
+    }
     for (const f of [...new Set(data.entries.map(e => e.family))]) {
       if (![...family.options].some(o => o.value === f)) {
         const option = make('option', f);
@@ -60,14 +76,10 @@
         family.append(option);
       }
     }
-    const ci = make('a', 'View exact CI ↗');
-    ci.setAttribute('aria-label','View exact Lean proof CI run on GitHub');
-    ci.href = repo + '/actions/runs/' + proof.ciRun;
-    receipt.append(ci);
     const checkedCount = data.entries.filter(e => e.status === 'kernel-checked-definition').length;
     if (data.definitionReceipt) {
       receipt.append(make('span', checkedCount + ' of ' + data.definitionReceipt.auditCount +
-        ' definition receipts match exact source and dependency pins · follow-up proofs open'));
+        ' definition receipts match exact source and dependency pins · follow-up targets are separate'));
       const definitionCI = make('a','Definition verification CI ↗');
       definitionCI.href = repo + '/actions/runs/' + data.definitionReceipt.ciRun;
       receipt.append(definitionCI);
@@ -92,11 +104,16 @@
         const pinned = e.status === 'pinned-proof';
         const checked = e.status === 'kernel-checked-definition';
         item.append(make('span', e.family.toUpperCase(), 'tag'), make('strong', e.name),
-          make('span', pinned ? 'PINNED PROOF · MATCHED SOURCE' : checked ? 'KERNEL-CHECKED DEFINITION · NOT A THEOREM' : 'SOURCE ONLY · NOT VERIFIED',
+          make('span', pinned ? (e.role === 'regression-theorem' ? 'PINNED REGRESSION PROOF · MATCHED SOURCE' : 'PINNED PROOF · MATCHED SOURCE') : checked ? 'KERNEL-CHECKED DEFINITION · NOT A THEOREM' : 'SOURCE ONLY · NO MATCHING RECEIPT',
             'theorem-status ' + (pinned ? 'verified' : checked ? 'definition' : 'discovered')),
           make('p', e.summary));
         const link = make('a', pinned || checked ? 'Pinned Lean source ↗' : 'Discovered source ↗');
         link.href = repo + '/blob/' + e.sourceCommit + '/' + e.file + '#L' + e.line;
+        if (pinned) {
+          const proofLink = make('a','Exact proof run ↗');
+          proofLink.href = repo + '/actions/runs/' + e.ciRun;
+          item.append(proofLink);
+        }
         item.append(link);
         results.append(item);
       }

@@ -61,9 +61,33 @@ def inventory(root, file):
             yield {"name": name, "kind": kind, "file": file, "line": n,
                    "sourceSHA256": digest, "statementExcerpt": line[:200]}
 
+def proof_receipts(root):
+    """Load the historical receipt plus independent, source-bound overlays."""
+    paths = [root / "docs/proof-receipts.json"]
+    paths.extend(sorted((root / "docs/proof-receipts.d").glob("*.json")))
+    result, seen_names, seen_ids = [], set(), set()
+    for path in paths:
+        receipt = json.loads(path.read_text())
+        rid = receipt.get("receiptId", "starter-nutrition")
+        assert receipt["schema"] == 1 and rid not in seen_ids, path
+        assert len(receipt["entries"]) == receipt["auditCount"], path
+        names = {e["name"] for e in receipt["entries"]}
+        assert len(names) == len(receipt["entries"]) and not names & seen_names, path
+        seen_names.update(names)
+        seen_ids.add(rid)
+        pins = receipt.get("dependencySHA256", {})
+        if path != paths[0]:
+            assert pins and all(not Path(p).is_absolute() and ".." not in Path(p).parts for p in pins), path
+        pins_match = all((root / p).is_file() and hashlib.sha256((root / p).read_bytes()).hexdigest() == digest
+                         for p, digest in pins.items())
+        result.append((receipt, rid, path.relative_to(root / "docs").as_posix(), pins_match))
+    return result
+
 def generate(root, commit):
-    receipts = json.loads((root / "docs/proof-receipts.json").read_text())
-    lookup = {r["name"]: r for r in receipts["entries"]}
+    proof_batches = proof_receipts(root)
+    receipts = proof_batches[0][0]  # Preserve the historical single-receipt compatibility field.
+    lookup = {e["name"]: (batch, rid, path, pins_match, e)
+              for batch, rid, path, pins_match in proof_batches for e in batch["entries"]}
     definition_file = root / "docs/definition-receipts.json"
     definitions = json.loads(definition_file.read_text()) if definition_file.exists() else None
     definition_lookup = {r["name"]: r for r in definitions["entries"]} if definitions else {}
@@ -76,11 +100,17 @@ def generate(root, commit):
                    for p in (root / folder).rglob("*.lean") if p.is_file())
     for path in paths:
         for entry in inventory(root, path.relative_to(root).as_posix()):
-            receipt = lookup.get(entry["name"])
-            if receipt and receipt["file"] == entry["file"] and receipt["sourceSHA256"] == entry["sourceSHA256"]:
+            match = lookup.get(entry["name"])
+            if (match and match[3] and entry["kind"] in {"theorem", "lemma"}
+                    and match[4]["file"] == entry["file"] and match[4]["line"] == entry["line"]
+                    and match[4]["sourceSHA256"] == entry["sourceSHA256"]):
+                batch, rid, path, _, receipt = match
+                role = receipt.get("role", "regression-theorem" if entry["file"].startswith("AgriLibTest/")
+                                   else "source-theorem")
                 entry.update({"family": receipt["family"], "summary": receipt["summary"],
-                              "status": "pinned-proof", "sourceCommit": receipts["proofCommit"],
-                              "proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"]})
+                              "status": "pinned-proof", "sourceCommit": batch["proofCommit"],
+                              "proofCommit": batch["proofCommit"], "ciRun": batch["ciRun"],
+                              "receiptId": rid, "receiptPath": path, "role": role})
             else:
                 definition = definition_lookup.get(entry["name"])
                 if (pins_match and definition and entry["kind"] == "def"
@@ -97,7 +127,20 @@ def generate(root, commit):
                               "summary": "Discovered in source; no matching pinned verification receipt.",
                               "status": "source-only", "sourceCommit": commit})
             entries.append(entry)
+    assert all(e.get("receiptId") in {r[1] for r in proof_batches}
+               for e in entries if e["status"] == "pinned-proof")
+    proof_summaries = []
+    for batch, rid, path, matches in proof_batches:
+        matched = [e for e in entries if e.get("receiptId") == rid and e["status"] == "pinned-proof"]
+        proof_summaries.append({"receiptId": rid, "receiptPath": path,
+            "proofCommit": batch["proofCommit"], "ciRun": batch["ciRun"],
+            "auditCount": batch["auditCount"], "namedAuditCount": batch.get("namedAuditCount", batch["auditCount"]),
+            "toolchain": batch["toolchain"], "dependencyPinsMatch": matches,
+            "matchedCount": len(matched),
+            "sourceTheoremCount": sum(e["role"] == "source-theorem" for e in matched),
+            "regressionTheoremCount": sum(e["role"] == "regression-theorem" for e in matched)})
     return {"schema": 2, "inventoryCommit": commit,
+            "proofReceipts": proof_summaries,
             "proofReceipt": {"proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"],
                              "auditCount": receipts["auditCount"], "toolchain": receipts["toolchain"]},
             "definitionReceipt": ({"proofCommit": definitions["proofCommit"], "ciRun": definitions["ciRun"],

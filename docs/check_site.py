@@ -35,7 +35,7 @@ assert (ROOT / "tasks/tasks.js").exists()
 assert (ROOT / "tasks.json").exists()
 tasks_site = Site()
 tasks_site.feed((ROOT / "tasks/index.html").read_text())
-assert {"task-search","task-family","task-difficulty","task-clear","task-count","task-results"} <= tasks_site.ids
+assert {"task-search","task-family","task-difficulty","task-clear","task-count","task-results","start-title"} <= tasks_site.ids
 task_ids = {t['id'] for t in json.loads((ROOT / 'tasks.json').read_text())['tasks']}
 for ref in tasks_site.refs:
     if ref.startswith("#"):
