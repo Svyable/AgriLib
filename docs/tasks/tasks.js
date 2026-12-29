@@ -34,7 +34,7 @@
         (family.value === 'all' || t.family === family.value) &&
         (difficulty.value === 'all' || t.difficulty === difficulty.value) &&
         [t.id,t.title,t.family,t.declaration,t.description,t.statement,t.difficulty].join(' ').toLowerCase().includes(term));
-      count.textContent = selected.length + ' of ' + tasks.length + ' open tasks';
+      count.textContent = selected.length + ' of ' + tasks.length + ' seed tasks';
       results.replaceChildren();
       if (!selected.length) {
         results.append(make('p','No matching tasks. Try another search or clear all filters.'));
@@ -46,15 +46,15 @@
         item.tabIndex = -1;
         const head = make('div',undefined,'seed-task-head');
         head.append(make('span',t.id,'task-id'),make('span',t.family,'tag'),
-          make('span',t.difficulty.toUpperCase(),'phase'),make('span','OPEN','theorem-status discovered'));
+          make('span',t.difficulty.toUpperCase(),'phase'),make('span','SEED','theorem-status discovered'));
         item.append(head,make('h2',t.title),make('code',t.declaration,'declaration-name'),
           make('p',t.description));
         const source = sources.get(t.declaration);
         const checked = source?.kind === 'def' && source.status === 'kernel-checked-definition';
         const sourceStatus = make('p',checked ?
-          'Kernel-checked definition at pinned source and dependency hashes · follow-up theorem open' :
-          source && source.kind === 'def' ? 'Definition present in scanned source · no matching verification receipt · follow-up theorem open' :
-          'Definition not confirmed by this inventory · follow-up theorem open','small');
+          'Kernel-checked definition at pinned source and dependency hashes · proposed target · check current work' :
+          source && source.kind === 'def' ? 'Definition present in scanned source · no matching verification receipt · proposed target · check current work' :
+          'Definition not confirmed by this inventory · proposed target · check current work','small');
         item.append(sourceStatus);
         const details = make('details');
         details.append(make('summary','Proposed theorem and acceptance criteria'));
@@ -87,7 +87,11 @@
           : repo + '/blob/main/' + t.module.replaceAll('.','/') + '.lean';
         const guide = make('a','Contribution guide ↗');
         guide.href = repo + '/blob/main/CONTRIBUTING.md';
-        links.append(src,guide);
+        const issues = make('a','Search issues ↗');
+        issues.href = repo + '/issues?q=' + encodeURIComponent(t.id);
+        const pulls = make('a','Search PRs ↗');
+        pulls.href = repo + '/pulls?q=' + encodeURIComponent(t.id);
+        links.append(src,guide,issues,pulls);
         if (checked) {
           const evidence = make('a','Definition audit ↗');
           evidence.href = repo + '/actions/runs/' + source.ciRun;

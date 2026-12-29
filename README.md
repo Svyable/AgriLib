@@ -23,9 +23,9 @@ The two-food regression proves that one required nutrient is initially short by 
 
 These results concern nonnegative yields, minimum-only nutrient requirements, nonnegative stocks, and independent stock limits. They are not clinical nutritional recommendations, nor a calibrated model of a real community.
 
-## Community seed: 100 definitions and 100 open proof tasks
+## Community seed: 100 definitions and 100 original proof targets
 
-The ten new domain modules supply 100 explicit definitions in soil and crop establishment, seasons and storage, irrigation, nutrition, farm finance, risk, yield, production, logistics and cooperative affordability. The follow-up mathematical statements are intentionally open, not asserted as theorems. Browse the [community task catalog](https://svyable.github.io/AgriLib/tasks/) and [machine-readable task manifest](docs/tasks.json). Run `python3 docs/check_tasks.py` to confirm exact declaration-to-task correspondence.
+The ten new domain modules supply 100 explicit definitions in soil and crop establishment, seasons and storage, irrigation, nutrition, farm finance, risk, yield, production, logistics and cooperative affordability. The original follow-up mathematical statements are proposals, not asserted as theorems by the manifest. It is not a live claim/completion tracker: check current issues, PRs and source before starting. The inventory has 42 starter, 44 intermediate and 14 advanced entries. Browse the [community task catalog](https://svyable.github.io/AgriLib/tasks/) and [machine-readable task manifest](docs/tasks.json). Run `python3 docs/check_tasks.py` to confirm exact declaration-to-task correspondence.
 
 ## Start contributing
 
@@ -40,7 +40,7 @@ lake env leanchecker -v AgriLib.Nutrition
 lake env leanchecker -v AgriLibTest.Nutrition
 ```
 
-Start with a narrow statement and show the economic interpretation, assumptions, and a sharp or falsifying example. Use existing Mathlib definitions, keep files modular, and distinguish a proof from a numerical experiment. CI independently checks the imports and named theorem axioms.
+Read the [contribution guide](CONTRIBUTING.md) for the claim-first convention, four beginner/intermediate starting points, targeted cache, warning-fatal audit and fresh-replay commands. Field professionals can start from the [Lightcone Field Desk](https://svyable.github.io/lightcone/libs/field/) without Lean. Start with a narrow statement and show the economic interpretation, assumptions, and a sharp or falsifying example. Use existing Mathlib definitions, keep files modular, and distinguish a proof from a numerical experiment. CI independently checks the imports and named theorem axioms.
 
 ## Roadmap
 
