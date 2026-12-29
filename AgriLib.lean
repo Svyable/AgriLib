@@ -26,5 +26,6 @@ public import AgriLib.Logistics.LossyRouteInventory
 public import AgriLib.DownsideReport
 public import AgriLib.OptimalReporting
 public import AgriLib.ReportDual
+public import AgriLib.ReportCredit
 public import AgriLib.ReportSpread
 public import AgriLib.TailCertificate
