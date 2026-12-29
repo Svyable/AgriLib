@@ -11,3 +11,4 @@ import AgriLib.OddsExample
 #print axioms AgriLib.Risk.StopTree.Odds.bounded
 #print axioms AgriLib.Risk.StopTree.Odds.chain
 #print axioms AgriLib.Risk.StopTree.Odds.sharp
+#print axioms AgriLib.Risk.StopTree.Odds.factor_iff

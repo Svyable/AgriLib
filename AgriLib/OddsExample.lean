@@ -68,7 +68,7 @@ private theorem cases_chain (a : ℝ) (n : ℕ) :
     cases h : i.1 <;> simp [alarm, hazard, h]
   have hy : (fun i => if alarm i then insured a i else 0) = insured a := by
     funext i
-    simp [insured]
+    unfold insured; cases alarm i <;> rfl
   induction n with
   | zero =>
     intro x
@@ -118,7 +118,7 @@ private theorem expensive (p : State → ℝ) (τ a : ℝ) (ht : 0 < τ) (ha : a
   by_cases h1 : 1 ≤ t
   · exact (mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr (ha.trans h1)) ht.le).trans
       (Finset.sum_nonneg fun i _ => mul_nonneg (hn i) (le_max_left _ _))
-  · linarith [mul_le_mul_of_nonneg_right h (sub_nonneg.mpr (le_of_not_gt h1)),
+  · linarith [mul_le_mul_of_nonneg_right h (sub_nonneg.mpr (lt_of_not_ge h1).le),
       mul_nonneg (mul_nonneg ht.le (sub_nonneg.mpr ha)) low]
 
 private theorem take (K τ a : ℝ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
@@ -168,7 +168,7 @@ private theorem take (K τ a : ℝ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
     refine ⟨(insured a, fun _ => 0), Finset.mem_product.mpr ⟨ih q hn hm qt h, ?_⟩, ?_⟩
     · simp [restart]
     · funext i
-      simp [insured]
+      unfold insured; cases alarm i <;> rfl
 
 
 
@@ -268,5 +268,38 @@ theorem sharp (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤
     · unfold insured; split <;> simp [al]
     · unfold hazard; split <;> simp
   · rw [val, ey]
+
+
+/-- Exact test for a proposed approximation factor C ≥ 1. The lower
+direction needs only four states, two actions and a repeated binary signal. -/
+theorem factor_iff (K τ C : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
+    (hc : 1 ≤ C) :
+    (∀ (S : Type) [Fintype S] (p : S → ℝ) (T : StopTree S)
+      (u : (S → ℝ) → (S → Bool) → Bool → S → ℝ), OddsBound K u →
+      (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → T.observations = d+1 → T.PositiveLeaves →
+      ∀ x ∈ restart u τ T p, tailMean p x τ ≤ C * T.value p τ) ↔
+    K^(d+1) ≤ C * τ := by
+  constructor
+  · intro h
+    by_contra hbad
+    have hv := lt_of_not_ge hbad
+    obtain ⟨B, lo, hi⟩ := exists_between ((lt_div_iff₀ ht).mpr hv)
+    obtain ⟨p, W, hp, hs, hd, hl, _, pos, x, hx, he⟩ :=
+      sharp K τ B d hk ht hu (hc.trans lo.le) ((lt_div_iff₀ ht).mp hi)
+    have e := h State p W (tilt K) (bounded K hk) hp hs hd hl x hx
+    rw [he] at e
+    exact (mul_lt_mul_of_pos_right lo pos).not_ge e
+  · intro h S inst p T u ho hp hs hd hl x hx
+    have v := odds_price u K τ T p hk ho hp hs ht hu hl x hx
+    rw [hd] at v
+    obtain ⟨_, _, y, hy, _, _, ey⟩ := T.attain p τ hp ht (hu.trans_eq hs.symm)
+    have pos : 0 ≤ T.value p τ := by
+      rw [← ey]
+      exact (show 0 ≤ meanReturn p y from Finset.sum_nonneg fun i _ =>
+        mul_nonneg (hp i) (leaf_bound T hl y hy i)).trans (mean_le_tail y _ ht hu hp hs)
+    apply le_of_mul_le_mul_left _ ht
+    apply v.trans
+    rw [mul_left_comm τ C, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right h pos
 
 end AgriLib.Risk.StopTree.Odds
