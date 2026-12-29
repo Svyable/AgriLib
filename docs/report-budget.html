@@ -8,42 +8,50 @@ input,button{font:inherit;color:inherit;background:#fff;border:1px solid #bdcdc4
 .pair{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}.card{border-radius:16px;border:1px solid #d4ded0;background:#fffefa;padding:20px;min-width:0}table{width:100%;text-align:right;border-collapse:collapse}th,td{padding:9px 3px;border-bottom:1px solid #e4e7de}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.05em}td input{width:100%;max-width:82px;padding:7px 3px}.selected{background:#ddf3e4}.muted,footer{font-size:14px;color:#4a655d}footer{border-top:1px solid #ced8cd}summary{cursor:pointer;font-weight:600}#fail{color:#a32f1e}.slider{width:100%;accent-color:#17664d;padding:0}.axis{display:flex;justify-content:space-between;font-size:13px}.big{font-size:24px}#chart{display:block;width:100%;margin-top:8px}button:focus-visible,input:focus-visible{outline:3px solid #ca8236}#out[hidden]{display:none}
 @media(max-width:800px){.pair{grid-template-columns:1fr}h1{font-size:36px}.hero strong{font-size:28px}.card,.hero{padding:15px}.hero .grid>div{min-width:115px}.grid{gap:12px}.controls{justify-content:start}input{width:74px}.presets{margin-top:4px}td input{font-size:16px}th{font-size:10px}header{font-size:14px}}
 </style></head><body>
-<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/17">Lean proof ↗</a></header>
+<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/23">Expected budget proof ↗</a></header>
 <main>
 <h1>Which reports should we refine?</h1>
 <p>Six equally likely harvests share three report labels. Pay once per label to reveal whether its harvest falls below the target. Find the purchase that reveals the most hidden shortfall.</p>
 <div class="controls"><label>Target (t) <input id="target" type="number" min="0" max="1000" required></label><label>Budget <input id="budget" type="number" min="0" max="3000" required></label>
-<div class="presets"><button id="trap">Greedy trap</button><button id="equal">Equal fees</button><button id="free">Free report</button></div></div>
+<label>Credit line <input type="number" id="credit" value="1" min="0" max="3000" required></label></div><div class="presets"><button id="swap">Switch reports</button><button id="trap">Greedy trap</button><button id="equal">Equal fees</button><button id="free">Free report</button></div>
 <p id="fail" role="alert"></p>
 <div class="pair">
 <section class="card"><h2>Report inputs</h2>
 <table><thead><tr><th>Label</th><th>Yield 1</th><th>Yield 2</th><th>Fee</th><th>Gain (t)</th></tr></thead><tbody id="fields"></tbody></table>
-<p class="muted">Enter whole tonnes and fees from 0 to 1,000. Each yield has probability 1/6. Green rows show one least-cost optimum.</p>
+<p class="muted">Enter whole tonnes and fees from 0 to 1,000. Each yield has probability 1/6. Under a hard budget, green rows show one least-cost optimum.</p>
 <div id="sliderBox"><div class="axis"><span>Budget</span><span id="amount"></span></div><input class="slider" id="slider" type="range" aria-label="Budget slider" min="0" step="1"></div>
 </section>
-<section class="card" id="curve"><h2>Value of the budget</h2>
+<section class="card" id="curve"><h2>Hard budget</h2>
 <svg viewBox="0 0 340 178" id="chart" role="img" aria-label="Maximum recoverable tonnes by budget"></svg>
 <div class="muted" id="next"></div></section></div>
 <div id="out" aria-live="polite">
+<section class="card" style="margin-bottom:18px">
+<h2>What is extra credit worth?</h2>
+<p>Draw a purchase before the harvest. Average spending must stay within budget. Credit lets any single draw spend up to the budget plus the credit line.</p>
+<div class="controls"><span id="cap"></span></div>
+<table><thead><tr><th>Rule</th><th>Mean fee</th><th>Peak fee</th><th>Gain (t)</th></tr></thead><tbody id="rules"></tbody></table>
+<p id="draw" class="big"></p><p id="premium"></p><p id="threshold" class="muted"></p>
+<details><summary>All credit thresholds</summary><table><thead><tr><th>Credit from</th><th>Optimal draw</th><th>Gain (t)</th></tr></thead><tbody id="steps"></tbody></table></details>
+</section>
 <section class="hero">
-<div class="grid"><div><div class="label">Buy labels</div><strong id="buy"></strong></div><div><div class="label">Spend</div><strong id="spend"></strong></div><div><div class="label">Recovered</div><strong id="best"></strong></div><div><div class="label">Still hidden</div><strong id="hidden"></strong></div></div>
+<div class="grid"><div><div class="label">Hard-cap plan</div><strong id="buy"></strong></div><div><div class="label">Spend</div><strong id="spend"></strong></div><div><div class="label">Recovered</div><strong id="best"></strong></div><div><div class="label">Still hidden</div><strong id="hidden"></strong></div></div>
 <div class="bar"><span class="base"></span><span class="gain"></span><span class="loss"></span></div><div class="legend" id="legend"></div><p id="total"></p>
 </section>
 <div class="pair">
 <section class="card"><h2>Can a shortcut match it?</h2><table><thead><tr><th>Rule</th><th>Labels</th><th>Spend</th><th>Gain (t)</th></tr></thead><tbody id="compare"></tbody></table><p class="muted">Each greedy rule takes the next affordable positive gain. Free gains come first under the ratio rule. Ties use label order.</p></section>
-<section class="card"><h2>Optimal lotteries</h2><p id="ties" class="big"></p><p>Randomize in any proportions among these purchases, using the threshold flag. Giving positive probability to a worse plan lowers the expected gain. Each sampled plan must fit the budget.</p></section></div>
+<section class="card"><h2>Hard-cap ties</h2><p id="ties" class="big"></p><p>Randomize in any proportions among these purchases, using the threshold flag. Giving positive probability to a worse plan lowers the expected gain. Each sampled plan must fit the budget.</p></section></div>
 <details class="card"><summary>How to verify the numbers</summary><p>In each label, sum the deficits below target, and separately sum the surpluses above it. Divide both totals by six. The smaller amount is hidden by pooling. The flag recovers exactly this amount. It changes the estimate, not the harvest.</p>
-<p>At every label the recurrence compares skipping it with paying its full fee and solving the remainder at the reduced budget. This page checks the result against all eight purchases. Comparisons use integer sixths of a tonne. Displayed decimals are rounded to three places.</p><table><thead><tr><th>Plan</th><th>Spend</th><th>Sixths</th><th>Feasible</th></tr></thead><tbody id="plans"></tbody></table></details></div>
+<p>At every label the recurrence compares skipping it with paying its full fee and solving the remainder at the reduced budget. This page checks the result against all eight purchases. For each credit level we also check all pairs straddling the budget, weighted to spend it exactly. We compare rational gains by cross multiplication. Displayed decimals are rounded to three places.</p><table><thead><tr><th>Plan</th><th>Spend</th><th>Sixths</th><th>Feasible</th></tr></thead><tbody id="plans"></tbody></table></details></div>
 </main><footer>Independent illustrative calculator. The Lean proof covers arbitrary finite labels, nonnegative weights and nonnegative real fees. The interface is separately tested JavaScript. <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/AgriLib/OptimalReporting.lean">Core theorems</a> · <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/Bridges/ReportLottery.lean">MEL bridge</a></footer>
 <script>
 const $=s=>document.querySelector(s), labels=['A','B','C'], fmt=n=>String(+(n/6).toFixed(3)), nameOf=m=>labels.filter((_,i)=>m>>i&1).join(' + ')||'None'
 $('#fields').innerHTML=labels.map((l,i)=>'<tr id="row'+i+'"><td>'+l+'</td>'+['first yield','second yield','fee'].map((s,j)=>'<td><input aria-label="'+l+' '+s+'" required type="number" min="0" max="1000" id="f'+i+j+'"></td>').join('')+'<td id="g'+i+'"></td></tr>').join('')
-const fields=[...document.querySelectorAll('input[type=number]')]
-function preset(fees,k){[42,k,0,84,fees[0],18,66,fees[1],18,66,fees[2]].forEach((x,i)=>fields[i].value=x);render()}
+const fields=[...document.querySelectorAll('input[type=number]:not(#credit)')],credit=$('#credit')
+function preset(fees,k){credit.value=1;[42,k,0,84,fees[0],18,66,fees[1],18,66,fees[2]].forEach((x,i)=>fields[i].value=x);render()}
 function render(){
- const bad=fields.some(x=>!x.validity.valid)
+ const bad=!credit.validity.valid||fields.some(x=>!x.validity.valid)
  $('#out').hidden=$('#curve').hidden=$('#sliderBox').hidden=bad
- $('#fail').textContent=bad?'Use whole numbers within the limits. The budget can range from 0 to 3,000.':''
+ $('#fail').textContent=bad?'Use whole numbers within the limits. The budget and credit line can range from 0 to 3,000.':''
  labels.forEach((l,i)=>{$('#row'+i).className='';$('#g'+i).textContent='—'})
  if(bad)return
  const [t,k,...a]=fields.map(e=>e.valueAsNumber), I=[0,1,2],sum=f=>I.reduce((s,i)=>s+f(i),0)
@@ -55,6 +63,25 @@ function render(){
  const bestAt=b=>ordered.find(p=>p.cost<=b),p=bestAt(k),remaining=full-base-p.gain
  if(solve(0,k)!==p.gain)throw Error('Recurrence mismatch')
  function put(id,s){$('#'+id).textContent=s}
+ const L=credit.valueAsNumber
+ // Compare fractions by cross multiplication. Products are below 2^53.
+ const hard={a:p,b:p,n:p.gain,d:1,q:0}, steps=[{...hard,l:0}]
+ for(const l of [...new Set(plans.filter(b=>b.cost>k).map(b=>b.cost-k))].sort((x,y)=>x-y)){
+   let z=steps.at(-1)
+   for(const b of plans.filter(b=>b.cost===k+l))for(const a of plans.filter(a=>a.cost<k)){
+     const q=k-a.cost,d=q+l,n=l*a.gain+q*b.gain
+     if(n*z.d>z.n*d)z={a,b,n,d,q,l}
+   }
+   if(z.l===l)steps.push(z)
+ }
+ const cur=steps.filter(z=>z.l<=L).at(-1),top=steps.at(-1)
+ const draw=z=>z.q?(z.d-z.q)+'/'+z.d+' '+nameOf(z.a.m)+' or '+z.q+'/'+z.d+' '+nameOf(z.b.m):nameOf(z.a.m)+' with certainty'
+ put('cap','Per-draw limit '+(k+L))
+ $('#rules').innerHTML=[hard,cur,top].map((z,i)=>'<tr class="'+(i===1?'selected':'')+'"><td>'+['Hard','With credit','Mean only'][i]+'</td><td>'+(z.q?k:z.a.cost)+'</td><td>'+z.b.cost+'</td><td>'+fmt(z.n/z.d)+'</td></tr>').join('')
+ put('draw',draw(cur))
+ put('premium','Credit reveals an additional '+fmt(cur.n/cur.d-p.gain)+' t on average. '+(cur.q?'Any optimum needs at least two distinct plans.':'One purchase plan suffices.'))
+ put('threshold','Minimum credit to match the mean-only optimum: '+top.l+'. '+(cur===top?'More credit adds no value.':'Next improvement at '+steps[steps.indexOf(cur)+1].l+'.'))
+ $('#steps').innerHTML=steps.map(z=>'<tr class="'+(z===cur?'selected':'')+'"><td>'+z.l+'</td><td>'+draw(z)+'</td><td>'+fmt(z.n/z.d)+'</td></tr>').join('')
  I.forEach(i=>{put('g'+i,fmt(v[i]));$('#row'+i).className=(p.m>>i&1)?'selected':''})
  put('buy',nameOf(p.m));put('spend',p.cost+' / '+k);put('best',fmt(p.gain)+' t');put('hidden',fmt(remaining)+' t')
  put('total','Reported shortfall rises from '+fmt(base)+' t to '+fmt(base+p.gain)+' t. Full shortfall is '+fmt(full)+' t.')
@@ -72,6 +99,8 @@ function render(){
  const next=levels.find(b=>bestAt(b).gain>p.gain)
  put('next',next?'At budget '+next+', recover another '+fmt(bestAt(next).gain-p.gain)+' t.':'All hidden shortfall can be recovered at this budget.')
 }
+credit.oninput=render
+$('#swap').onclick=()=>{credit.value=1;[42,5,24,60,4,18,66,6,42,42,9].forEach((x,i)=>fields[i].value=x);render()}
 for(let e of fields)e.oninput=render
 $('#slider').oninput=e=>{$('#budget').value=e.target.value;render()}
 $('#trap').onclick=()=>preset([3,2,2],4);$('#free').onclick=()=>preset([0,1,2],0);$('#equal').onclick=()=>preset([1,1,1],2);preset([3,2,2],4)
