@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bandwidth Desk · AgriLib</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3eb;color:#142f29;font:16px/1.45 system-ui;margin:0}main{max-width:1080px;margin:auto;padding:24px}header{display:flex;justify-content:space-between;align-items:center;font:700 12px monospace;letter-spacing:1.2px;border-bottom:1px solid #c1cec3;padding:8px 0 17px}h1{font:normal clamp(34px,5vw,60px)/1.06 Georgia;margin:30px 0 12px;letter-spacing:-1.4px}p{margin:8px 0 20px;max-width:750px}button,select,input{color:inherit;font:inherit;border:1px solid #b6c6ba;background:#fffef9;border-radius:8px;padding:8px;max-width:100%}button{cursor:pointer;font-size:14px}button:hover,button:focus-visible{background:#f8dda2}section,aside{padding:22px;background:#fffef9;border:1px solid #d6dcd2;border-radius:16px;min-width:0}article{display:grid;grid-template-columns:350px 1fr;gap:16px;margin:20px 0}h2{margin:0 0 14px;font:normal 26px Georgia}label{display:block;margin:14px 0 4px;font-size:14px;font-weight:600}select{width:100%}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead{background:#153f37;color:white;border-radius:12px;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.lead strong{display:block;color:#ffdb8b;font:normal 34px Georgia}small,footer{font-size:13px}#curve button{width:100%;display:grid;grid-template-columns:45px 1fr 84px;align-items:center;text-align:left;border:none;background:transparent;margin:3px 0;padding:9px}#curve button[aria-pressed=true]{background:#e2ede5}#curve b{text-align:right}i{background:#267e68;display:block;height:19px;border-radius:3px}hr{border:0;border-top:1px solid #d6dcd2;margin:20px 0}#plan div{padding:8px 0;border-bottom:1px solid #e6e8df}#plan b{float:right}#status{font-weight:600;margin:16px 0}footer{padding-bottom:30px}nav{display:flex;gap:6px;flex-wrap:wrap}input[type=number]{width:100%}input[type=checkbox]{accent-color:#166b58}#curve button:hover{outline:1px solid #286f60}@media(max-width:760px){article{grid-template-columns:1fr}main{padding:14px}aside,section{padding:16px}.lead{padding:14px}.lead strong{font-size:28px}header{font-size:10px}}
+</style>
+<main><header><span>AGRILIB &nbsp; / &nbsp; FIELD DESK</span><span>WAVE × ENERGY</span></header>
+<h1>How much grain is a bit worth?</h1>
+<p>One district will lose its harvest. The dispatcher sees a warning before the trucks leave. Every district that could have triggered that warning must receive enough grain.</p>
+<nav><button onclick="preset(0)">Three districts</button><button onclick="preset(1)">Unequal losses</button><button onclick="preset(2)">Lost message</button><button onclick="preset(3)">Road bottleneck</button></nav>
+<article><aside><h2>Dispatch conditions</h2>
+<label for="n">Districts</label><select id="n"></select>
+<label>Opening tonnes per affected district</label><small>Each needs 1 tonne on arrival. An opening load of 2 means 50% survives. Edit each district below.</small>
+<div id="weights" class="pair"></div>
+<div class="pair"><label>Grain stock · t<input id="stock" type="number" min="0" max="999" value="4"></label><label>Fleet limit · t<input id="fleet" type="number" min="0" max="999" value="12"></label></div>
+<label for="channel">Warning channel</label><select id="channel"><option>Reliable</option><option>Common erasure possible</option></select>
+<label><input type="checkbox" id="power"> Include battery reserve</label>
+<div id="battery" hidden><div class="pair"><label>Capacity · kWh<input id="cap" type="number" min="0" max="999" value="7"></label><label>Net swing · kWh<input id="swing" type="number" min="0" max="999" value="3"></label></div><small>Hold 1 kWh per tonne. Swing is the range of signed cumulative net energy, including time zero. Initial charge is adjustable.</small></div>
+</aside><section aria-live="polite"><div class="lead"><div>Minimum word<strong id="bits"></strong></div><div>Selected reserve<strong id="cost"></strong></div></div>
+<div id="status"></div><h2>Reserve by message count</h2><small>Select a row to inspect its optimal dispatch. Orange exceeds available resources. A dash means the fleet cannot carry the load.</small><div id="curve"></div>
+<hr><h2 id="title">Loading plan</h2><div id="plan"></div><p id="note"></p>
+<button id="save">Save calculation ↓</button></section></article>
+<footer>Exact enumeration of set partitions for up to six districts, with integer tonnes. Opening loads include spoilage. Routes share one fleet limit. Each label is used in a separate contingency. Common erasure requires a fallback covering every district. No post-dispatch transfers. This calculator specializes the Lean model and runs independently in your browser.</footer></main>
+<script>
+const $=id=>document.getElementById(id), names='ABCDEF';
+let w=[2,2,2,2,2,2], k=2, report;
+for(let i=1;i<=6;i++)$('n').add(new Option(i,i));
+function partitions(w){
+ let all=[],groups=[];
+ function visit(i){
+ if(i===w.length){all.push({groups:groups.map(g=>g.slice()),cost:Math.max(...groups.map(g=>g.reduce((a,j)=>a+w[j],0)))});return}
+ for(let j=0;j<groups.length;j++){groups[j].push(i);visit(i+1);groups[j].pop()}
+ groups.push([i]);visit(i+1);groups.pop()
+ }visit(0);return all
+}
+function solve(w,erase){
+ let p=partitions(w);
+ return w.map((_,i)=>p.filter(a=>a.groups.length<=(erase?1:i+1)).reduce((a,b)=>a.cost<=b.cost?a:b))
+}
+function fields(){
+ $('weights').innerHTML=w.slice(0,+$('n').value).map((v,i)=>'<label>'+names[i]+' · t<input type="number" min="1" max="20" value="'+v+'" data-i="'+i+'"></label>').join('')
+}
+function preset(i){
+ w=i===1?[6,2,2,2,2,2]:[2,2,2,2,2,2];k=2;$('n').value=i===1?4:3;
+ $('stock').value=i===1?6:4;$('fleet').value=i===3?3:12;$('channel').selectedIndex=+(i===2);$('power').checked=false;fields();draw()
+}
+function draw(){
+ $('battery').hidden=!$('power').checked;
+ let bad=[...document.querySelectorAll('input[type=number]')].find(x=>x.closest('[hidden]')===null&&(x.value===''||!x.validity.valid));
+ $('save').disabled=!!bad;
+ if(bad){$('status').textContent='Enter whole tonnes and kWh within the indicated limits.';for(let id of ['bits','cost','curve','plan','note'])$(id).textContent='';return}
+ document.querySelectorAll('[data-i]').forEach(x=>w[x.dataset.i]=+x.value)
+ let a=w.slice(0,+$('n').value),erase=!!$('channel').selectedIndex,stock=+$('stock').value,fleet=+$('fleet').value,energy=$('power').checked?+$('cap').value-+$('swing').value:null;
+ let budget=Math.min(stock,fleet,energy??Infinity),r=solve(a,erase),j=r.findIndex(x=>x.cost<=budget);
+ k=Math.min(a.length,k);let z=r[k-1],ok=z.cost<=fleet;
+ $('bits').textContent=j<0?'Impossible':Math.ceil(Math.log2(j+1))+' bits';
+ $('cost').textContent=ok?z.cost+' t':'No route';
+ $('status').textContent=(j<0?'No word length works.':'At least '+(j+1)+' distinct message'+(j?'s':'')+' needed.')+' '+(z.cost<=budget?'Selected plan fits.':'Selected plan exceeds '+[stock<z.cost?'stock':'',fleet<z.cost?'fleet capacity':'',energy!==null&&energy<z.cost?'battery headroom':''].filter(Boolean).join(' and ')+'.');
+ $('curve').innerHTML=r.map((v,i)=>'<button aria-label="'+(i+1)+' messages, '+v.cost+' tonnes" aria-pressed="'+(k===i+1)+'" onclick="k='+(i+1)+';draw()"><span>k='+ (i+1)+'</span><i style="width:'+100*v.cost/r[0].cost+'%;background:'+(v.cost<=budget?'#267e68':'#cc742f')+'"></i><b>'+(v.cost<=fleet?v.cost+' t':'—')+'</b></button>').join('');
+ $('title').textContent=(ok?'Loading plan':'Required load before fleet limit')+' · k='+k;
+ $('plan').innerHTML=z.groups.map((g,i)=>'<div><b>'+g.reduce((s,t)=>s+a[t],0)+' t</b>'+(erase?'Fallback':'Label '+(i+1))+' &nbsp; '+g.map(t=>names[t]+' ('+a[t]+')').join(' + ')+'</div>').join('');
+ $('note').textContent=erase?'Even a rare lost message forces the full load. Sending one label everywhere is optimal.':k<r.length?'One more message saves '+(z.cost-r[k].cost)+' t before fleet limits.':'More messages cannot reduce the largest individual load.';
+ report={openingTonnes:a,stock,fleet,energyHeadroom:energy,erase,selected:k,minBits:j<0?null:Math.ceil(Math.log2(j+1)),curve:r.map((v,i)=>({k:i+1,required:v.cost,route:v.cost<=fleet,fits:v.cost<=budget,labels:v.groups.map(g=>g.map(t=>names[t]))}))}
+}
+$('n').onchange=()=>{fields();draw()};document.querySelector('aside').oninput=e=>{if(e.target.id!=='n')draw()};
+$('save').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));link.download='dispatch.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)};
+preset(0)
+</script></html>

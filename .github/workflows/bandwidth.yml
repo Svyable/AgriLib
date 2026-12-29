@@ -1,7 +1,7 @@
 name: Physical bandwidth
 on:
   pull_request:
-    paths: ['AgriLib/Warning.lean', 'AgriLib/Bandwidth.lean', 'Bridges/Native.lean', 'Bridges/bandwidth.sh', 'docs/BandwidthDesk.html', '.github/workflows/bandwidth.yml']
+    paths: ['AgriLib/Warning.lean', 'AgriLib/Bandwidth.lean', 'Bridges/Native.lean', 'Bridges/bandwidth.sh', 'docs/BandwidthDesk.html', 'Bridges/check-bandwidth.py', '.github/workflows/bandwidth.yml']
 permissions:
   contents: read
 jobs:
@@ -20,3 +20,4 @@ jobs:
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
           bash Bridges/bandwidth.sh
+      - run: python3 Bridges/check-bandwidth.py
