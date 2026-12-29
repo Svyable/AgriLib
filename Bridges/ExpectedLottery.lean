@@ -22,7 +22,7 @@ theorem expected_upper (d : FinDist P) (menu : P → Finset B)
   let v := cancelled prior.pmf x t r
   let f := fun a => (menu a).sum c
   let R := ∑ i, max 0 (v i - p * c i)
-  refine le_trans (d.expect_mono_of_support _ (fun a => (p • f) a + R) ?_) ?_
+  refine le_trans (d.expect_mono_of_support _ ((p • f) + (fun _ : P => R)) ?_) ?_
   · intro a ha
     exact (gain_le prior.pmf x t r (menu a) prior.nonneg (msg a) (legal a ha)).trans
       (plan_upper v c (menu a) p hp)
