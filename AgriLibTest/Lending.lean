@@ -1,6 +1,7 @@
 -- SPDX-License-Identifier: 0BSD
 module
 public import AgriLib.Lending
+public import AgriLibTest.ReportCredit
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
@@ -8,15 +9,33 @@ import Mathlib.Tactic.Linarith
 /-! # A positive-surplus customer cannot buy priority by raising the fee -/
 @[expose] public noncomputable section
 namespace AgriLibTest
-open AgriLib.Lending Finset
+open AgriLib.Lending AgriLib.Risk Finset
 
 def applicants (_ : Bool) : ℝ := 1/2
 def willingness (a : Bool) : ℝ := if a then 1/2 else 3/10
 def bankCost (a : Bool) : ℝ := if a then 11/20 else 1/20
 
+/-- A and B cost 4 and 6. Only B needs the one-unit facility.
+High-risk applicants have zero repayment cash and value B more. -/
+def afterDraw (a : Bool) (z : Bool × Bool) : ℝ :=
+  (if z.1 then 3 else 0) + (if z.2 then (if a then 23/5 else 19/5) else 0) -
+    drawCharge 5 (1/5) (2/5) (if a then 0 else 2) (feeAB z)
+
+/-- The participation and bank inputs follow from a half-and-half
+optimum. Origination costs 0.05, funding offsets interest, servicing
+costs one per default. Without the facility A attains three. -/
+theorem applicant_inputs (a : Bool) :
+    clears feeAB (afterDraw a) 5 0 3 ∧
+    clears feeAB (afterDraw a) 5 1 (3 + willingness a) ∧
+    bankCost a = 1/20 + (1/2) * (if (if a then (0 : ℝ) else 2) < (1+1/5)*1 then 1 else 0) := by
+  refine ⟨⟨⟨(true,false),(true,false),?_,?_,0,?_,?_,?_,?_⟩,0,?_,?_⟩,
+    ⟨⟨(true,false),(false,true),?_,?_,1/2,?_,?_,?_,?_⟩,willingness a,?_,?_⟩,?_⟩
+  all_goals try rintro ⟨_|_,_|_⟩
+  all_goals cases a <;> norm_num [afterDraw,drawCharge,willingness,bankCost,feeAB,blend,max_def]
+
 theorem pooled_fee : clearingFee applicants willingness bankCost (3/10) := by
   refine ⟨by norm_num,?_,?_,?_⟩
-  · norm_num [demand,pool,sum_filter,applicants,willingness]
+  · simp only [demand,pool,sum_filter] <;> norm_num [applicants,willingness]
   · norm_num [profit,pool,sum_filter,applicants,willingness,bankCost]
   intro u _ hu
   have lt : u ≤ 1/2 := by linarith
@@ -32,14 +51,15 @@ theorem adverse_rationing :
       demand applicants willingness p ≤ 1/2 → profit applicants willingness bankCost p < 0) ∧
     profit (fun a => (1/2) * applicants a) willingness bankCost (3/10) = 0 := by
   have mass : demand applicants willingness (3/10) = 1 := by
-    norm_num [demand,pool,sum_filter,applicants,willingness]
+    simp only [demand,pool,sum_filter] <;> norm_num [applicants,willingness]
   have half := random_priority applicants willingness bankCost pooled_fee
     (Q := 1/2) (by norm_num) (by rw [mass]; norm_num)
   refine ⟨by norm_num [willingness],?_,?_⟩
   · apply (rationing_iff applicants willingness bankCost
       (by intro a; norm_num [applicants]) (1/2)).mpr
     intro a
-    cases a <;> norm_num [demand,profit,pool,sum_filter,applicants,willingness,bankCost]
+    simp only [demand,profit,pool,sum_filter]
+    cases a <;> norm_num [applicants,willingness,bankCost]
   · simpa only [mass,div_one] using half.2.2.2.1
 
 end AgriLibTest
