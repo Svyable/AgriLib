@@ -17,3 +17,4 @@ public import AgriLib.GrainCapacity
 public import AgriLib.RemovalValue
 public import AgriLib.SurplusSales
 public import AgriLib.SoilCrops.LandMatching
+public import AgriLib.Logistics.LossyRouteInventory
