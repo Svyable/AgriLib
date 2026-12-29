@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'docs/**'
+      - 'scripts/mobile_site_test.py'
       - 'AgriLib/**'
       - 'AgriLibTest/**'
       - '.github/workflows/docs.yml'
@@ -14,7 +15,7 @@ permissions:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,3 +31,8 @@ jobs:
       - run: node docs/test_site.js "$RUNNER_TEMP/catalog.json"
       - run: node docs/test_tasks.js "$RUNNER_TEMP/catalog.json" docs/tasks.json
       - run: python3 docs/package_site.py --output "$RUNNER_TEMP/site" --commit "$(git rev-parse HEAD)"
+      - name: Check mobile and desktop Pages controls
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 -m pip install --quiet playwright==1.62.0
+          python3 scripts/mobile_site_test.py "$RUNNER_TEMP/site"
