@@ -13,5 +13,6 @@ public import AgriLibTest.SoilCrops.LandMatching
 public import AgriLibTest.Logistics.LossyRouteInventory
 public import AgriLibTest.ReportBudget
 public import AgriLibTest.ReportGap
+public import AgriLibTest.ReportCredit
 public import AgriLibTest.DownsideReport
 public import AgriLibTest.TailCertificate
