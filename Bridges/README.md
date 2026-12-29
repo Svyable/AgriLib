@@ -17,3 +17,35 @@ Run the optional check from the AgriLib root with Svyable/matheconlib at be6aed1
     lake env bash Bridges/check-sharing.sh /path/to/matheconlib
 
 See .github/workflows/sharing.yml for dependency cache setup. AgriLib and the adapter use 0BSD. The imported MathEconLib source remains under its own Apache 2.0 terms. OpenAI Codex assisted with the proofs, examples and checks.
+
+## Moving grain across dates
+
+SpaceTime.lean prices finite dated networks. Use one vertex per site and
+date, splitting lots into separate vertices when they cannot be mixed.
+Enter arcs only for physically available movements. A storage arc moves
+grain forward in time. Same-day transshipment is allowed. For a shared
+silo, set the resource load to one on all carry arcs entering that
+storage interval and zero elsewhere. Add a row per road or truck as needed.
+For multi-day occupancy include every occupied interval. Capacity and
+freight apply to dispatched tonnes. Arrival gets only the retained share.
+
+The isolated benchmark serves min(grain, order) locally at each date.
+Remaining orders are replaced at local unit prices. Replacement grain
+cannot be forwarded. All units are divisible, costs are linear, grain can
+be discarded freely, and dates and yields are known. There are no fixed
+charges, integer trucks or credit constraints.
+
+* balance expands each matrix row into dispatch less usable arrivals.
+* isolated proves the best attainable benchmark when every arc is disabled.
+* exact_value gives an optimal flow and equal least price bill via the
+  pinned MathEconLib FiniteLP.strong. The bill prices initial grain, order
+  limits and resource capacity. Subtract the isolated gain to get savings.
+* upgrade caps the value of extra space using an old optimal price.
+  Reprice after a bottleneck changes.
+* Silo.lean independently solves a two-lot instance directly from its
+  six physical decisions. Its upper and attain proofs give $12/t up to
+  four tonnes, $6/t through ten, then zero. Charging $7/t for all six
+  tonnes earns a net $18, while renting four earns $20.
+
+The same check-sharing.sh command audits and replays both modules and
+the pinned Farkas and FiniteLP donors. No dependency or lock changes.
