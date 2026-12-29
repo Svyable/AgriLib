@@ -1,7 +1,7 @@
 name: Physical bandwidth
 on:
   pull_request:
-    paths: ['AgriLib/Warning.lean', 'AgriLib/Bandwidth.lean', 'Bridges/Native.lean', 'Bridges/bandwidth.sh', 'docs/BandwidthDesk.html', 'Bridges/check-bandwidth.py', '.github/workflows/bandwidth.yml']
+    paths: ['AgriLib/Warning.lean', 'AgriLib/Bandwidth.lean', 'Bridges/Native.lean', 'Bridges/Three.lean', 'Bridges/bandwidth.sh', 'docs/BandwidthDesk.html', 'Bridges/check-bandwidth.py', '.github/workflows/bandwidth.yml']
 permissions:
   contents: read
 jobs:

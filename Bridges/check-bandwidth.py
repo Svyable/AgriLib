@@ -18,6 +18,14 @@ $('power').click()
 $('cap').value=5
 $('cap').dispatchEvent(new Event('input',{bubbles:true}))
 check(report.minBits===2,'energy')
+$('stock').value=6
+$('rate').value=2
+for(const [capacity,want] of [[6,null],[7,2],[10,2],[11,1],[14,1],[15,0]]){
+ $('cap').value=capacity
+ $('cap').dispatchEvent(new Event('input',{bubbles:true}))
+ check(report.minBits===want,'capacity '+capacity)
+ check(report.battery.limitTonnes===(capacity-3)/2,'unit conversion')
+}
 $('n').value=6
 $('n').dispatchEvent(new Event('change'))
 let input=document.querySelector('[data-i="5"]')
