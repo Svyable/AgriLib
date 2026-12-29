@@ -22,3 +22,4 @@ import AgriLibTest.AdaptiveStop
 #print axioms AgriLibTest.AdaptiveStop.profile
 #print axioms AgriLibTest.AdaptiveStop.adaptive_gap
 #print axioms AgriLibTest.AdaptiveStop.reversal
+#print axioms AgriLibTest.AdaptiveStop.fee_limit

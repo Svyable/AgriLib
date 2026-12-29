@@ -103,4 +103,26 @@ theorem reversal :
   refine ⟨(eval _ 6 ?_ ?_).trans ?_, (eval _ 10 ?_ ?_).trans ?_⟩ <;>
     norm_num [massAbove, massAtLeast, tailRiskAtThreshold, Fintype.sum_bool]
 
+/-- Paying one additional unit up front exactly exhausts the benefit of
+waiting for the first bit and then deciding whether to buy the second. -/
+theorem fee_limit (d : ℝ) :
+    (∃ x, adaptive.Allows x ∧ ∀ p, CappedLaw cap p →
+      d + tailMean p x (1/2) ≤ 6) ↔ d ≤ 1 := by
+  have hstop : (fixed 6).value cap (1/2) = 6 := by
+    obtain ⟨_, _, x, hx, _, _, he⟩ := (fixed 6).attain cap (1/2) hn (by norm_num)
+      (le_trans (by norm_num : (1:ℝ)/2 ≤ 1) hc)
+    rw [fixed, Allows] at hx
+    subst x
+    rw [← he]
+    refine (evaluate _ 6 ?_ ?_).trans ?_ <;>
+      norm_num [massAbove, massAtLeast, tailRiskAtThreshold, Fintype.sum_prod_type,
+        Fintype.sum_bool, cap]
+  have h := (fixed 6).worth_waiting_iff cap (1/2) first (choose (fixed 6) later)
+    (choose (fixed 0) safeLater) hn hc (by norm_num) (by norm_num) d
+  have hv := adaptive_gap.2.2
+  unfold adaptive at hv
+  rw [hstop, hv] at h
+  norm_num at h
+  exact h
+
 end AgriLibTest.AdaptiveStop

@@ -66,7 +66,7 @@ jobs:
           log = pathlib.Path(sys.argv[1]).read_text()
           names = re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/RobustTail.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/AdaptiveStop.lean").read_text(), re.M)
-          assert len(set(names)) == 42
+          assert len(set(names)) == 43
           for name in names:
               match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
               if match:

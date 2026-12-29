@@ -110,6 +110,7 @@ private theorem in_grid (T : StopTree S) (x : S → ℝ) (h : T.Allows x) (i : S
     rw [Allows] at h
     obtain ⟨u, v, hu, hv, rfl⟩ := h
     rw [grid, Finset.mem_union]
+    change (if b i then u i else v i) ∈ l.grid ∨ (if b i then u i else v i) ∈ r.grid
     cases e : b i
     · exact Or.inr (ir v hv)
     · exact Or.inl (il u hu)
