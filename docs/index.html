@@ -59,7 +59,7 @@
     </section>
     <section id="catalog" class="catalog shell">
       <div class="section-heading"><p class="eyebrow">THEOREM CATALOG</p><h2>Find a checked declaration.</h2><p>Search current public source declarations and mathematical summaries. Filter by family. A source-only result is not a kernel certificate, and a pinned proof is verified only at its recorded head.</p></div>
-      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipt…</div>
+      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipts…</div>
       <div class="catalog-controls">
         <label for="theorem-search">Search the catalog<input type="search" id="theorem-search" placeholder="Try shortage, repair, feasibility…" autocomplete="off"></label>
         <label for="theorem-family">Theorem family<select id="theorem-family"><option value="all">All families</option><option value="Feasibility">Feasibility</option><option value="Procurement">Procurement</option><option value="Regression">Checked regression</option></select></label>
@@ -67,7 +67,7 @@
       <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
       <div id="catalog-results" class="catalog-results" aria-label="Theorem results"></div>
       <noscript><p>JavaScript is needed to filter the catalog. <a href="catalog.json">View the complete source-backed manifest.</a></p></noscript>
-      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. A matched file is not a claim that the latest dependency environment has been reverified.</p>
+      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. Source theorems and regression/control theorems are distinguished. A match is historical evidence tied to pinned source and any recorded dependency hashes, not a claim that the latest environment has been reverified.</p>
     </section>
     <section id="explore" class="explore">
       <div class="shell explore-grid">
