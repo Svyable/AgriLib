@@ -15,5 +15,6 @@ public import AgriLibTest.ReportBudget
 public import AgriLibTest.ReportGap
 public import AgriLibTest.ReportCredit
 public import AgriLibTest.CreditLine
+public import AgriLibTest.Lending
 public import AgriLibTest.DownsideReport
 public import AgriLibTest.TailCertificate
