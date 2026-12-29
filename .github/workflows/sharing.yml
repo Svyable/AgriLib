@@ -1,10 +1,10 @@
 name: Cooperative routing and prices
 on:
   pull_request:
-    paths: ['Bridges/**', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
+    paths: ['Bridges/**', 'docs/GrainWarningDesk.html', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
   push:
     branches: [main]
-    paths: ['Bridges/**', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
+    paths: ['Bridges/**', 'docs/GrainWarningDesk.html', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,8 @@ jobs:
           ref: be6aed147eeeaeef264c4805275f0115e3586110
           path: .mel
           persist-credentials: false
+      - name: Test the offline warning desk in Chrome
+        run: python3 Bridges/check-warning.py
       - name: Build pinned modules and replay the cooperative routing proofs
         run: |
           set -euo pipefail
