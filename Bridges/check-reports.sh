@@ -12,12 +12,14 @@ for file in MathEconLib/ForMathlib/WeightedSum MathEconLib/Probability/FinDist/{
   lean -R "$mel" -o "$out/$file.olean" "$mel/$file.lean"
 done
 lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/ReportLottery.olean" Bridges/ReportLottery.lean
+lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/ExpectedLottery.olean" Bridges/ExpectedLottery.lean
 python3 - "$out" <<'PY'
 import re,sys,pathlib
 out=pathlib.Path(sys.argv[1])
-audit=['import AgriLibTest.ReportBudget','import ReportLottery']
+audit=['import AgriLibTest.ReportBudget','import ReportLottery','import AgriLibTest.ReportGap','import ExpectedLottery']
 for module in ['AgriLib/ReportBudget','AgriLib/ReportSelection','AgriLib/OptimalReporting',
-               'AgriLibTest/ReportBudget','Bridges/ReportLottery']:
+               'AgriLibTest/ReportBudget','Bridges/ReportLottery','AgriLib/ExpectedBudget',
+               'AgriLib/ReportDual','AgriLibTest/ReportGap','Bridges/ExpectedLottery']:
     s=pathlib.Path(module+'.lean').read_text()
     assert not re.search(r'\b(sorry|admit|native_decide|unsafe|implemented_by|axiom)\b',s)
     ns=re.search(r'^namespace (\S+)',s,re.M)[1]
@@ -38,7 +40,9 @@ for n in names:
     else: assert "'"+n+"' does not depend on any axioms" in results,n
 print('Audited',len(names),'declarations')
 PY
-for mod in AgriLib.ReportBudget AgriLib.ReportSelection AgriLib.OptimalReporting AgriLibTest.ReportBudget ReportLottery; do
+for mod in AgriLib.ReportBudget AgriLib.ReportSelection AgriLib.OptimalReporting AgriLibTest.ReportBudget ReportLottery AgriLib.ExpectedBudget AgriLib.ReportDual AgriLibTest.ReportGap ExpectedLottery; do
   leanchecker -v "$mod"
 done
-leanchecker --fresh -v ReportLottery
+printf 'import ReportLottery\nimport ExpectedLottery\nimport AgriLibTest.ReportGap\n' > "$out/ReportReplay.lean"
+lean -R "$out" -o "$out/ReportReplay.olean" "$out/ReportReplay.lean"
+leanchecker --fresh -v ReportReplay
