@@ -189,7 +189,8 @@ theorem funded_dispatch_iff (source beforeArrival afterArrival : List (ℝ × �
     add_nonneg hf (mul_nonneg (mul_nonneg hx hkm) hcost)
   have hmono (x : ℝ) (hx : L ≤ x) :
       routeCost L distance rate fixed ≤ routeCost x distance rate fixed :=
-    add_le_add_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hx hkm) hcost) fixed
+    by simpa [routeCost, add_comm] using
+      add_le_add_left (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hx hkm) hcost) fixed
   constructor
   · rintro ⟨x,hx,hcash⟩
     have hx0 := hx.1

@@ -44,7 +44,7 @@ jobs:
           test "$(git hash-object --no-filters 'lakefile.toml')" = "e269cbe98618c8772ca52332e7bcb3d43ff6db29"
           test "$(git hash-object --no-filters 'lean-toolchain')" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
           test "$(git hash-object --no-filters 'lake-manifest.json')" = "611a11bf2d769e8a1bf31635251d7ef91668d86e"
-          test "$(git hash-object --no-filters 'AgriLib/Logistics/LossyRouteInventory.lean')" = "0030ae67dd6f47d54585f3b5ec30e2de4360db8d"
+          test "$(git hash-object --no-filters 'AgriLib/Logistics/LossyRouteInventory.lean')" = "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
           test "$(git hash-object --no-filters 'AgriLibTest/Logistics/LossyRouteInventory.lean')" = "3a388b8941cedfdb5607156a6fbfa0a6017f7adc"
           test "$(git hash-object --no-filters 'docs/research/LossyRouteInventoryAudit.lean')" = "ebc0d1c0575054cf71e4ca0aada95831fe2cfc77"
           lake exe cache get Mathlib.Basic.Real.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Data.Finset.Lattice.Fold Mathlib.Data.Fintype.Basic Mathlib.Tactic.Ring Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum
