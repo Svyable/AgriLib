@@ -19,3 +19,5 @@ public import AgriLib.SurplusSales
 public import AgriLib.Sharing
 public import AgriLib.SoilCrops.LandMatching
 public import AgriLib.Logistics.LossyRouteInventory
+public import AgriLib.DownsideReport
+public import AgriLib.ReportSpread
