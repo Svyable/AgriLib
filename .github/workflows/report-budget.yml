@@ -2,10 +2,10 @@
 name: Reporting budget and MEL lotteries
 on:
   pull_request:
-    paths: ['AgriLib/**', 'AgriLibTest/ReportBudget.lean', 'Bridges/ReportLottery.lean', 'Bridges/check-reports.sh', 'Bridges/check-report-oracle.py', '.github/workflows/report-budget.yml', 'lake-manifest.json', 'lean-toolchain']
+    paths: ['AgriLib/**', 'AgriLibTest/ReportBudget.lean', 'AgriLibTest/ReportGap.lean', 'Bridges/ExpectedLottery.lean', 'Bridges/ReportLottery.lean', 'Bridges/check-reports.sh', 'Bridges/check-report-oracle.py', 'Bridges/check-expected.py', '.github/workflows/report-budget.yml', 'lake-manifest.json', 'lean-toolchain']
   push:
     branches: [main]
-    paths: ['AgriLib/**', 'AgriLibTest/ReportBudget.lean', 'Bridges/ReportLottery.lean', 'Bridges/check-reports.sh', 'Bridges/check-report-oracle.py', '.github/workflows/report-budget.yml', 'lake-manifest.json', 'lean-toolchain']
+    paths: ['AgriLib/**', 'AgriLibTest/ReportBudget.lean', 'AgriLibTest/ReportGap.lean', 'Bridges/ExpectedLottery.lean', 'Bridges/ReportLottery.lean', 'Bridges/check-reports.sh', 'Bridges/check-report-oracle.py', 'Bridges/check-expected.py', '.github/workflows/report-budget.yml', 'lake-manifest.json', 'lean-toolchain']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,8 +31,9 @@ jobs:
           curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
           tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
           export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
-          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' AgriLib/{Risk,DownsideReport,ReportBudget,ReportSelection,OptimalReporting}.lean AgriLibTest/ReportBudget.lean .mel/MathEconLib/ForMathlib/WeightedSum.lean .mel/MathEconLib/Probability/FinDist/{Basic,Expect}.lean | sort -u)
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' AgriLib/{Risk,DownsideReport,ReportBudget,ReportSelection,OptimalReporting,ExpectedBudget,ReportDual}.lean AgriLibTest/{ReportBudget,ReportGap}.lean .mel/MathEconLib/ForMathlib/WeightedSum.lean .mel/MathEconLib/Probability/FinDist/{Basic,Expect}.lean | sort -u)
           lake exe cache get "${imports[@]}"
-          lake --wfail build AgriLibTest.ReportBudget
+          lake --wfail build AgriLibTest.ReportBudget AgriLibTest.ReportGap
           python3 Bridges/check-report-oracle.py
+          python3 Bridges/check-expected.py
           lake env bash Bridges/check-reports.sh .mel

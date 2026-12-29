@@ -63,3 +63,54 @@ The bridge is optional. The core library does not import MEL. The proof
 uses the FinDist expectation API of Daniel Lyng, Bo Cowgill and Sven Benson,
 and extends the A053 report-fibre analysis. The pinned MEL dependency
 emits stdSimplex deprecations. The new bridge treats warnings as errors.
+
+## Allowing overspend in some draws
+
+Fix the prior and target. Draw the reporting plan independently of the harvest.
+A hard cap applies to each supported plan. An expected cap restricts only
+the probability-weighted mean fee. No label is automatically dropped when
+its fee exceeds the budget. Exclude such labels explicitly if credit is unavailable.
+
+Let H be hard recovery and V optimal expected recovery. The same value is
+the optimum for fractional purchase probabilities and the minimum over
+nonnegative supporting prices.
+
+$$V(K)=\max_{0\le z\le1,\ c\cdot z\le K} v\cdot z
+=\min_{p\ge0}\left[pK+\sum_i\max(0,v_i-pc_i)\right].$$
+
+* AgriLib.Risk.crossing starts with
+  all labels. When the plan exceeds budget, remove a positive-fee label
+  of minimum value per fee and repeat until the lower plan fits. Keep
+  the last excluded label as a possible extra purchase. Its value per fee
+  is a supporting price. A plan that fits from the start has price zero.
+* AgriLib.Risk.dual_attained gives nested plans A and D with at most one
+  difference. Buy D with probability q and A otherwise. At a crossing,
+  q is remaining slack divided by the marginal fee. The expected fee
+  meets the budget and q is strictly less than one. The mixed inclusion
+  vector attains the dual bound. No division by a zero fee is needed.
+* shadow_support gives V(K') ≤ V(K) + p(K'−K) for any minimizing price p.
+  At a kink the price need not be unique.
+* AgriLib.Risk.report_gap proves H ≤ V ≤ H + q M for any nonnegative
+  upper bound M on individual gains. The strict additive bound for M>0
+  follows. When every fee fits, each gain is at most H, giving V ≤ 2H.
+* In AgriLibTest.ReportGap, two unit-fee unit-gain labels at budget 1+q
+  have H=1 and V=1+q for every 0≤q<1. Both constants are sharp as limits.
+  With fees 2, gains 2M and budget 1, H=0 and V=M. Any nonnegative
+  gain v is realized by a pair of equally likely outcomes with opposite
+  deviations around the target, with each deviation scaled by the inverse
+  scenario probability. These pair realizations are illustrative calculations.
+* Bridges/ExpectedLottery.lean uses native FinDist on both sides. expected_upper
+  covers any finite menu and any admissible finite messages. expected_attained
+  realizes a binary plan lottery. single_iff and two_needed give the minimum
+  support size, one when H=V and two otherwise. Plans and threshold bits are
+  distinct choices. The plan is drawn before observation, while the bit is sent
+  after observation.
+
+In the six-harvest example, K=4 gives H=8. Buy A for sure and B with
+probability one half. Mean expenditure is 4 and mean recovery is 9.
+Price 2 certifies the bound 2×4 + (7−2×3) = 9. The high plan costs 5,
+so this lottery violates the hard budget.
+
+Build AgriLibTest.ReportGap alongside AgriLibTest.ReportBudget before running
+the combined replay script. The deployed Report Budget page evaluates the
+hard-cap model only.
