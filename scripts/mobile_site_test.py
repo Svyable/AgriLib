@@ -43,6 +43,13 @@ def check_page(page, url, path, width):
         expect(page.locator("#price")).to_have_text("None")
         page.locator("#ration").click()
         expect(page.locator("#trialResult")).to_contain_text("-0.24")
+        page.locator("#switchFee").click()
+        fee = page.locator("#designs tr").first.locator("td").nth(2)
+        expect(fee).to_have_text("0.3 / 0.5")
+        page.locator("#capacity").fill("87")
+        expect(fee).to_have_text("0.5")
+        page.locator("#capacity").fill("88")
+        expect(fee).to_have_text("0.3")
         assert not errors, errors
         return
     footer = page.locator("footer a.liblib-link")

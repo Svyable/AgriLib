@@ -65,14 +65,14 @@ td,th{overflow-wrap:anywhere}.hero strong{overflow-wrap:anywhere}#termError{colo
 <small>Market experiment · Separate inputs</small>
 <h2>Can a higher fee clear the queue?</h2>
 <p>A lender offers one unit of credit at a common fee. Two groups know their repayment risk. Each applies if the fee is at most the gain from having the line. The lender knows only the population mix.</p>
-<div class="presets"><button id="ration">Rationing</button><button id="exit">Safer group exits</button><button id="freeze">No trade</button></div>
+<div class="presets"><button id="ration">Rationing</button><button id="exit">Safer group exits</button><button id="freeze">No trade</button><button id="switchFee">87.5% switch</button></div>
 <div class="controls">
 <label>Higher-risk share % <input id="share" class="bank" type="number" required min="1" max="99" value="50"></label>
-<label>Capacity % <input id="capacity" class="bank" type="number" required min="1" max="100" value="50"></label>
+<label>Capacity % <input id="capacity" step="0.5" class="bank" type="number" required min="1" max="100" value="50"></label>
 <label>Origination cost <input id="orig" class="bank" type="number" required step=".01" min="0" max="2" value=".05"></label>
 <label>Cost per default <input id="service" class="bank" type="number" required step=".01" min="0" max="4" value="1"></label>
 </div>
-<p class="muted">Use whole percentages, origination costs up to 2 and servicing costs up to 4. Capacity is the fraction of all potential applicants the lender can serve. Fees are flat amounts paid only if funded.</p>
+<p class="muted">Use a whole share percentage, capacity in half points, origination costs up to 2 and servicing costs up to 4. Capacity is the fraction of all potential applicants the lender can serve. Fees are flat amounts paid only if funded.</p>
 <p id="bankError" role="alert"></p>
 <div id="market" aria-live="polite">
 <div class="hero"><div class="grid">
@@ -85,6 +85,12 @@ td,th{overflow-wrap:anywhere}.hero strong{overflow-wrap:anywhere}#termError{colo
 <label for="trial">Try another fee · <b id="trialFee"></b></label>
 <input type="range" id="trial" min="0" max="60" value="31" step="1" class="slider">
 <p id="trialResult"></p>
+<h2>Which offer earns the most?</h2>
+<p>Now let a single lender choose one offer for both groups. Each row shows the best flat fee after borrowers reoptimize purchases. Funding costs 20%. The profit column measures expected earnings per potential applicant after rationing.</p>
+<div class="hero"><p id="sell" style="margin:0"></p></div>
+<table><thead><tr><th>Line</th><th>Interest</th><th>Fee</th><th>Served</th><th>Profit</th></tr></thead><tbody id="designs"></tbody></table>
+<p id="switchNote" class="muted"></p>
+<details><summary>How offers are compared</summary><p>Each type compares A alone, taking neither report, and all affordable mixtures across the budget of 5. The larger line allows buying both reports in one draw. Each type pays at most its improvement over A. If several plans tie, the first maximizing plan in the enumeration is retained.</p><p>Only the two willingness thresholds need testing. Applicants enter on ties. Positive margins use all available capacity up to demand. The lender can decline trade and earn zero. All maximizing fees for each profitable row are displayed. The first tied row is highlighted. Displayed scores are rounded to five places.</p></details>
 </div>
 <details><summary>Where the numbers come from</summary>
 <p>The mean purchase budget is 5. A costs 4 and reveals 3 units. B costs 6 and reveals 3.8 for safer borrowers or 4.6 for higher-risk borrowers. The line allows a half-and-half lottery. Interest and funding each cost 20% on the amount borrowed. The borrower loses 0.4 on strict repayment shortfall.</p>
@@ -202,12 +208,46 @@ function marketView(){
  put('verdict',!demand?'No fee covers costs with positive demand.':demand<=q?'Every applicant can be served at zero expected profit.':h<=q&&risky<=10000?'Rationing at the lowest fee. A higher fee of '+fmt(Math.max(6200,risky))+' can serve the higher-risk group alone without a loss.':'Rationing is unavoidable. Every fee that fits capacity either loses money or attracts nobody.')
  $('#groups').innerHTML=[['Safer','0.30','0%',safe,demand===100],['Higher risk','0.50','50%',risky,demand>0]].map(([g,v,r,c,inPool])=>'<tr><td>'+g+'</td><td>'+v+'</td><td>'+r+'</td><td>'+fmt(c)+'</td><td>'+(inPool?'Yes':'No')+'</td></tr>').join('')
  put('explain','Serving both groups costs '+fmt(both)+' per loan. Above 0.30 only higher-risk borrowers apply, at a cost of '+fmt(risky)+' per loan. Above 0.50 nobody applies.')
+ // Gains and bank costs are in 600ths. The four crossing denominators divide 600.
+ function response(line,i,high){
+   const plans=[0,4,6,10].map((cost,j)=>{
+     const b=Math.max(0,cost-5),fail=(high?0:200)<(100+i)*b
+     const gain=(j&1?300:0)+(j&2?(high?460:380):0)
+     return {cost,g:gain-i*b-(fail?40:0),c:o+(20-i)*b+(fail?d:0)}
+   })
+   let best={v:0,c:6*o,mass:high?2*h:2*(100-h)}
+   for(const a of plans.filter(a=>a.cost<5))for(const b of plans.filter(b=>b.cost>5&&b.cost<=5+line)){
+     const q=6*(5-a.cost)/(b.cost-a.cost)
+     const v=(6-q)*a.g+q*b.g-1800
+     if(v>best.v)best={...best,v,c:(6-q)*a.c+q*b.c}
+   }
+   return best
+ }
+ const money=x=>String(+x.toFixed(5))
+ function design(line,i){
+   const types=[false,true].map(u=>response(line,i,u))
+   let best={line,i,n:0,den:1,fees:[],served:[]}
+   for(const fee of [...new Set(types.map(t=>t.v))].sort((a,b)=>a-b)){
+     const pool=types.filter(t=>t.v>=fee),den=pool.reduce((s,t)=>s+t.mass,0)
+     const served=Math.min(2*q,den),n=served*pool.reduce((s,t)=>s+t.mass*(fee-t.c),0)
+     if(n<=0)continue
+     if(n*best.den>best.n*den)best={line,i,n,den,fees:[],served:[]}
+     if(n*best.den===best.n*den){best.fees.push(money(fee/600));best.served.push(served/2+'%')}
+   }
+   return best
+ }
+ const designs=[design(1,20),design(1,10),design(5,20),design(5,10)]
+ const winner=designs.reduce((a,b)=>a.n*b.den>=b.n*a.den?a:b)
+ const earnings=z=>money(z.n/(z.den*120000))
+ put('sell',winner.n?'Offer line '+winner.line+' at '+winner.i+'% interest with fee '+winner.fees.join(' or ')+'. Expected profit '+earnings(winner)+'.':'No offer yields positive profit. Declining to lend earns zero.')
+ $('#designs').innerHTML=designs.map(z=>'<tr class="'+(z.n&&z===winner?'selected':'')+'"><td>'+z.line+'</td><td>'+z.i+'%</td><td>'+(z.fees.join(' / ')||'—')+'</td><td>'+(z.served.join(' / ')||'0%')+'</td><td>'+earnings(z)+'</td></tr>').join('')
+ put('switchNote',h===50&&o===5&&d===20&&q>=50?'For line 1 at 20%, the fee of 0.30 earns capacity share ÷ 5. The fee of 0.50 earns 0.175. They tie at 87.5% capacity.':'Choose “87.5% switch” to test the exact fee tie in the first row.')
  const trial=Number($('#trial').value)*200, count=trial<=6000?100:trial<=10000?h:0
  put('trialFee',fmt(trial))
  put('trialResult',!count?'No applicants.':count+'% apply. '+Math.min(count,q)+'% of the population receive loans. Expected profit per funded loan: '+fmt(trial-(count===100?both:risky))+'.')
 }
 for(const e of [...bankFields,$('#trial')])e.oninput=marketView
-for(const [id,a] of Object.entries({ration:[50,50,.05,1],exit:[80,80,.05,.8],freeze:[70,50,.05,1]})){
+for(const [id,a] of Object.entries({ration:[50,50,.05,1],exit:[80,80,.05,.8],freeze:[70,50,.05,1],switchFee:[50,87.5,.05,.2]})){
  $('#'+id).onclick=()=>{bankFields.forEach((e,j)=>e.value=a[j]);$('#trial').value=31;marketView()}
 }
 marketView()
