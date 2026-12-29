@@ -35,7 +35,7 @@ theorem applicant_inputs (a : Bool) :
 
 theorem pooled_fee : clearingFee applicants willingness bankCost (3/10) := by
   refine ⟨by norm_num,?_,?_,?_⟩
-  · simp only [demand,pool,sum_filter] <;> norm_num [applicants,willingness]
+  · simp only [demand,pool,sum_filter]; norm_num [applicants,willingness]
   · norm_num [profit,pool,sum_filter,applicants,willingness,bankCost]
   intro u _ hu
   have lt : u ≤ 1/2 := by linarith
@@ -51,7 +51,7 @@ theorem adverse_rationing :
       demand applicants willingness p ≤ 1/2 → profit applicants willingness bankCost p < 0) ∧
     profit (fun a => (1/2) * applicants a) willingness bankCost (3/10) = 0 := by
   have mass : demand applicants willingness (3/10) = 1 := by
-    simp only [demand,pool,sum_filter] <;> norm_num [applicants,willingness]
+    simp only [demand,pool,sum_filter]; norm_num [applicants,willingness]
   have half := random_priority applicants willingness bankCost pooled_fee
     (Q := 1/2) (by norm_num) (by rw [mass]; norm_num)
   refine ⟨by norm_num [willingness],?_,?_⟩
