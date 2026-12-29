@@ -20,15 +20,15 @@ for unit in MathEconLib/ForMathlib/LinearAlgebra/Farkas MathEconLib/Optimization
   mkdir -p "$out/$(dirname "$unit")"
   lean -R "$mel" -DwarningAsError=true -DautoImplicit=false -o "$out/$unit.olean" "$mel/$unit.lean"
 done
-for name in SharingCuts ConnectionValue SharingExample SpaceTime Silo; do
+for name in SharingCuts ConnectionValue SharingExample SpaceTime Silo Advance RoadAlert; do
   lean -R Bridges -DwarningAsError=true -DautoImplicit=false -o "$out/$name.olean" "Bridges/$name.lean"
 done
 python3 - "$out" <<'PY'
 from pathlib import Path
 import re,sys
 out=Path(sys.argv[1])
-audit=['import SharingExample','import Silo']
-for path in ['AgriLib/Sharing','AgriLibTest/Sharing','Bridges/SharingCuts','Bridges/ConnectionValue','Bridges/SharingExample','Bridges/SpaceTime','Bridges/Silo']:
+audit=['import SharingExample','import Silo','import Advance','import RoadAlert']
+for path in ['AgriLib/Sharing','AgriLibTest/Sharing','Bridges/SharingCuts','Bridges/ConnectionValue','Bridges/SharingExample','Bridges/SpaceTime','Bridges/Silo','Bridges/Advance','Bridges/RoadAlert']:
     text=Path(path+'.lean').read_text()
     assert not re.search(r'\b(sorry|admit|native_decide|unsafe|implemented_by)\b|^\s*(axiom|constant)\b',text,re.M)
     ns=re.search(r'^namespace (\S+)',text,re.M)[1]
@@ -53,7 +53,7 @@ for n in names:
 print('Audited',len(names),'declarations.')
 PY
 for name in MathEconLibExamples.Choice.AidEntry AgriLib.Sharing AgriLibTest.Sharing SharingCuts ConnectionValue SharingExample \
-    MathEconLib.ForMathlib.LinearAlgebra.Farkas MathEconLib.Optimization.FiniteLP SpaceTime Silo; do
+    MathEconLib.ForMathlib.LinearAlgebra.Farkas MathEconLib.Optimization.FiniteLP SpaceTime Silo Advance RoadAlert; do
   leanchecker -v "$name"
   echo "$name replay exit 0"
 done

@@ -49,3 +49,28 @@ charges, integer trucks or credit constraints.
 
 The same check-sharing.sh command audits and replays both modules and
 the pinned Farkas and FiniteLP donors. No dependency or lock changes.
+
+## Advance warnings (#18)
+
+Advance.Policy ties gross dispatch on each arc across scenarios with the
+same observed history at dispatch. Use a common site-date and arc calendar.
+For a failed road set its dedicated resource capacity to zero. If it fails
+after loading, use zero retention instead. Change grain for uncertain harvests.
+Use only histories available at that decision, including earlier observations.
+Service is full recourse, so schedule service after revelation or model earlier
+commitments with tied delivery arcs. Feasibility applies even at weight zero.
+Use nonnegative weights summing to one for expected dollars.
+
+Advance.exact_warning attains both optima for any refinement. The difference
+in gains equals the reduction in replacement and routing costs since the
+all-replacement bill cancels. The dual adds unrestricted prices on dispatch
+equalities with zero RHS. Advance.premium characterizes zero value by a
+common optimizer. FiniteLP.strong_mixed is the pinned MathEconLib donor.
+
+RoadAlert independently solves a two-message example. Stage up to D before
+road status and harvest are known. A full harvest needs no help. Otherwise
+cover D minus staged tonnes by late shipment if open or local purchase if
+closed. Enter joint masses, not conditional probabilities, in score. Dispatch
+D exactly for positive scores (choose zero on ties). A warning improves the
+bill exactly when the two scores have opposite strict signs for D positive.
+The default example saves $10.50. Different positive scores alone save zero.
