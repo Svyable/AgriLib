@@ -50,8 +50,7 @@ private theorem value (r : Bool → Bool) (v : ℝ)
     · exact (Finset.inf'_le f (Finset.mem_univ (true, true))).trans_eq h
   · apply Finset.le_inf'
     rintro ⟨i, a⟩ _
-    change min 8 v ≤ reportCurve cap (1/2) loss r (loss i a)
-    unfold loss
+    change min 8 v ≤ reportCurve cap (1/2) loss r (if i = a then 2 else 8)
     split
     · rw [h]; exact min_le_right _ _
     · rw [high_cut]; exact min_le_left _ _

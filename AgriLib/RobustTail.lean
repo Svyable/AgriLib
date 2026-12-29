@@ -88,6 +88,7 @@ def cellExcess (t : ℝ) (r : R) (a : A) : ℝ :=
 def reportCurve (t : ℝ) : ℝ :=
   t + (∑ r, Finset.univ.inf' Finset.univ_nonempty (cellExcess c L report t r)) / τ
 
+omit [Fintype A] [Nonempty A] in
 private theorem split_cells (t : ℝ) (π : R → A) :
     tailRiskAtThreshold c (fun i => L i (π (report i))) τ t =
       t + (∑ r, cellExcess c L report t r (π r)) / τ := by

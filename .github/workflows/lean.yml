@@ -54,6 +54,24 @@ jobs:
           mapfile -t modules < <(find AgriLib AgriLibTest -name '*.lean' |
             sed 's/\.lean$//; s|/|.|g' | sort)
           lake build AgriLib AgriLibTest "${modules[@]}"
+          # A056 depends on the tail lemmas beyond the seed definition audit.
+          for module in AgriLib.RobustTail AgriLibTest.RobustTail; do
+            lake env lean -DwarningAsError=true "${module//.//}.lean"
+            lake env leanchecker -v "$module"
+          done
+          lake env lean -DwarningAsError=true audit/RobustTail.lean | tee "$RUNNER_TEMP/robust.log"
+          python3 - "$RUNNER_TEMP/robust.log" <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          names = re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/RobustTail.lean").read_text(), re.M)
+          assert len(set(names)) == 19
+          for name in names:
+              match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
+              if match:
+                  assert set(match[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}, name
+              else:
+                  assert f"'{name}' does not depend on any axioms" in log, name
+          PY
           lake env lean -DwarningAsError=true AgriLib/Nutrition.lean
           lake env lean -DwarningAsError=true AgriLibTest/Nutrition.lean
           cat > "$RUNNER_TEMP/Audit.lean" <<'AUDIT'
