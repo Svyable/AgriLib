@@ -22,7 +22,7 @@ theorem credit_steps :
   refine ⟨⟨⟨(true,false),(true,false),?_,?_,0,?_,?_,?_,?_⟩,0,?_,?_⟩,
     ⟨⟨(true,false),(false,true),?_,?_,1/2,?_,?_,?_,?_⟩,1/2,?_,?_⟩,
     ⟨⟨(true,false),(true,true),?_,?_,1/6,?_,?_,?_,?_⟩,2/3,?_,?_⟩⟩
-  all_goals first | rintro ⟨_|_,_|_⟩ | skip
+  all_goals try rintro ⟨_|_,_|_⟩
   all_goals norm_num [feeAB,gainAB,blend]
 
 /-- Orientation aside, the two plans must swap A for B. -/

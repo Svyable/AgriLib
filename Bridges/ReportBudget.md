@@ -114,3 +114,40 @@ so this lottery violates the hard budget.
 Build AgriLibTest.ReportGap alongside AgriLibTest.ReportBudget before running
 the combined replay script. The deployed Report Budget page evaluates the
 hard-cap model only.
+
+## A hard line of credit alongside an expected budget
+
+The lottery is independent of the harvest. Write $f(A)=\sum_{i\in A} c_i$
+and $g(A)=\sum_{i\in A}\min(D_i,U_i)$. With mean budget $K$ and extra
+liquidity $L\ge0$, a purchase must satisfy $f(A)\le K+L$ on each draw.
+The value in recovered tonnes is
+
+$$V(L)=\min_{p\ge0}\left[pK+\max_{f(A)\le K+L}(g(A)-p f(A))\right].$$
+
+In AgriLib.ReportCredit, `clears_exists` constructs an attaining pair
+and a supporting line for any finite menu with an affordable plan.
+The price is the largest positive slope needed on the expensive side,
+or zero. Every cheap plan lies below the same line by the crossing-pair
+inequalities. The inner maximum is over whole plans. Pricing labels
+independently could admit a purchase that breaches the credit limit.
+
+Equivalently, take the best affordable single and all pairs with
+$f(A)<K<f(B)\le K+L$, weighting B by $(K-f(A))/(f(B)-f(A))$.
+The largest gain wins. At $L=0$ this is the hard optimum. Once the
+line covers all plans it is the mean-only optimum of ReportDual.
+`least_credit` minimizes the peak fee above budget for any attainable
+target, so value changes only at actual fee thresholds.
+`liquidity_value` prices an increase from L to M at $V(M)-V(L)$
+in recovered tonnes, assuming an additive charge outside the budget.
+
+CreditLottery uses MEL FinDist for arbitrary admissible messages
+and attaining binary flags. `price_support` characterizes equality by
+budget slackness and contact on every positive-mass draw.
+`credit_single_iff` and `two_needed` give minimum support one at
+the hard value and two above it. This concerns minimum support.
+Other optimal lotteries may have more draws.
+
+The desk's switch example has fees 4, 6 and gains 3, 4 at K = 5.
+At L = 1 the unique optimal pair up to order consists of the two
+incomparable singletons, mixed equally. The tempting nested pair
+A and AB requires L = 5. See AgriLibTest.ReportCredit.
