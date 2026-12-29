@@ -57,3 +57,4 @@ for name in MathEconLibExamples.Choice.AidEntry AgriLib.Sharing AgriLibTest.Shar
   leanchecker -v "$name"
   echo "$name replay exit 0"
 done
+bash Bridges/check-call.sh "$mel"

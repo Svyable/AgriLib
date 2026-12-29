@@ -9,6 +9,7 @@ public import AgriLib.NutritionData
 public import AgriLib.Production
 public import AgriLib.Risk
 public import AgriLib.TailDuality
+public import AgriLib.ReportCover
 public import AgriLib.SeasonsStorage
 public import AgriLib.GrainReserve
 public import AgriLib.SoilCrops
