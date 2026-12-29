@@ -33,7 +33,7 @@ theorem bestLine_iff [Fintype P] (seed : ∃ a, f a ≤ K)
   refine ⟨fun h M W hm hj _ => h.2.2.2 M W hm hj,fun check => ⟨hl,cap,cl,?_⟩⟩
   intro M W hm hj cw
   obtain ⟨R,hr,point,least⟩ := least_credit f g K M cw le_rfl
-  obtain ⟨U,cu⟩ := clears_exists f g K hr seed
+  obtain ⟨U,cu⟩ := clears_exists f g K R hr seed
   have rm := (least M W hm cw).mp le_rfl
   exact (sub_le_sub ((least R U hr cu).mpr le_rfl) (mono rm)).trans
     (check R U hr (rm.trans hj) point cu)
@@ -47,7 +47,7 @@ theorem bestLine_exists [Fintype P] (seed : ∃ a, f a ≤ K) (hj : 0 ≤ J)
   let C := (insert 0 (univ.image fun a => f a - K)).filter fun u => 0 ≤ u ∧ u ≤ J
   have zero : (0 : ℝ) ∈ C := mem_filter.mpr ⟨mem_insert_self _ _,le_rfl,hj⟩
   have ex : ∀ u : ℝ, ∃ w, clears f g K (max 0 u) w :=
-    fun u => clears_exists f g K (le_max_left _ u) seed
+    fun u => clears_exists f g K (max 0 u) (le_max_left _ u) seed
   choose value hv using ex
   have cv (u : ℝ) (h : 0 ≤ u) : clears f g K u (value u) := by
     simpa only [max_eq_right h] using hv u
@@ -74,7 +74,7 @@ theorem bestLine_tight [Fintype P] (seed : ∃ a, f a ≤ K)
     L = 0 ∨ ∃ a, L = f a - K := by
   obtain ⟨R,hR,point,least⟩ := least_credit f g K L h.2.2.1 le_rfl
   have rl := (least L V h.1 h.2.2.1).mp le_rfl
-  obtain ⟨U,cu⟩ := clears_exists f g K hR seed
+  obtain ⟨U,cu⟩ := clears_exists f g K R hR seed
   have le := (least R U hR cu).mpr le_rfl
   have opt := h.2.2.2 R U hR (rl.trans h.2.1) cu
   have eq : L = R := le_antisymm (le_of_mul_le_mul_left (by linarith) hr) rl

@@ -54,7 +54,7 @@ theorem financed_upper {L V : ℝ}
     have b := mul_le_mul_of_nonneg_left (min_le_right (A.sum c) (B'.sum c)) hq
     linarith only [a,b,pos,fit]
   obtain ⟨W,cw⟩ := clears_exists (fun A : Finset B => A.sum c)
-    (netReport prior x t r c K i D cash) K hm seed
+    (netReport prior x t r c K i D cash) K M hm seed
   refine le_trans (sub_le_sub ?_ (le_refl (tariff M))) (h.2.2.2 M W hm hj cw)
   obtain ⟨p,hp,bound⟩ := cw.2
   refine (price_support d (fun a => (menu a).sum c) _ K W p hp cost ?_).1
