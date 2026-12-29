@@ -241,3 +241,35 @@ The reversed_selection regression shows why the cost ordering cannot
 simply be omitted. With equal weights and (willingness, cost) pairs
 (0, 1) and (1, 0), every fee in (0, 1] is profitable. Zero loses
 money and no positive-trade fee breaks even.
+
+## Optimizing the lender's offer
+
+For a lender maximizing profit, the competitive zero-profit rule is a
+benchmark. The lender picks **one** facility from a finite menu of line
+and interest pairs, any nonnegative fee and a type-independent service
+probability. Capacity is applicant mass, with one slot per funded
+applicant. The lender may decline to trade.
+
+For each facility f and type a, ReportLending.lender_design obtains a
+two-plan optimal response to the terms before the flat fee. It computes
+the value above the outside option and charges the bank the expected
+cost of that selected response. It holds the selection fixed if several
+responses are optimal. Fees are paid only on funding.
+
+Write H for demand and P for full-pool profit. At positive demand the
+best nonnegative profit is
+
+$$\max\left(0,\max_{f,a:\ v_{fa}\ge0}
+\min(1,Q/H_f(v_{fa}))P_f(v_{fa})\right).$$
+
+Empty or zero-mass pools contribute zero. AgriLib.Lending.optimal_offer
+proves the reduction for arbitrary costs without adverse selection.
+Raising a trading fee to the lowest participating valuation preserves
+the applicant pool and the feasible service fractions. At a positive
+margin serve as many applicants as capacity permits.
+
+In AgriLibTest.capacity_switch the two values are 0.30 and 0.50, with
+equal weights and costs 0.05 and 0.15. For capacity Q from 1/2 to 1,
+the sharp maximum is max(Q/5, 7/40). Both prices maximize profit at
+Q = 7/8. Below this threshold it pays to serve only the high type.
+Above it the pooling fee wins.

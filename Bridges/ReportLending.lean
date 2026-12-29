@@ -88,4 +88,46 @@ theorem expected_pool_profit (μ : FinDist P) (v cost : P → ℝ) (p : ℝ) :
     μ.expect (fun a => if p ≤ v a then p - cost a else 0) = profit μ.pmf v cost p := by
   simp only [FinDist.expect_eq_sum,smul_eq_mul,profit,pool,sum_filter,mul_ite,mul_zero]
 
+
+/-- A lender selects one line and interest pair from a finite menu, a
+flat fee, and a service fraction. For each type and product we construct
+an optimal draw before pricing. The selected tie resolution is held fixed.
+Capacity is measured in funded applicants. -/
+theorem lender_design {F T : Type*} [Fintype F] [Fintype T]
+    (μ : FinDist T) (law : T → FinDist S) (harvest : T → S → ℝ) (balance : T → S → ℝ)
+    (outside : T → ℝ) (line interest fixed funding loss : F → ℝ)
+    (Q : ℝ) (hk : 0 ≤ K) (hl : ∀ f, 0 ≤ line f) (hq : 0 ≤ Q) :
+    ∃ (V : F → T → ℝ) (d : F → T → FinDist Bool) (m : F → T → Bool → Finset B),
+      (∀ f a, bestLine (fun A : Finset B => A.sum c)
+        (netReport (law a) (harvest a) t r c K (interest f) D (balance a))
+        K (line f) (fun _ => 0) (line f) (V f a) ∧
+        (∀ u, (m f a u).sum c ≤ K + line f) ∧
+        (d f a).expect (fun u => (m f a u).sum c) ≤ K ∧
+        (d f a).expect (fun u => financedGain (law a) (harvest a) t r c K (interest f) D
+          (balance a) (m f a u) (flag (harvest a) t r (m f a u))) = V f a) ∧
+      (let v := fun f a => V f a - outside a
+       let bill := fun f a => bankBill (law a) K (interest f) (balance a)
+         (fixed f) (funding f) (loss f) (d f a) (fun u => (m f a u).sum c)
+       ∃ U : ℝ, 0 ≤ U ∧
+        (U = 0 ∨ ∃ f a, 0 ≤ v f a ∧ U = service Q (demand μ.pmf (v f) (v f a)) *
+          profit μ.pmf (v f) (bill f) (v f a)) ∧
+        ∀ f p z, 0 ≤ p → 0 ≤ z → z ≤ 1 → z * demand μ.pmf (v f) p ≤ Q →
+          z * profit μ.pmf (v f) (bill f) p ≤ U) := by
+  have ex (f : F) (a : T) := facility_value (law a) (harvest a) t r c K
+    (interest f) D (balance a) (line f) hk (hl f)
+  let V := fun f a => Classical.choose (ex f a)
+  have opt (f : F) (a : T) := Classical.choose_spec (ex f a)
+  have attain (f : F) (a : T) := financed_attained (law a) (harvest a) t r c K
+    (interest f) D (balance a) (line f) (fun _ => 0) (opt f a)
+  let d := fun f a => Classical.choose (attain f a)
+  let m := fun f a => Classical.choose (Classical.choose_spec (attain f a))
+  refine ⟨V,d,m,?_,?_⟩
+  · intro f a
+    obtain ⟨cap,cost,eq⟩ := Classical.choose_spec (Classical.choose_spec (attain f a))
+    have cut (u v : ℝ) (e : u - 0 = v - 0) : u = v := by linarith
+    exact ⟨opt f a,cap,cost,cut _ _ eq⟩
+  · exact optimal_offer μ.pmf (fun f a => V f a - outside a)
+      (fun f a => bankBill (law a) K (interest f) (balance a)
+        (fixed f) (funding f) (loss f) (d f a) (fun u => (m f a u).sum c)) Q μ.nonneg hq
+
 end AgriLib.Lending

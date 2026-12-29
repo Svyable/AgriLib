@@ -5,6 +5,7 @@ public import AgriLibTest.ReportCredit
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! # A positive-surplus customer cannot buy priority by raising the fee -/
 @[expose] public noncomputable section
@@ -83,5 +84,50 @@ theorem reversed_selection :
     linarith
   · simp only [demand,pool,sum_filter] at hd
     norm_num [applicants,v,one,not_le.mpr pos] at hd
+
+/-- With lower servicing losses, monopoly pricing switches at capacity
+7/8. The fee 0.30 pools, while 0.50 attracts the high type alone. -/
+theorem capacity_switch (Q : ℝ) (lo : 1/2 ≤ Q) (hi : Q ≤ 1) :
+    let c := fun a : Bool => if a then (3 : ℝ)/20 else 1/20
+    let earns := fun p => service Q (demand applicants willingness p) *
+      profit applicants willingness c p
+    earns (3/10) = Q/5 ∧ earns (1/2) = 7/40 ∧
+    (earns (1/2) ≤ earns (3/10) ↔ 7/8 ≤ Q) ∧
+    ∀ p z : ℝ, 0 ≤ p → 0 ≤ z → z ≤ 1 → z * demand applicants willingness p ≤ Q →
+      z * profit applicants willingness c p ≤ max (Q/5) (7/40) := by
+  intro c earns
+  have low : earns (3/10) = Q/5 := by
+    have s : service Q 1 = Q := by
+      unfold service
+      split
+      · exact le_antisymm (by assumption) hi
+      · exact div_one _
+    have d : demand applicants willingness (3/10) = 1 := by
+      simp only [demand,pool,sum_filter]
+      norm_num [applicants,willingness]
+    unfold earns
+    rw [d,s]
+    norm_num [profit,pool,sum_filter,applicants,willingness,c]
+    ring
+  have high : earns (1/2) = 7/40 := by
+    have d : demand applicants willingness (1/2) = 1/2 := by
+      simp only [demand,pool,sum_filter]
+      norm_num [applicants,willingness]
+    unfold earns
+    rw [d]
+    norm_num [service,lo,profit,pool,sum_filter,applicants,willingness,c]
+  refine ⟨low,high,by rw [low,high]; constructor <;> intro <;> linarith,?_⟩
+  obtain ⟨U,_,pick,top⟩ := optimal_offer applicants (fun _ : Unit => willingness)
+    (fun _ => c) Q (by intro a; norm_num [applicants]) (by linarith)
+  intro p z hp hz one cap
+  apply (top () p z hp hz one cap).trans
+  rcases pick with e | ⟨_,a,_,e⟩
+  · rw [e]
+    exact le_trans (by norm_num : (0 : ℝ) ≤ 7/40) (le_max_right _ _)
+  · change U = earns (willingness a) at e
+    rw [e]
+    cases a
+    · exact low.le.trans (le_max_left _ _)
+    · exact high.le.trans (le_max_right _ _)
 
 end AgriLibTest

@@ -171,4 +171,67 @@ theorem random_priority {p Q : ℝ} (h : clearingFee w v c p)
   unfold profit at *
   simp only [mul_assoc,← mul_sum,eq,mul_zero]
 
+
+/-- Maximum common service probability at applicant mass d and capacity Q.
+At zero demand the choice is immaterial. -/
+def service (Q d : ℝ) : ℝ := if d ≤ Q then 1 else Q / d
+
+theorem service_spec (Q d : ℝ) (hq : 0 ≤ Q) :
+    0 ≤ service Q d ∧ service Q d ≤ 1 ∧ service Q d * d ≤ Q ∧
+    ∀ z : ℝ, z ≤ 1 → z * d ≤ Q → z ≤ service Q d := by
+  unfold service
+  split
+  · rename_i hd
+    exact ⟨zero_le_one,le_rfl,by simpa using hd,fun _ h _ => h⟩
+  · rename_i h
+    have lt := lt_of_not_ge h
+    have pos := hq.trans_lt lt
+    exact ⟨div_nonneg hq pos.le,(div_le_one pos).mpr lt.le,
+      (div_mul_cancel₀ _ pos.ne').le,fun _ _ hz => (le_div_iff₀ pos).mpr hz⟩
+
+variable {F : Type*} (value cost : F → T → ℝ) (Q : ℝ)
+
+/-- For a finite menu of facilities the lender chooses one product,
+a real fee and a common service probability. Allowing no trade handles
+empty menus and unprofitable markets. No risk ordering is required. -/
+theorem optimal_offer [Fintype F] (hw : ∀ a, 0 ≤ w a) (hq : 0 ≤ Q) :
+    ∃ U : ℝ, 0 ≤ U ∧
+      (U = 0 ∨ ∃ f a, 0 ≤ value f a ∧
+        U = service Q (demand w (value f) (value f a)) *
+          profit w (value f) (cost f) (value f a)) ∧
+      ∀ f p z, 0 ≤ p → 0 ≤ z → z ≤ 1 → z * demand w (value f) p ≤ Q →
+        z * profit w (value f) (cost f) p ≤ U := by
+  classical
+  let candidates := univ.filter fun x : F × T => 0 ≤ value x.1 x.2
+  let score := fun x : F × T =>
+    service Q (demand w (value x.1) (value x.1 x.2)) *
+      profit w (value x.1) (cost x.1) (value x.1 x.2)
+  let scores := insert 0 (candidates.image score)
+  obtain ⟨U,mem,top⟩ := exists_max_image scores id ⟨0,mem_insert_self _ _⟩
+  have nn : 0 ≤ U := top 0 (mem_insert_self _ _)
+  refine ⟨U,nn,?_,?_⟩
+  · rcases mem_insert.mp mem with e | img
+    · exact Or.inl e
+    obtain ⟨⟨f,a⟩,ha,eq⟩ := mem_image.mp img
+    exact Or.inr ⟨f,a,(mem_filter.mp ha).2,eq.symm⟩
+  intro f p z hp hz one cap
+  by_cases neg : profit w (value f) (cost f) p ≤ 0
+  · exact (mul_nonpos_of_nonneg_of_nonpos hz neg).trans nn
+  have ne : (pool (value f) p).Nonempty := by
+    by_contra! h
+    simp [profit,h] at neg
+  obtain ⟨a,pa,same,eq⟩ := round_fee w (value f) (cost f) ne
+  have hd : 0 ≤ demand w (value f) p := sum_nonneg fun j _ => hw j
+  have dem : demand w (value f) (value f a) = demand w (value f) p := by
+    unfold demand
+    rw [same]
+  have inc : profit w (value f) (cost f) p ≤ profit w (value f) (cost f) (value f a) := by
+    rw [eq]
+    exact le_add_of_nonneg_right (mul_nonneg hd (sub_nonneg.mpr pa))
+  have sel : (f,a) ∈ candidates := mem_filter.mpr ⟨mem_univ _,hp.trans pa⟩
+  have win : score (f,a) ≤ U := top _ (mem_insert_of_mem (mem_image_of_mem score sel))
+  have frac := (service_spec Q (demand w (value f) p) hq).2.2.2 z one cap
+  rw [← dem] at frac
+  exact (mul_le_mul frac inc (le_of_not_ge neg) (hz.trans frac)).trans win
+
 end AgriLib.Lending
