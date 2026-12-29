@@ -2,6 +2,7 @@
 module
 
 public import AgriLibTest.Nutrition
+public import AgriLibTest.TailDuality
 public import AgriLibTest.GrainReserve
 public import AgriLibTest.GrainCapacity
 public import AgriLibTest.Removal
