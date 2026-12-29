@@ -74,3 +74,32 @@ closed. Enter joint masses, not conditional probabilities, in score. Dispatch
 D exactly for positive scores (choose zero on ties). A warning improves the
 bill exactly when the two scores have opposite strict signs for D positive.
 The default example saves $10.50. Different positive scores alone save zero.
+
+## Warning × capacity (#22)
+
+Interaction.bracket applies directly to Advance.Policy with arbitrary
+finite scenarios and dated lossy networks. Compute optimal prices before
+and after each expansion under each history system. Multiply each price
+vector by the changed RHS. A positive lower bound certifies complements,
+a negative upper bound certifies substitutes. Overlapping bounds may be
+inconclusive. Interaction.exists_cert supplies each endpoint certificate.
+Keep market data fixed and change only resource rows, including shared
+storage or road capacity. The result needs no smoothness or unique prices.
+
+Stage is a separate direct solution for a two-path network. A shortage D
+occurs with probability q. Otherwise demand is zero. Early tonnes x
+traverse a road and storage in series (effective cap S). Backup tonnes y
+use a late road after demand is known (cap R). Both caps are clipped at D.
+An emergency supplier covers the residual. All costs are per tonne with
+0 ≤ early e ≤ late l ≤ emergency p. No resale or loss. A perfect warning
+eliminates wasted good-state dispatch. Set a=q(p-e), b=q(p-l), c=qp-e.
+The two linear objectives follow from account and blind. Sending excess
+cannot improve either bill. The routing theorems work directly on x,y.
+
+When c ≤ b the warning premium is (a-b)S + (b-max(0,c)) min(S,D-R).
+When c ≥ b it is (a-c)S. Only the backup path can substitute here.
+The same cap R can represent a backup store releasing grain after demand
+is observed. The distinction is timing and the path served. At q=1/2,
+p=16, e=6, l=8, D=10, S=4 and R=6 the premium is $12.
+Increasing S by two adds $2 to the premium. Increasing R instead removes
+$4. These interactions are changes in gross benefits before upgrade fees.
