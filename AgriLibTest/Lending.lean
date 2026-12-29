@@ -62,4 +62,26 @@ theorem adverse_rationing :
     cases a <;> norm_num [applicants,willingness,bankCost]
   · simpa only [mass,div_one] using half.2.2.2.1
 
+/-- Reversing risk order breaks existence. At zero both enter and
+lose money together. At every positive fee up to one only the free
+type remains, producing strict profit but no least viable fee. -/
+theorem reversed_selection :
+    let v := fun a : Bool => if a then (1 : ℝ) else 0
+    let c := fun a : Bool => if a then (0 : ℝ) else 1
+    0 < profit applicants v c 1 ∧ ¬ ∃ p, clearingFee applicants v c p := by
+  intro v c
+  constructor
+  · norm_num [profit,pool,sum_filter,applicants,v,c]
+  rintro ⟨p,hp,hd,hz,_⟩
+  by_cases z : p = 0
+  · subst p
+    norm_num [profit,pool,sum_filter,applicants,v,c] at hz
+  have pos := lt_of_le_of_ne hp (Ne.symm z)
+  by_cases one : p ≤ 1
+  · have pay : profit applicants v c p = (1/2)*p := by
+      norm_num [profit,pool,sum_filter,applicants,v,c,one,not_le.mpr pos]
+    linarith
+  · simp only [demand,pool,sum_filter] at hd
+    norm_num [applicants,v,one,not_le.mpr pos] at hd
+
 end AgriLibTest

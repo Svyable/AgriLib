@@ -236,3 +236,8 @@ equal. Pooling at 0.30 breaks even. Any increase leaves only the
 higher-risk group at cost 0.55 or removes all demand. Capacity 0.50
 therefore excludes half of each group, including strictly willing
 applicants. The live desk varies weights, capacity and bank costs.
+
+The reversed_selection regression shows why the cost ordering cannot
+simply be omitted. With equal weights and (willingness, cost) pairs
+(0, 1) and (1, 0), every fee in (0, 1] is profitable. Zero loses
+money and no positive-trade fee breaks even.
