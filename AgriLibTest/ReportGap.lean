@@ -26,7 +26,7 @@ theorem gap_family (q : ℝ) (h : 0 ≤ q) (lt : q < 1) :
   intro r hr
   rw [eq]
   let z := fun b : Bool => if b then (1 : ℝ) else q
-  have total : ∑ i, z i * f i = 1 + q := by simp [Fintype.sum_bool,z,f]
+  have total : ∑ i, z i * f i = 1 + q := by simp [z,f]
   exact total.ge.trans (fractional_upper f f K z
     (fun i => by cases i <;> simp [z,h,lt.le]) total.le r hr)
 
