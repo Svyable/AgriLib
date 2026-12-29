@@ -110,7 +110,7 @@ theorem strict_stage {D S T R a b c : ℝ} (st : S < T) (ab : b < a)
     (cb : c ≤ b) (hb : 0 ≤ b) :
     premium D S R a b c < premium D T R a b c := by
   exact add_lt_add_of_lt_of_le (mul_lt_mul_of_pos_left st (sub_pos.mpr ab))
-    (mul_le_mul_of_nonneg_left (min_le_min_right (D-R) st)
+    (mul_le_mul_of_nonneg_left (min_le_min_right (D-R) st.le)
       (sub_nonneg.mpr (max_le hb cb)))
 
 end AgriLib.Stage
