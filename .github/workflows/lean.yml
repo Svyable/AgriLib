@@ -55,20 +55,22 @@ jobs:
             sed 's/\.lean$//; s|/|.|g' | sort)
           lake build AgriLib AgriLibTest "${modules[@]}"
           # A056 depends on the tail lemmas beyond the seed definition audit.
-          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency; do
+          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice; do
             lake env lean -DwarningAsError=true "${module//.//}.lean"
             lake env leanchecker -v "$module"
           done
           lake env lean -DwarningAsError=true audit/RobustTail.lean | tee "$RUNNER_TEMP/robust.log"
           lake env lean -DwarningAsError=true audit/AdaptiveStop.lean | tee -a "$RUNNER_TEMP/robust.log"
           lake env lean -DwarningAsError=true audit/TimeConsistency.lean | tee -a "$RUNNER_TEMP/robust.log"
+          lake env lean -DwarningAsError=true audit/UniversalPrice.lean | tee -a "$RUNNER_TEMP/robust.log"
           python3 - "$RUNNER_TEMP/robust.log" <<'PY'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
           names = re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/RobustTail.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/AdaptiveStop.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/TimeConsistency.lean").read_text(), re.M)
-          assert len(set(names)) == 55
+          names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/UniversalPrice.lean").read_text(), re.M)
+          assert len(set(names)) == 63
           for name in names:
               match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
               if match:

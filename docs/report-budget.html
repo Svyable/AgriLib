@@ -8,8 +8,8 @@ input,button{font:inherit;color:inherit;background:#fff;border:1px solid #bdcdc4
 .pair{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}.card{border-radius:16px;border:1px solid #d4ded0;background:#fffefa;padding:20px;min-width:0}table{width:100%;text-align:right;border-collapse:collapse}th,td{padding:9px 3px;border-bottom:1px solid #e4e7de}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.05em}td input{width:100%;max-width:82px;padding:7px 3px}.selected{background:#ddf3e4}.muted,footer{font-size:14px;color:#4a655d}footer{border-top:1px solid #ced8cd}summary{cursor:pointer;font-weight:600}#fail{color:#a32f1e}.slider{width:100%;accent-color:#17664d;padding:0}.axis{display:flex;justify-content:space-between;font-size:13px}.big{font-size:24px}#chart{display:block;width:100%;margin-top:8px}button:focus-visible,input:focus-visible{outline:3px solid #ca8236}#out[hidden]{display:none}
 @media(max-width:800px){.pair{grid-template-columns:1fr}h1{font-size:36px}.hero strong{font-size:28px}.card,.hero{padding:15px}.hero .grid>div{min-width:115px}.grid{gap:12px}.controls{justify-content:start}input{width:74px}.presets{margin-top:4px}td input{font-size:16px}th{font-size:10px}header{font-size:14px}}
 td,th{overflow-wrap:anywhere}.hero strong{overflow-wrap:anywhere}#termError{color:#a32f1e}</style></head><body>
-<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/27">Credit proof ↗</a></header>
-<main>
+<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/30">Credit proof ↗</a></header>
+<main><a href="#bank">Explore lending and rationing ↓</a>
 <h1>Which reports should we refine?</h1>
 <p>Six equally likely harvests share three report labels. Pay once per label to reveal whether its harvest falls below the target. Find the purchase that reveals the most hidden shortfall.</p>
 <div class="controls"><label>Target (t) <input id="target" type="number" min="0" max="1000" required></label><label>Budget <input id="budget" type="number" min="0" max="3000" required></label>
@@ -61,12 +61,48 @@ td,th{overflow-wrap:anywhere}.hero strong{overflow-wrap:anywhere}#termError{colo
 <section class="card"><h2>Hard-cap ties</h2><p id="ties" class="big"></p><p>Randomize in any proportions among these purchases, using the threshold flag. Giving positive probability to a worse plan lowers the expected gain. Each sampled plan must fit the budget.</p></section></div>
 <details class="card"><summary>How to verify the numbers</summary><p>In each label, sum the deficits below target, and separately sum the surpluses above it. Divide both totals by six. The smaller amount is hidden by pooling. The flag recovers exactly this amount. It changes the estimate, not the harvest.</p>
 <p>At every label the recurrence compares skipping it with paying its full fee and solving the remainder at the reduced budget. This page checks the result against all eight purchases. For each credit level we also check all pairs straddling the budget, weighted to spend it exactly. We compare rational gains by cross multiplication. The contract panel uses four decimal places and the free comparison uses three. Small nonzero differences may round to zero.</p><table><thead><tr><th>Plan</th><th>Spend</th><th>Sixths</th><th>Feasible</th></tr></thead><tbody id="plans"></tbody></table></details></div>
-</main><footer>Independent illustrative calculator. The Lean proof covers arbitrary finite labels, nonnegative weights and nonnegative real fees. The interface is separately tested JavaScript. <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/AgriLib/OptimalReporting.lean">Core theorems</a> · <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/Bridges/ReportLottery.lean">MEL bridge</a></footer>
+<section class="card" id="bank" style="margin-top:20px">
+<small>Market experiment · Separate inputs</small>
+<h2>Can a higher fee clear the queue?</h2>
+<p>A lender offers one unit of credit at a common fee. Two groups know their repayment risk. Each applies if the fee is at most the gain from having the line. The lender knows only the population mix.</p>
+<div class="presets"><button id="ration">Rationing</button><button id="exit">Safer group exits</button><button id="freeze">No trade</button><button id="switchFee">87.5% switch</button></div>
+<div class="controls">
+<label>Higher-risk share % <input id="share" class="bank" type="number" required min="1" max="99" value="50"></label>
+<label>Capacity % <input id="capacity" step="0.5" class="bank" type="number" required min="1" max="100" value="50"></label>
+<label>Origination cost <input id="orig" class="bank" type="number" required step=".01" min="0" max="2" value=".05"></label>
+<label>Cost per default <input id="service" class="bank" type="number" required step=".01" min="0" max="4" value="1"></label>
+</div>
+<p class="muted">Use a whole share percentage, capacity in half points, origination costs up to 2 and servicing costs up to 4. Capacity is the fraction of all potential applicants the lender can serve. Fees are flat amounts paid only if funded.</p>
+<p id="bankError" role="alert"></p>
+<div id="market" aria-live="polite">
+<div class="hero"><div class="grid">
+<div><div class="label">Break-even fee</div><strong id="price"></strong></div>
+<div><div class="label">Demand</div><strong id="demand"></strong></div>
+<div><div class="label">Chance of funding</div><strong id="funded"></strong></div>
+</div><p id="verdict"></p></div>
+<table><thead><tr><th>Group</th><th>Max fee</th><th>Default</th><th>Bank cost</th><th>Applies</th></tr></thead><tbody id="groups"></tbody></table>
+<p id="explain"></p>
+<label for="trial">Try another fee · <b id="trialFee"></b></label>
+<input type="range" id="trial" min="0" max="60" value="31" step="1" class="slider">
+<p id="trialResult"></p>
+<h2>Which offer earns the most?</h2>
+<p>Now let a single lender choose one offer for both groups. Each row shows the best flat fee after borrowers reoptimize purchases. Funding costs 20%. The profit column measures expected earnings per potential applicant after rationing.</p>
+<div class="hero"><p id="sell" style="margin:0"></p></div>
+<table><thead><tr><th>Line</th><th>Interest</th><th>Fee</th><th>Served</th><th>Profit</th></tr></thead><tbody id="designs"></tbody></table>
+<p id="switchNote" class="muted"></p>
+<details><summary>How offers are compared</summary><p>Each type compares A alone, taking neither report, and all affordable mixtures across the budget of 5. The larger line allows buying both reports in one draw. Each type pays at most its improvement over A. If several plans tie, the first maximizing plan in the enumeration is retained.</p><p>Only the two willingness thresholds need testing. Applicants enter on ties. Positive margins use all available capacity up to demand. The lender can decline trade and earn zero. All maximizing fees for each profitable row are displayed. The first tied row is highlighted. Displayed scores are rounded to five places.</p></details>
+</div>
+<details><summary>Where the numbers come from</summary>
+<p>The mean purchase budget is 5. A costs 4 and reveals 3 units. B costs 6 and reveals 3.8 for safer borrowers or 4.6 for higher-risk borrowers. The line allows a half-and-half lottery. Interest and funding each cost 20% on the amount borrowed. The borrower loses 0.4 on strict repayment shortfall.</p>
+<p>Repayment cash is 2 for safer borrowers and zero for the other group. Only B requires borrowing. The higher-risk group defaults on half its draws. Its expected gain over A is (4.6 − 0.2 − 0.4 − 3)/2 = 0.5. The safer group gains (3.8 − 0.2 − 3)/2 = 0.3.</p>
+<p>Interest offsets funding. Bank cost equals origination plus expected servicing expense. Principal is still owed. The lowest viable fee is the average cost among those who apply at that fee. If demand exceeds capacity, random priority gives every applicant the same service probability. This is a stylized model with fixed terms and a single posted fee.</p>
+<a href="https://github.com/Svyable/AgriLib/pull/33">Lending model and Lean example ↗</a></details>
+</section></main><footer>Independent illustrative calculator. The Lean proof covers arbitrary finite labels, nonnegative weights and nonnegative real fees. The interface is separately tested JavaScript. <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/AgriLib/OptimalReporting.lean">Core theorems</a> · <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/Bridges/ReportLottery.lean">MEL bridge</a></footer>
 <script>
 const $=s=>document.querySelector(s), labels=['A','B','C'], fmt=n=>String(+(n/6).toFixed(3)), nameOf=m=>labels.filter((_,i)=>m>>i&1).join(' + ')||'None'
 $('#fields').innerHTML=labels.map((l,i)=>'<tr id="row'+i+'"><td>'+l+'</td>'+['first yield','second yield','fee'].map((s,j)=>'<td><input aria-label="'+l+' '+s+'" required type="number" min="0" max="1000" id="f'+i+j+'"></td>').join('')+'<td id="g'+i+'"></td></tr>').join('')
 const terms=[...document.querySelectorAll('.term')]
-const fields=[...document.querySelectorAll('input[type=number]:not(#credit):not(.term)')],credit=$('#credit')
+const fields=[...document.querySelectorAll('input[type=number]:not(#credit):not(.term):not(.bank)')],credit=$('#credit')
 function preset(fees,k){credit.value=1;[42,k,0,84,fees[0],18,66,fees[1],18,66,fees[2]].forEach((x,i)=>fields[i].value=x);render()}
 function render(){
  const bad=!credit.validity.valid||fields.some(x=>!x.validity.valid)
@@ -154,4 +190,65 @@ $('#swap').onclick=()=>{credit.value=1;[42,5,24,60,4,18,66,6,42,42,9].forEach((x
 for(let e of fields)e.oninput=render
 $('#slider').oninput=e=>{$('#budget').value=e.target.value;render()}
 $('#trap').onclick=()=>preset([3,2,2],4);$('#free').onclick=()=>preset([0,1,2],0);$('#equal').onclick=()=>preset([1,1,1],2);$("#finance").click()
+// Store fees in units of 1/20,000. All threshold comparisons are exact.
+const bankFields=[...document.querySelectorAll('.bank')]
+function marketView(){
+ const bad=bankFields.some(e=>!e.validity.valid)
+ $('#market').hidden=bad
+ $('#bankError').textContent=bad?'Check input ranges. The higher-risk share must be between 1 and 99%.':''
+ if(bad)return
+ const [h,q,o,d]=bankFields.map((e,j)=>j<2?e.valueAsNumber:Math.round(e.valueAsNumber*100))
+ const safe=o*200,risky=safe+100*d,both=safe+h*d
+ const price=both<=6000?both:risky<=10000?risky:null
+ const fmt=x=>String(+(x/20000).toFixed(5)), put=(id,x)=>$('#'+id).textContent=x
+ const demand=price===null?0:price<=6000?100:h
+ const access=demand?Math.min(1,q/demand):0
+ put('price',price===null?'None':fmt(price));put('demand',demand+'%')
+ put('funded',demand?+(access*100).toFixed(2)+'%':'—')
+ put('verdict',!demand?'No fee covers costs with positive demand.':demand<=q?'Every applicant can be served at zero expected profit.':h<=q&&risky<=10000?'Rationing at the lowest fee. A higher fee of '+fmt(Math.max(6200,risky))+' can serve the higher-risk group alone without a loss.':'Rationing is unavoidable. Every fee that fits capacity either loses money or attracts nobody.')
+ $('#groups').innerHTML=[['Safer','0.30','0%',safe,demand===100],['Higher risk','0.50','50%',risky,demand>0]].map(([g,v,r,c,inPool])=>'<tr><td>'+g+'</td><td>'+v+'</td><td>'+r+'</td><td>'+fmt(c)+'</td><td>'+(inPool?'Yes':'No')+'</td></tr>').join('')
+ put('explain','Serving both groups costs '+fmt(both)+' per loan. Above 0.30 only higher-risk borrowers apply, at a cost of '+fmt(risky)+' per loan. Above 0.50 nobody applies.')
+ // Gains and bank costs are in 600ths. The four crossing denominators divide 600.
+ function response(line,i,high){
+   const plans=[0,4,6,10].map((cost,j)=>{
+     const b=Math.max(0,cost-5),fail=(high?0:200)<(100+i)*b
+     const gain=(j&1?300:0)+(j&2?(high?460:380):0)
+     return {cost,g:gain-i*b-(fail?40:0),c:o+(20-i)*b+(fail?d:0)}
+   })
+   let best={v:0,c:6*o,mass:high?2*h:2*(100-h)}
+   for(const a of plans.filter(a=>a.cost<5))for(const b of plans.filter(b=>b.cost>5&&b.cost<=5+line)){
+     const q=6*(5-a.cost)/(b.cost-a.cost)
+     const v=(6-q)*a.g+q*b.g-1800
+     if(v>best.v)best={...best,v,c:(6-q)*a.c+q*b.c}
+   }
+   return best
+ }
+ const money=x=>String(+x.toFixed(5))
+ function design(line,i){
+   const types=[false,true].map(u=>response(line,i,u))
+   let best={line,i,n:0,den:1,fees:[],served:[]}
+   for(const fee of [...new Set(types.map(t=>t.v))].sort((a,b)=>a-b)){
+     const pool=types.filter(t=>t.v>=fee),den=pool.reduce((s,t)=>s+t.mass,0)
+     const served=Math.min(2*q,den),n=served*pool.reduce((s,t)=>s+t.mass*(fee-t.c),0)
+     if(n<=0)continue
+     if(n*best.den>best.n*den)best={line,i,n,den,fees:[],served:[]}
+     if(n*best.den===best.n*den){best.fees.push(money(fee/600));best.served.push(served/2+'%')}
+   }
+   return best
+ }
+ const designs=[design(1,20),design(1,10),design(5,20),design(5,10)]
+ const winner=designs.reduce((a,b)=>a.n*b.den>=b.n*a.den?a:b)
+ const earnings=z=>money(z.n/(z.den*120000))
+ put('sell',winner.n?'Offer line '+winner.line+' at '+winner.i+'% interest with fee '+winner.fees.join(' or ')+'. Expected profit '+earnings(winner)+'.':'No offer yields positive profit. Declining to lend earns zero.')
+ $('#designs').innerHTML=designs.map(z=>'<tr class="'+(z.n&&z===winner?'selected':'')+'"><td>'+z.line+'</td><td>'+z.i+'%</td><td>'+(z.fees.join(' / ')||'—')+'</td><td>'+(z.served.join(' / ')||'0%')+'</td><td>'+earnings(z)+'</td></tr>').join('')
+ put('switchNote',h===50&&o===5&&d===20&&q>=50?'For line 1 at 20%, the fee of 0.30 earns capacity share ÷ 5. The fee of 0.50 earns 0.175. They tie at 87.5% capacity.':'Choose “87.5% switch” to test the exact fee tie in the first row.')
+ const trial=Number($('#trial').value)*200, count=trial<=6000?100:trial<=10000?h:0
+ put('trialFee',fmt(trial))
+ put('trialResult',!count?'No applicants.':count+'% apply. '+Math.min(count,q)+'% of the population receive loans. Expected profit per funded loan: '+fmt(trial-(count===100?both:risky))+'.')
+}
+for(const e of [...bankFields,$('#trial')])e.oninput=marketView
+for(const [id,a] of Object.entries({ration:[50,50,.05,1],exit:[80,80,.05,.8],freeze:[70,50,.05,1],switchFee:[50,87.5,.05,.2]})){
+ $('#'+id).onclick=()=>{bankFields.forEach((e,j)=>e.value=a[j]);$('#trial').value=31;marketView()}
+}
+marketView()
 </script></body></html>
