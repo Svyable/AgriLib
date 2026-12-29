@@ -7,13 +7,13 @@ main,header,footer{max-width:1100px;margin:auto;padding:24px 4%}header{display:f
 input,button{font:inherit;color:inherit;background:#fff;border:1px solid #bdcdc4;border-radius:7px;padding:8px}input{width:85px;text-align:right}button{cursor:pointer;font-size:14px}button:hover{background:#e4ece5}input:invalid{border-color:#af3736}.hero{background:#113f38;color:#fff;padding:25px;border-radius:16px}.hero .label{color:#b5daca}.hero strong{display:block;font-size:36px;line-height:1.45}.hero .grid{align-items:start}.hero .grid>div{flex:1;min-width:140px}.hero p{margin:12px 0 0;color:#e3efec}.bar{height:13px;border-radius:8px;display:flex;overflow:hidden;background:#ffffff1a;margin:20px 0 10px}.bar span{transition:width .15s}.legend{font-size:14px}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.base{background:#89a8ec}.gain{background:#87e1a6}.loss{background:#ffba85}
 .pair{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin:18px 0}.card{border-radius:16px;border:1px solid #d4ded0;background:#fffefa;padding:20px;min-width:0}table{width:100%;text-align:right;border-collapse:collapse}th,td{padding:9px 3px;border-bottom:1px solid #e4e7de}th:first-child,td:first-child{text-align:left}th{font-size:11px;letter-spacing:.05em}td input{width:100%;max-width:82px;padding:7px 3px}.selected{background:#ddf3e4}.muted,footer{font-size:14px;color:#4a655d}footer{border-top:1px solid #ced8cd}summary{cursor:pointer;font-weight:600}#fail{color:#a32f1e}.slider{width:100%;accent-color:#17664d;padding:0}.axis{display:flex;justify-content:space-between;font-size:13px}.big{font-size:24px}#chart{display:block;width:100%;margin-top:8px}button:focus-visible,input:focus-visible{outline:3px solid #ca8236}#out[hidden]{display:none}
 @media(max-width:800px){.pair{grid-template-columns:1fr}h1{font-size:36px}.hero strong{font-size:28px}.card,.hero{padding:15px}.hero .grid>div{min-width:115px}.grid{gap:12px}.controls{justify-content:start}input{width:74px}.presets{margin-top:4px}td input{font-size:16px}th{font-size:10px}header{font-size:14px}}
-</style></head><body>
-<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/23">Expected budget proof ↗</a></header>
+td,th{overflow-wrap:anywhere}.hero strong{overflow-wrap:anywhere}#termError{color:#a32f1e}</style></head><body>
+<header><small>AgriLib &nbsp; / &nbsp; A053</small><a href="https://github.com/Svyable/AgriLib/pull/27">Credit proof ↗</a></header>
 <main>
 <h1>Which reports should we refine?</h1>
 <p>Six equally likely harvests share three report labels. Pay once per label to reveal whether its harvest falls below the target. Find the purchase that reveals the most hidden shortfall.</p>
 <div class="controls"><label>Target (t) <input id="target" type="number" min="0" max="1000" required></label><label>Budget <input id="budget" type="number" min="0" max="3000" required></label>
-<label>Credit line <input type="number" id="credit" value="1" min="0" max="3000" required></label></div><div class="presets"><button id="swap">Switch reports</button><button id="trap">Greedy trap</button><button id="equal">Equal fees</button><button id="free">Free report</button></div>
+<label>Credit ceiling <input type="number" id="credit" value="1" min="0" max="3000" required></label></div><div class="presets"><button id="finance">Priced credit</button><button id="swap">Switch reports</button><button id="trap">Greedy trap</button><button id="equal">Equal fees</button><button id="free">Free report</button></div>
 <p id="fail" role="alert"></p>
 <div class="pair">
 <section class="card"><h2>Report inputs</h2>
@@ -24,9 +24,28 @@ input,button{font:inherit;color:inherit;background:#fff;border:1px solid #bdcdc4
 <section class="card" id="curve"><h2>Hard budget</h2>
 <svg viewBox="0 0 340 178" id="chart" role="img" aria-label="Maximum recoverable tonnes by budget"></svg>
 <div class="muted" id="next"></div></section></div>
+<section class="card" id="contract" style="margin-bottom:18px">
+<h2>How much credit should we reserve?</h2>
+<p>Choose a line up to the ceiling before drawing a plan. Pay for the whole line, borrow only the amount over budget and pay interest on that draw. A fixed penalty applies if repayment cash falls short of principal plus interest.</p>
+<div class="controls">
+<label>Commitment % <input class="term" id="rate" type="number" required min="0" max="100" value="10"></label>
+<label>Interest % <input class="term" id="interest" type="number" required min="0" max="100" value="20"></label>
+<label>Penalty <input class="term" id="penalty" type="number" required min="0" max="1000" step=".01" value=".4"></label>
+<label>Cash 1 <input class="term" id="cash1" type="number" required min="0" max="6000" step=".01" value="0"></label>
+<label>Cash 2 <input class="term" id="cash2" type="number" required min="0" max="6000" step=".01" value="2"></label>
+</div>
+<p class="muted">Cash balances are equally likely. Rates are whole percentages. Cash and penalties accept two decimals. Each reporting fee unit and each tonne revealed count as one score unit. Only report fees count toward the budget. Financing costs reduce the score.</p>
+<p id="termError" role="alert"></p>
+<div id="decision" aria-live="polite">
+<div class="hero">
+<div class="grid"><div><div class="label">Reserve</div><strong id="reserve"></strong></div><div><div class="label">Net score</div><strong id="net"></strong></div><div><div class="label">Default risk</div><strong id="risk"></strong></div></div>
+<p id="mix"></p><p id="breakdown"></p></div>
+<p id="choice"></p>
+<details><summary>Compare line sizes</summary><p class="muted">Only lines unlocking a new purchase can improve the score. The full ceiling is included for comparison. Ties favor the smallest line.</p><table><thead><tr><th>Line</th><th>Before fee</th><th>Fee</th><th>Net</th></tr></thead><tbody id="offers"></tbody></table></details>
+</div></section>
 <div id="out" aria-live="polite">
 <section class="card" style="margin-bottom:18px">
-<h2>What is extra credit worth?</h2>
+<h2>What if financing were free?</h2>
 <p>Draw a purchase before the harvest. Average spending must stay within budget. Credit lets any single draw spend up to the budget plus the credit line.</p>
 <div class="controls"><span id="cap"></span></div>
 <table><thead><tr><th>Rule</th><th>Mean fee</th><th>Peak fee</th><th>Gain (t)</th></tr></thead><tbody id="rules"></tbody></table>
@@ -41,18 +60,21 @@ input,button{font:inherit;color:inherit;background:#fff;border:1px solid #bdcdc4
 <section class="card"><h2>Can a shortcut match it?</h2><table><thead><tr><th>Rule</th><th>Labels</th><th>Spend</th><th>Gain (t)</th></tr></thead><tbody id="compare"></tbody></table><p class="muted">Each greedy rule takes the next affordable positive gain. Free gains come first under the ratio rule. Ties use label order.</p></section>
 <section class="card"><h2>Hard-cap ties</h2><p id="ties" class="big"></p><p>Randomize in any proportions among these purchases, using the threshold flag. Giving positive probability to a worse plan lowers the expected gain. Each sampled plan must fit the budget.</p></section></div>
 <details class="card"><summary>How to verify the numbers</summary><p>In each label, sum the deficits below target, and separately sum the surpluses above it. Divide both totals by six. The smaller amount is hidden by pooling. The flag recovers exactly this amount. It changes the estimate, not the harvest.</p>
-<p>At every label the recurrence compares skipping it with paying its full fee and solving the remainder at the reduced budget. This page checks the result against all eight purchases. For each credit level we also check all pairs straddling the budget, weighted to spend it exactly. We compare rational gains by cross multiplication. Displayed decimals are rounded to three places.</p><table><thead><tr><th>Plan</th><th>Spend</th><th>Sixths</th><th>Feasible</th></tr></thead><tbody id="plans"></tbody></table></details></div>
+<p>At every label the recurrence compares skipping it with paying its full fee and solving the remainder at the reduced budget. This page checks the result against all eight purchases. For each credit level we also check all pairs straddling the budget, weighted to spend it exactly. We compare rational gains by cross multiplication. The contract panel uses four decimal places and the free comparison uses three. Small nonzero differences may round to zero.</p><table><thead><tr><th>Plan</th><th>Spend</th><th>Sixths</th><th>Feasible</th></tr></thead><tbody id="plans"></tbody></table></details></div>
 </main><footer>Independent illustrative calculator. The Lean proof covers arbitrary finite labels, nonnegative weights and nonnegative real fees. The interface is separately tested JavaScript. <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/AgriLib/OptimalReporting.lean">Core theorems</a> · <a href="https://github.com/Svyable/AgriLib/blob/889bf2f499db5403d4a80f581c062fbe90a856be/Bridges/ReportLottery.lean">MEL bridge</a></footer>
 <script>
 const $=s=>document.querySelector(s), labels=['A','B','C'], fmt=n=>String(+(n/6).toFixed(3)), nameOf=m=>labels.filter((_,i)=>m>>i&1).join(' + ')||'None'
 $('#fields').innerHTML=labels.map((l,i)=>'<tr id="row'+i+'"><td>'+l+'</td>'+['first yield','second yield','fee'].map((s,j)=>'<td><input aria-label="'+l+' '+s+'" required type="number" min="0" max="1000" id="f'+i+j+'"></td>').join('')+'<td id="g'+i+'"></td></tr>').join('')
-const fields=[...document.querySelectorAll('input[type=number]:not(#credit)')],credit=$('#credit')
+const terms=[...document.querySelectorAll('.term')]
+const fields=[...document.querySelectorAll('input[type=number]:not(#credit):not(.term)')],credit=$('#credit')
 function preset(fees,k){credit.value=1;[42,k,0,84,fees[0],18,66,fees[1],18,66,fees[2]].forEach((x,i)=>fields[i].value=x);render()}
 function render(){
  const bad=!credit.validity.valid||fields.some(x=>!x.validity.valid)
  $('#out').hidden=$('#curve').hidden=$('#sliderBox').hidden=bad
  $('#fail').textContent=bad?'Use whole numbers within the limits. The budget and credit line can range from 0 to 3,000.':''
  labels.forEach((l,i)=>{$('#row'+i).className='';$('#g'+i).textContent='—'})
+ $('#decision').hidden=bad||terms.some(e=>!e.validity.valid)
+ $('#termError').textContent=terms.some(e=>!e.validity.valid)?'Use rates from 0 to 100, a penalty up to 1,000 and balances up to 6,000.':''
  if(bad)return
  const [t,k,...a]=fields.map(e=>e.valueAsNumber), I=[0,1,2],sum=f=>I.reduce((s,i)=>s+f(i),0)
  const D=I.map(i=>Math.max(0,t-a[3*i])+Math.max(0,t-a[3*i+1])),U=I.map(i=>Math.max(0,a[3*i]-t)+Math.max(0,a[3*i+1]-t))
@@ -76,6 +98,32 @@ function render(){
  }
  const cur=steps.filter(z=>z.l<=L).at(-1),top=steps.at(-1)
  const draw=z=>z.q?(z.d-z.q)+'/'+z.d+' '+nameOf(z.a.m)+' or '+z.q+'/'+z.d+' '+nameOf(z.b.m):nameOf(z.a.m)+' with certainty'
+ if(!$('#decision').hidden){
+   const [rate,i,D,C1,C2]=terms.map((e,j)=>j<2?e.valueAsNumber:Math.round(e.valueAsNumber*100))
+   // Score in 1/600 units. Under the input bounds all cross-products are safe integers.
+   const priced=plans.map(a=>{
+     const b=Math.max(0,a.cost-k),due=(100+i)*b,defaults=Number(C1<due)+Number(C2<due)
+     return {...a,b,defaults,score:100*a.gain-6*i*b-3*D*defaults}
+   })
+   const lines=[...new Set([0,L,...priced.map(a=>a.b).filter(b=>b<=L)])].sort((a,b)=>a-b)
+   const offers=lines.map(l=>{
+     let z={a:p,b:p,n:100*p.gain,d:1,q:0}
+     for(const b of priced.filter(b=>b.b>0&&b.b<=l))for(const a of priced.filter(a=>a.cost<k)){
+       const q=k-a.cost,d=b.cost-a.cost,n=(d-q)*a.score+q*b.score
+       if(n*z.d>z.n*d)z={a,b,n,d,q}
+     }
+     return {...z,l,total:z.n-6*rate*l*z.d}
+   })
+   const best=offers.reduce((x,y)=>x.total*y.d>=y.total*x.d?x:y)
+   const show=n=>String(+n.toFixed(4)),net=z=>z.total/(600*z.d)
+   const prob=best.q/best.d,drawn=prob*(best.b.b||0),risk=prob*(best.b.defaults||0)/2
+   const gross=((1-prob)*best.a.gain+prob*best.b.gain)/6
+   put('reserve',best.l);put('net',show(net(best)));put('risk',show(100*risk)+'%')
+   put('mix',draw(best)+'. Mean borrowing '+show(drawn)+'.')
+   put('breakdown',show(gross)+' gross − '+show(rate*best.l/100)+' commitment − '+show(i*drawn/100)+' interest − '+show(D*risk/100)+' expected penalty.')
+   put('choice','Gain over no credit: '+show(net(best)-net(offers[0]))+'. Gain over reserving the ceiling: '+show(net(best)-net(offers.at(-1)))+'.')
+   $('#offers').innerHTML=offers.map(z=>'<tr class="'+(z===best?'selected':'')+'"><td>'+z.l+'</td><td>'+show(z.n/(600*z.d))+'</td><td>'+show(rate*z.l/100)+'</td><td>'+show(net(z))+'</td></tr>').join('')
+ }
  put('cap','Per-draw limit '+(k+L))
  $('#rules').innerHTML=[hard,cur,top].map((z,i)=>'<tr class="'+(i===1?'selected':'')+'"><td>'+['Hard','With credit','Mean only'][i]+'</td><td>'+(z.q?k:z.a.cost)+'</td><td>'+z.b.cost+'</td><td>'+fmt(z.n/z.d)+'</td></tr>').join('')
  put('draw',draw(cur))
@@ -99,9 +147,11 @@ function render(){
  const next=levels.find(b=>bestAt(b).gain>p.gain)
  put('next',next?'At budget '+next+', recover another '+fmt(bestAt(next).gain-p.gain)+' t.':'All hidden shortfall can be recovered at this budget.')
 }
+for(const e of terms)e.oninput=render
 credit.oninput=render
+$('#finance').onclick=()=>{terms.forEach((e,j)=>e.value=[10,20,.4,0,2][j]);credit.value=5;[42,5,24,60,4,18,66,6,42,42,9].forEach((x,i)=>fields[i].value=x);render()}
 $('#swap').onclick=()=>{credit.value=1;[42,5,24,60,4,18,66,6,42,42,9].forEach((x,i)=>fields[i].value=x);render()}
 for(let e of fields)e.oninput=render
 $('#slider').oninput=e=>{$('#budget').value=e.target.value;render()}
-$('#trap').onclick=()=>preset([3,2,2],4);$('#free').onclick=()=>preset([0,1,2],0);$('#equal').onclick=()=>preset([1,1,1],2);preset([3,2,2],4)
+$('#trap').onclick=()=>preset([3,2,2],4);$('#free').onclick=()=>preset([0,1,2],0);$('#equal').onclick=()=>preset([1,1,1],2);$("#finance").click()
 </script></body></html>
