@@ -5,7 +5,8 @@ public import AgriLib.TimeConsistency
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Tactic.Linarith
-import Mathlib.Data.Real.Archimedean
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Universal price of restarting under probability ceilings
@@ -93,6 +94,7 @@ def deliver (x : S → ℝ) : ℕ → StopTree S
   | 0 => stop x
   | n + 1 => observe (fun _ => true) (deliver x n) (stop x)
 
+omit [Fintype S] in
 theorem delivery (x : S → ℝ) (n : ℕ) :
     (deliver x n).observations = n ∧ ∀ y, (deliver x n).Allows y ↔ y = x := by
   induction n with
@@ -121,7 +123,7 @@ private theorem peak (x : S → ℝ) (a : S) (ht : 0 < τ) (hu : τ ≤ 1)
   · have e := (tail_certificate (w := fun _ => 1) x (tailCut (fun _ => 1) x τ) ht hn hb hm).1
     have eq : meanReturn q x / τ = x a := by
       rw [div_eq_iff ht.ne']
-      simp [meanReturn, q, ite_mul, mul_comm]
+      simp [meanReturn, q, mul_comm]
     rw [eq] at e
     exact e
 
@@ -149,21 +151,21 @@ theorem price_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
   have ep : p = fun i => if i.1 then 1 / N else 0 := by
     funext i
     have e : (∑ k : Bool × Fin (n+1), if b k = true then (1:ℝ) else 0) = N := by
-      simp [b, Fintype.sum_prod_type, Fintype.sum_bool, N]
+      simp [b, Fintype.sum_prod_type, N]
     unfold p normalizeCell
     dsimp only
-    rw [e, if_pos hN]
+    rw [e, ite_eq_left hN]
     cases hi : i.1 <;> simp [b, hi]
   have hp : ∀ i, 0 ≤ p i := by
     intro i
-    rw [ep]
+    simp only [ep]
     split
     · exact div_nonneg zero_le_one hN.le
     · exact le_rfl
   have hm : ∑ i, p i = 1 := by
     rw [ep]
     rw [Fintype.sum_prod_type, Fintype.sum_bool]
-    simp only [if_true, Bool.false_eq_true, if_false, Finset.sum_const_zero, add_zero,
+    simp only [ite_true, Bool.false_eq_true, ite_false, Finset.sum_const_zero, add_zero,
       Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_add, Nat.cast_one]
     change N * (1 / N) = 1
     rw [← mul_div_assoc, mul_one, div_self hN.ne']
@@ -206,7 +208,7 @@ theorem price_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
   have hs : tailMean (fun _ => 1) s τ = a := peak τ s j ht hu (fun _ => le_rfl)
   have mass : τ ≤ ∑ _i : Bool × Fin (n+1), (1 : ℝ) := by
     exact hc.trans (Finset.sum_le_sum fun i _ => by
-      rw [ep]; split
+      simp only [ep]; split
       · exact (div_le_iff₀ hN).mpr (by rw [one_mul]; exact le_add_of_nonneg_left (Nat.cast_nonneg _))
       · exact zero_le_one)
   have val : W.value (fun _ => 1) τ = a := by
@@ -222,7 +224,7 @@ theorem price_family (d : ℕ) (a : ℝ) (ht : 0 < τ) (hu : τ ≤ 1)
     obtain ⟨⟨y, v⟩, h, rfl⟩ := Finset.mem_image.mp hx
     obtain ⟨hy, hv⟩ := Finset.mem_product.mp h
     change y ∈ restart normalizeCell τ (choose (deliver r d) (deliver s d)) p at hy
-    rw [restart, if_pos pref] at hy
+    rw [restart, ite_eq_left pref] at hy
     have ey := (delivery r d).2 y |>.mp (restart_allows normalizeCell τ _ p y hy)
     have ev : v = s := by simpa [restart] using hv
     subst y v
