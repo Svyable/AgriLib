@@ -42,6 +42,7 @@ theorem leaf_bound (T : StopTree S) (h : T.PositiveLeaves) (x : S → ℝ) (hx :
     rw [Allows] at hx
     obtain ⟨y, z, hy, hz, rfl⟩ := hx
     intro i
+    dsimp only
     split
     · exact il h.1 y hy i
     · exact ir h.2 z hz i

@@ -143,7 +143,7 @@ theorem bayes_damage (hp : ∀ i, 0 ≤ p i) (hs : ∑ i, p i = 1)
   rw [he]
   linarith [mul_nonneg (sub_nonneg.mpr hu) (sub_nonneg.mpr hb)]
 
-private theorem sparse (q x : S → ℝ) (ht : 0 < τ) (hp : ∀ i, 0 ≤ p i)
+theorem sparse (q x : S → ℝ) (ht : 0 < τ) (hp : ∀ i, 0 ≤ p i)
     (hq : ∀ i, 0 ≤ q i) (hb : ∀ i, q i ≤ p i) (hm : ∑ i, q i = τ)
     (hx : ∀ i, 0 ≤ x i) (e : meanReturn p x = meanReturn q x) :
     tailMean p x τ = meanReturn q x / τ := by
