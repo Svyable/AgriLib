@@ -151,3 +151,35 @@ The desk's switch example has fees 4, 6 and gains 3, 4 at K = 5.
 At L = 1 the unique optimal pair up to order consists of the two
 incomparable singletons, mixed equally. The tempting nested pair
 A and AB requires L = 5. See AgriLibTest.ReportCredit.
+
+## Choosing the credit line
+
+A lender offers a ceiling $J\ge0$. Before the harvest choose $0\le L\le J$,
+pay the nondecreasing commitment tariff $T(L)$ once, and sample a plan
+independently of the state. Keep the original mean purchase budget $K$
+and per-plan cap $K+L$. For each plan let $b=(f(A)-K)_+$ and use
+
+$$g_{net}(A)=g(A)-\mathbb E_s[i b + D\,1\{C_s < (1+i)b\}].$$
+
+Repayment cash $C_s$ can depend on the harvest. The fixed penalty
+applies on strict shortfall only. Interest is always charged, with no
+principal write-off. Assume nonnegative cash, interest and penalty for
+this interpretation. Purchases consume the budget. Financing charges
+reduce the score in common units outside that budget. This model values
+information recovery, with no claim about realized crop production.
+
+AgriLib.CreditLine proves that the best contract maximizes
+$V_{net}(L)-T(L)$ over just zero and plan excesses in $[0,J]$.
+Round any other line down to the least line financing its value.
+This preserves the best draw payoff and weakly reduces the tariff.
+For $T(L)=rL$, every optimum is a candidate if $r>0$, and all
+optimal lines weakly decrease when the rate strictly rises.
+
+Bridges/FinancedReports uses native MEL FinDist for both the cash
+expectation and the plan lottery. The upper bound includes arbitrary
+admissible messages and competing lines. Two threshold plans suffice.
+In AgriLibTest.CreditLine the two balances 0 and 2 are equiprobable,
+interest is 20%, the penalty is 0.4 and the ceiling is 5. A line of
+one is optimal exactly for commitment rates in $[1/30,3/10]$ among
+nonnegative rates. At 10% the net value is 3.2 versus 3 without a
+line and 44/15 at full commitment.
