@@ -10,7 +10,7 @@ Welcome! AgriLib is an open Lean library for trustworthy, reusable agricultural 
 
 ## Claim first; keep the claim advisory
 
-The [100-seed manifest](docs/tasks.json) records original proposed proof targets. It is **not** a live availability or completion tracker. Its 42 starter, 44 intermediate and 14 advanced entries link to real definitions. A matching definition receipt checks the existing definition, not the follow-up theorem. A raw `open` seed label is not evidence that the work is unclaimed or unsolved.
+The [100-seed manifest](docs/tasks.json) records original proposed proof targets. It is **not** a live availability or completion tracker. Its 42 starter, 44 intermediate and 14 advanced entries link to real definitions. A matching definition receipt checks the existing definition, not the follow-up theorem. A `source-only` inventory entry means there is no matching pinned receipt in the current catalog; it does not mean compilation failed or that the declaration is unproved. Consult exact-head CI and source provenance for later additions. A raw `open` seed label is not evidence that the work is unclaimed or unsolved.
 
 1. Find a seed ID or a clearly scoped practical application.
 2. Search [open and closed issues](https://github.com/Svyable/AgriLib/issues?q=), [open and closed PRs](https://github.com/Svyable/AgriLib/pulls?q=), and the current source for **both ID and declaration name**. In particular, check [#4](https://github.com/Svyable/AgriLib/pull/4) for A013 storage, [#6–#8](https://github.com/Svyable/AgriLib/pulls) for sharing and warnings, and [#9](https://github.com/Svyable/AgriLib/pull/9) for lossy delivery and dated liquidity. These links identify related work, not current merge status.
@@ -46,7 +46,7 @@ lake env leanchecker --fresh -v AgriLib.SoilCrops
 
 This verifies the inherited module, **not** an A001 solution. For your contribution, add a small theorem module and its public import, a regression or counterexample in `AgriLibTest`, and use the corresponding module names in the commands. Fetch any extra Mathlib imports required by your new proof. Compile both source and test warning-fatal; use `#print axioms Your.Namespace.theorem` in a separate importing audit. Only standard axioms `propext`, `Classical.choice`, and `Quot.sound` are allowed. No `sorry`, `admit`, or custom axioms in certified code.
 
-Independently replay source and test with `lake env leanchecker -v Your.Module`. For module roots that also have a directory of child modules, use `lake env leanchecker --fresh -v Your.Module` (e.g. SoilCrops and, once the lossy-route module is present, Logistics). The fresh environment preserves the gate rather than skipping a module. Do not ignore exit failures. Check exact published head CI and record the proof commit, declaration names, assumptions and replay results. An example's numerical test alone is not a theorem.
+Independently replay source and test with `lake env leanchecker -v Your.Module`. For module roots that also have a directory of child modules, use `lake env leanchecker --fresh -v Your.Module` (e.g. SoilCrops and Logistics). The fresh environment preserves the gate rather than skipping a module. Do not ignore exit failures. Check exact published head CI and record the proof commit, declaration names, assumptions and replay results. An example's numerical test alone is not a theorem.
 
 For docs-only changes, no Lean rebuild is needed:
 

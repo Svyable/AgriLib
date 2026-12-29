@@ -115,8 +115,10 @@ jobs:
             echo "Checking source $module"
             lake env lean -DwarningAsError=true "${module//.//}.lean"
             echo "Replaying $module"
-            # SoilCrops also names a module subtree. Replay it in a fresh environment.
-            if [[ "$module" == AgriLib.SoilCrops ]]; then
+            # A seed module can also name a module subtree (e.g. SoilCrops, Logistics).
+            # Use the existing fresh-environment replay for every such module root.
+            if [[ -d "${module//.//}" ]]; then
+              echo "Fresh replay for module/subtree $module"
               lake env leanchecker --fresh -v "$module"
             else
               lake env leanchecker -v "$module"
