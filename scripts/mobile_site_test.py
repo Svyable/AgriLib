@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'tasks/']
+PAGES = ['', 'tasks/', 'report-budget.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -21,6 +21,21 @@ def check_page(page, url, path, width):
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "report-budget.html":
+        expect(page.locator("#reserve")).to_have_text("1")
+        expect(page.locator("#net")).to_have_text("3.2")
+        expect(page.locator("#risk")).to_have_text("25%")
+        page.locator("#rate").fill("30")
+        expect(page.locator("#reserve")).to_have_text("0")
+        page.locator("#rate").fill("3")
+        expect(page.locator("#reserve")).to_have_text("5")
+        page.locator("#rate").fill("4")
+        page.locator("#cash1").fill("1.2")
+        expect(page.locator("#risk")).to_have_text("0%")
+        page.locator("#cash1").fill("1.19")
+        expect(page.locator("#risk")).to_have_text("25%")
+        assert not errors, errors
+        return
     footer = page.locator("footer a.liblib-link")
     expect(footer).to_be_visible()
     expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
