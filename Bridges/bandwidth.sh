@@ -22,4 +22,4 @@ cd "$dir"
 for f in WaveLib/Seed/Quantization EnergyLib/Storage/PrefixCapacity Native; do
   lean -DwarningAsError=true -o "$f.olean" "$f.lean"
 done
-leanchecker -v AgriLib.Warning AgriLib.Bandwidth Native
+for m in AgriLib.Warning AgriLib.Bandwidth Native; do leanchecker -v "$m"; done
