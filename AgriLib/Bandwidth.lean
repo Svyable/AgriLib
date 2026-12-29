@@ -1,12 +1,15 @@
 -- SPDX-License-Identifier: 0BSD
-import AgriLib.Warning
-import Mathlib.Data.Fintype.Pi
-import Mathlib.Data.Nat.Log
+module
+public import AgriLib.Warning
+import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Pi
+public import Mathlib.Data.Nat.Log
 
 /-! Finite, zero-error design. A channel lists possible received labels.
 A downward-closed loading constraint can include shared truck and depot cuts.
 An empty admissible set means infeasibility, even with unlimited grain. -/
 open AgriLib.SeasonsStorage
+@[expose] public section
 namespace GrainWarning
 noncomputable section
 open scoped Classical
@@ -93,7 +96,7 @@ omit [Fintype S] in
 theorem bits_iff (B : ℝ) (h : ∃ n, 0 < n ∧ reliable d route n B) (b : ℕ) :
     reliable d route (2^b) B ↔ Nat.clog 2 (symbols d route B h) ≤ b := by
   rw [Nat.clog_le_iff_le_pow (by decide : 1 < 2)]
-  exact ⟨fun h' => Nat.find_min' h ⟨by positivity,h'⟩,
+  exact ⟨fun h' => Nat.find_min' h ⟨Nat.pow_pos (by decide),h'⟩,
     fun le => more d route (Nat.find_spec h).1 le B (Nat.find_spec h).2⟩
 
 /-- Detect the impossible case before taking a logarithm. -/

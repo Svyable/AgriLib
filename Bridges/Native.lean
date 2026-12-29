@@ -1,13 +1,16 @@
 -- SPDX-License-Identifier: 0BSD
-import AgriLib.Bandwidth
-import WaveLib.Seed.Quantization
-import EnergyLib.Storage.PrefixCapacity
+module
+public import AgriLib.Bandwidth
+public import WaveLib.Seed.Quantization
+public import EnergyLib.Storage.PrefixCapacity
+import Mathlib.Tactic.Linarith
 
 open WaveLib.Quantization EnergyLib.Storage
+@[expose] public section
 namespace GrainWarning
 variable {S I : Type} [Fintype I] (d : S → I → Rows) (route : (I → ℝ) → Prop)
 
-/-- The ideal unsigned word has exactly the required number of levels
+/-- The ideal unsigned word has at least the required number of levels
 iff its fixed word length meets the design threshold (spare codes allowed). -/
 theorem word_iff (B : ℝ) (h : ∃ n, 0 < n ∧ reliable d route n B) (b : ℕ) :
     reliable d route (uniformLevels b) B ↔ Nat.clog 2 (symbols d route B h) ≤ b :=

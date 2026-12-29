@@ -1,5 +1,6 @@
 -- SPDX-License-Identifier: 0BSD
-import AgriLib.GrainReserve
+module
+public import AgriLib.GrainReserve
 import Mathlib.Tactic.Linarith
 import Mathlib.Data.Finset.Max
 import Mathlib.Algebra.BigOperators.Fin
@@ -9,8 +10,9 @@ import Mathlib.Tactic.NormNum
 
 /-! A warning is received before dispatch. It can be noisy. There is no
 redistribution after dispatch. All opening grain comes from one depot.
-Run in AgriLib with lake env lean -o Warning.olean Warning.lean. -/
+Run lake build AgriLib.Warning at the AgriLib root. -/
 open AgriLib.SeasonsStorage
+@[expose] public section
 namespace GrainWarning
 abbrev Rows := List (ℝ × ℝ × ℝ)
 variable {S I M : Type} [Fintype I]
