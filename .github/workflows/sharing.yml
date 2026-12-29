@@ -1,0 +1,37 @@
+name: Cooperative routing and prices
+on:
+  pull_request:
+    paths: ['Bridges/**', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
+  push:
+    branches: [main]
+    paths: ['Bridges/**', 'AgriLib/**', 'AgriLibTest/Sharing.lean', '.github/workflows/sharing.yml', 'lake-manifest.json', 'lean-toolchain']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sharing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/matheconlib
+          ref: be6aed147eeeaeef264c4805275f0115e3586110
+          path: .mel
+          persist-credentials: false
+      - name: Build pinned modules and replay the cooperative routing proofs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          test "$(git -C .mel rev-parse HEAD)" = be6aed147eeeaeef264c4805275f0115e3586110
+          curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' AgriLib/*.lean AgriLibTest/Sharing.lean Bridges/*.lean .mel/MathEconLibExamples/Choice/AidEntry.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          lake --wfail build AgriLibTest.Sharing
+          lake env bash Bridges/check-sharing.sh .mel
