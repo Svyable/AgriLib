@@ -36,7 +36,7 @@ def validate(root):
         assert t["title"] and t["description"] and t["statement"] and len(t["acceptance"]) >= 3
         assert all(x in ids and x < t["id"] for x in t["dependencies"]), t["id"]
         assert t["declaration"].startswith(t["module"] + ".")
-    print(f"Seed inventory: {len(actual)} real definitions, {len(tasks)} open tasks in {len(modules)} families.")
+    print(f"Seed inventory: {len(actual)} real definitions, {len(tasks)} original seed tasks in {len(modules)} families (raw open status, not live availability).")
     return tasks, modules
 
 def main():
