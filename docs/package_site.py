@@ -25,7 +25,15 @@ def package(root, output, commit):
         ("definition-receipts.json", "definition-receipts.json"), ("mark.svg", mark), ("mark.svg", "mark.svg")
     ):
         shutil.copyfile(site / source, output / destination)
+    # Carry raw independent receipts into the public artifact, not just their generated summary.
+    for manifest in sorted((site / "proof-receipts.d").glob("*.json")):
+        target = output / "proof-receipts.d" / manifest.name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(manifest, target)
+        assert target.read_bytes() == manifest.read_bytes()
     data = generate(root, commit)
+    for batch in data["proofReceipts"]:
+        assert (output / batch["receiptPath"]).is_file(), batch["receiptPath"]
     encoded = json.dumps(data, indent=2) + "\n"
     (output / catalog).write_text(encoded)
     # Stable, machine-readable catalog endpoint; the interactive page uses the versioned alias.

@@ -1,0 +1,349 @@
+{
+  "schema": 1,
+  "receiptId": "lossy-route-inventory",
+  "proofCommit": "8bf7d9cb3a95ecd8b2dd57e174d7664aeab57a16",
+  "ciRun": 52433535124,
+  "ciJob": 162198796794,
+  "nativeFullRun": 52433535113,
+  "nativeFullJob": 162198796905,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "auditCount": 20,
+  "namedAuditCount": 32,
+  "sourceTheoremCount": 9,
+  "regressionTheoremCount": 11,
+  "namedDefinitionCount": 8,
+  "nativeDonorAuditCount": 4,
+  "independentFreshReplays": 2,
+  "verification": "Exact-head focused CI compiled source and regression warning-fatal; 32 named standard-only audits (20 theorem entries, eight definitions, four donor declarations); two fresh independent module replays. Unchanged native full CI passed on the repaired head. The 20 entries comprise nine library theorems and eleven regression/control theorems, not 20 new general results. Definitions and donor declarations are excluded from the theorem receipt.",
+  "auditFile": "docs/research/LossyRouteInventoryAudit.lean",
+  "dependencySHA256": {
+    "AgriLib/Logistics/LossyRouteInventory.lean": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+    "AgriLibTest/Logistics/LossyRouteInventory.lean": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+    "docs/research/LossyRouteInventoryAudit.lean": "31d18e76f133cfdf930fe79b003c1b4d7baaabde5c4fb62f7a5c994758d088c8",
+    "AgriLib/Logistics.lean": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+    "AgriLib/GrainReserve.lean": "7b1a844ed764be0641e55218f6b7cf5a71ca367e1b5b6a4442b3a8ee3e071a4e",
+    "AgriLib/SeasonsStorage.lean": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+    "AgriLib/FarmFinance.lean": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "relatedSeedTasks": [
+    {
+      "id": "A081",
+      "declaration": "AgriLib.Logistics.routeDelivered",
+      "theoremEvidence": [
+        "AgriLib.Logistics.delivered_bounds",
+        "AgriLib.Logistics.delivered_compose"
+      ],
+      "note": "These two statements match the seed's bounds/composition claims. The original seed's specific serial numerical example was not separately checked in this receipt; raw seed status is unchanged."
+    }
+  ],
+  "elements": [
+    "AgriLib:lossy-route-inventory",
+    "AgriLib:liquidity-retained-stock"
+  ],
+  "entries": [
+    {
+      "name": "AgriLib.Logistics.covers_append",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "Covering the concatenated schedules is equivalent to covering the first and the second from its actual boundary stock.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 44,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delivered_bounds",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "For nonnegative loading and retention in [0,1], delivered mass lies between zero and loaded mass.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 62,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delivered_compose",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "Successive route retentions multiply exactly.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 67,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.dispatch_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "At positive retention, a shipment is feasible exactly when the pre-arrival deadlines are covered and loading lies between the recipient shortage threshold and source/route cap.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 88,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.exists_dispatch_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "Some shipment is feasible exactly when the pre-arrival schedule is covered and the exact loading interval is nonempty.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 107,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.least_dispatch",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "The lower endpoint is attained and is the least feasible loading.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 120,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.zero_retention_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics",
+      "summary": "With complete transit loss, shipment feasibility is equivalent to both local continuations already being coverable, pre-arrival feasibility, and nonnegative route cap.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 136,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.dated_cash_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Liquidity",
+      "summary": "A nonnegative departure bill followed by a nonnegative late receipt needs a bridge of at least max(0,bill−opening cash).",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 159,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.funded_dispatch_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Liquidity",
+      "summary": "With nonnegative affine freight charges and late receipt, the least feasible shipment minimizes required departure liquidity; the exact joint funding and physical feasibility test is attained.",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 174,
+      "sourceSHA256": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.source_rates",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "The example's source continuation has strictly positive retention.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 24,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.destination_rates",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "The example's recipient continuation has strictly positive retention.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 27,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.precovered",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "The recipient's one-tonne pre-arrival withdrawal is covered from one tonne.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 30,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.required_load",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "Three tonnes due after arrival require six loaded tonnes at half retention.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 33,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.source_room",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "Ten source tonnes and four tonnes of local reserve leave a six-tonne dispatch cap.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 38,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.unique_load",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "Exactly six tonnes can leave the source and still satisfy both continuations.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 44,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.capacity_failure",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "A five-tonne loading cap cannot meet the example's obligations.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 52,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.missed_deadline",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "An uncovered earlier withdrawal cannot be repaired by any later dispatch.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 59,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.full_transit_loss",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "Complete transit loss cannot meet a positive remaining recipient shortage, even with abundant source stock.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 67,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.funded_boundary",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "With the six-tonne shipment and specified freight contract, eight currency units of bridge funding are necessary and sufficient despite the later receipt of twenty.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 77,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.retained_stock_illiquidity",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "A later retained-stock receipt produces positive terminal cash but cannot finance the earlier bill; the exact bridge threshold is four.",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 88,
+      "sourceSHA256": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}

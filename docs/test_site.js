@@ -54,6 +54,19 @@ vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'u
   }
   const checked = data.entries.filter(x=>x.status==='kernel-checked-definition').length;
   assert.equal(nodes['catalog-results'].children.filter(x=>x.children.some(y=>y.textContent==='KERNEL-CHECKED DEFINITION · NOT A THEOREM')).length, checked);
+  const pinned = data.entries.filter(x=>x.status==='pinned-proof');
+  const regressions = pinned.filter(x=>x.role==='regression-theorem');
+  assert.equal(nodes['catalog-results'].children.filter(x=>x.children.some(y=>y.textContent==='PINNED REGRESSION PROOF · MATCHED SOURCE')).length, regressions.length);
+  for (const batch of data.proofReceipts) {
+    assert.ok(nodes['proof-receipt'].children.some(x=>x.href===batch.receiptPath));
+    assert.ok(nodes['proof-receipt'].children.some(x=>x.href==='https://github.com/Svyable/AgriLib/actions/runs/'+batch.ciRun));
+    assert.equal(pinned.filter(x=>x.receiptId===batch.receiptId).length,batch.matchedCount);
+  }
+  for (const e of pinned) {
+    const item = nodes['catalog-results'].children.find(x=>x.children.some(y=>y.textContent===e.name));
+    assert.ok(item.children.some(x=>x.href==='https://github.com/Svyable/AgriLib/actions/runs/'+e.ciRun));
+    assert.equal(item.children.at(-1).href,'https://github.com/Svyable/AgriLib/blob/'+e.sourceCommit+'/'+e.file+'#L'+e.line);
+  }
   const n = data.entries.length;
   assert.equal(nodes['catalog-count'].textContent, n + ' of ' + n + ' declarations');
   if (n) {
