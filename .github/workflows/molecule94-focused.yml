@@ -26,7 +26,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.sha }}"
           test "$(git -C .mel rev-parse HEAD)" = be6aed147eeeaeef264c4805275f0115e3586110
           test "$(git hash-object Bridges/FreightOnly.lean)" = c7adb241b76c7f85f91a19dd0000d66e4075203a
-          test "$(git hash-object Bridges/FreightOnlyExample.lean)" = d9d23c084065ecb61c710d35776daf127b713637
+          test "$(git hash-object Bridges/FreightOnlyExample.lean)" = f9a80c8342e25e9df596e7c50e2f05a518d99245
           test "$(git hash-object Bridges/SharingCuts.lean)" = 348a8d05b042a1674a57aacb8a24c2fffafaa1e0
           test "$(git hash-object Bridges/ConnectionValue.lean)" = 97d40df48ca17befec15aef9d240bf9852718009
           test "$(git hash-object Bridges/SharingExample.lean)" = f40b4b5b7728eb28b0fbed562377b69dd7bf2fd4
