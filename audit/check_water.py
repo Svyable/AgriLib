@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-MODULES = ("WaterSupply", "WaterTariff", "WaterDistribution", "Reservoir")
+MODULES = ("WaterSupply", "WaterTariff", "WaterDistribution", "Reservoir", "WaterPlan")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -25,7 +25,7 @@ def verify():
             path = Path(root) / f"{name}.lean"
             imports.append(f"import {module}")
             run("lake", "env", "lean", "-DwarningAsError=true", str(path))
-            run("lake", "env", "leanchecker", "--fresh", "-v", module)
+            run("lake", "env", "leanchecker", "-v", module)
             scope = []
             before = len(names)
             for line in path.read_text().splitlines():
@@ -36,6 +36,12 @@ def verify():
                 elif match := re.match(r"^theorem ([\w']+)", line):
                     names.append(".".join(scope + [match[1]]))
             assert not scope and len(names) > before, path
+    # Replay all modules and dependencies from an empty kernel once. Do not
+    # recheck the very same Mathlib closure separately for every leaf.
+    group = Path("AgriLibTest/Irrigation.lean")
+    assert group.read_text().splitlines()[3:] == ["public " + m for m in imports]
+    run("lake", "env", "lean", "-DwarningAsError=true", str(group))
+    run("lake", "env", "leanchecker", "--fresh", "-v", "AgriLibTest.Irrigation")
     assert len(names) == len(set(names))
     with tempfile.TemporaryDirectory() as tmp:
         audit = Path(tmp) / "WaterAudit.lean"
@@ -47,7 +53,7 @@ def verify():
                 continue
             match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
             assert match and {x.strip() for x in match[1].split(",")} <= ALLOWED, name
-    print(f"Irrigation verified: {len(imports)} fresh replays, {len(names)} axiom checks", flush=True)
+    print(f"Irrigation verified: {len(imports)} module replays + fresh closure, {len(names)} axiom checks", flush=True)
 
 
 if __name__ == "__main__":
