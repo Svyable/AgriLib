@@ -64,7 +64,7 @@ private theorem settle_restart (u : Rule) (q x : State → ℝ) (τ : ℝ) :
   · intro hy
     exact (settle_allows x y).mp (restart_allows u τ _ _ y hy)
   · intro hy
-    rw [hy, ← ez]
+    rw [hy.trans ez.symm]
     exact hz
 
 theorem contract_restart (p : State → ℝ) (K τ a : ℝ) (hk : 1 ≤ K)
