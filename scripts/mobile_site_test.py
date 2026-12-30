@@ -12,7 +12,7 @@ import shutil
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'tasks/', 'report-budget.html']
+PAGES = ['', 'tasks/', 'report-budget.html', 'reservoir.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -21,6 +21,31 @@ def check_page(page, url, path, width):
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "reservoir.html":
+        expect(page.locator("#need")).to_have_text("5")
+        expect(page.locator("#tank")).to_have_text("12")
+        expect(page.locator("#result")).to_contain_text("date 4")
+        page.locator("#fit").click()
+        expect(page.locator("#verdict")).to_contain_text("Feasible")
+        page.locator("#budget").fill("2")
+        expect(page.locator("#tank")).to_have_text("15")
+        page.locator("#mode").select_option("opening")
+        expect(page.locator("#scenario")).to_contain_text("Dates 1–4 · stress on 3, 4")
+        page.locator("#calendar").fill("0,9,2\n0,6,1\n0,5,1")
+        expect(page.locator("#need")).to_have_text("11")
+        page.locator("#calendar").fill("1,2,-1")
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#save")).to_be_disabled()
+        page.locator("#reset").click()
+        with page.expect_download() as saved:
+            page.locator("#save").click()
+        import json
+        report = json.loads(saved.value.path().read_text())
+        assert report["unit"] == "litres" and report["tank"]["total"] == 12000
+        assert report["path"][-1]["short"] == 1000 and not report["feasible"]
+        assert not errors, errors
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        return
     if path == "report-budget.html":
         expect(page.locator("#reserve")).to_have_text("1")
         expect(page.locator("#net")).to_have_text("3.2")
