@@ -81,3 +81,6 @@ for (let i=0;i<4000;i++) {
 const stressTest=sizeSeason(Array.from({length:366},()=>({normal:0,stress:1e9,cost:1})),500);
 assert(stressTest.tank.total===366e9 && stressTest.opening.shocks.length===366);
 console.log("Passed",checks,"calendar-budget pairs across",histories,"admissible histories.");
+
+// Independent station and distribution checks accompanying the reservoir test.
+require("./test_water_plan.js");

@@ -71,7 +71,13 @@ for manifest in sorted((ROOT / "docs/proof-receipts.d").glob("*.json")):
     assert overlay["regressionTheoremCount"] == sum(e["role"] == "regression-theorem" for e in proof_entries)
     assert overlay["auditCount"] == overlay["sourceTheoremCount"] + overlay["regressionTheoremCount"]
     assert overlay["namedAuditCount"] == overlay["auditCount"] + overlay["namedDefinitionCount"] + overlay["nativeDonorAuditCount"]
-    assert overlay["independentFreshReplays"] == 2
+    generated = overlay.get("auditMode") == "irrigation-closure-v1"
+    if generated:
+        assert overlay["auditFile"] == "audit/check_water.py"
+        assert overlay["independentFreshReplays"] == 1
+        assert overlay["namedAuditCount"] == overlay["auditCount"]
+    else:
+        assert overlay["independentFreshReplays"] == 2
 
     def overlay_file(path):
         assert not Path(path).is_absolute() and ".." not in Path(path).parts, path
@@ -88,14 +94,41 @@ for manifest in sorted((ROOT / "docs/proof-receipts.d").glob("*.json")):
         assert file.startswith(("AgriLib/", "AgriLibTest/")) and file.endswith(".lean")
         data = overlay_file(file)
         text = data.decode()
-        ns = re.search(r"^namespace (\S+)", text, re.M).group(1)
         role = "regression-theorem" if file.startswith("AgriLibTest/") else "source-theorem"
-        for m in re.finditer(r"^theorem ([\w']+)\b", text, re.M):
-            expected_overlay[ns + "." + m.group(1)] = (file, text[:m.start()].count("\n") + 1, pins[file], role)
+        # Reservoir has nested namespaces. Keep the fully qualified name.
+        scope = []
+        for number, line in enumerate(text.splitlines(), 1):
+            if line.startswith("namespace "):
+                scope.append(line.split()[1])
+            elif line.startswith("end ") and scope and line.split()[1] == scope[-1]:
+                scope.pop()
+            elif match := re.match(r"^theorem ([\w']+)", line):
+                full = ".".join(scope + [match[1]])
+                assert full not in expected_overlay, full
+                expected_overlay[full] = (file, number, pins[file], role)
     assert {e["name"]: (e["file"], e["line"], e["sourceSHA256"], e["role"]) for e in proof_entries} == expected_overlay
     assert all(e["kind"] == "theorem" and e["summary"] and e["family"]
                and set(e["axioms"]) <= {"propext", "Classical.choice", "Quot.sound"} for e in proof_entries)
-    audited = re.findall(r"^#print axioms (\S+)", overlay_file(overlay["auditFile"]).decode(), re.M)
+    audit = overlay_file(overlay["auditFile"]).decode()
+    if generated:
+        # Reconstruct the generated audit without executing historical project code.
+        import ast
+        declared = ast.literal_eval(re.search(r"^MODULES = (.+)$", audit, re.M).group(1))
+        modules = [f"{r}.{m}" for m in declared for r in ("AgriLib", "AgriLibTest")]
+        files = [m.replace(".", "/") + ".lean" for m in modules]
+        assert set(files) == {e["file"] for e in proof_entries}
+        assert {"AgriLib/WaterIrrigation.lean", "AgriLibTest/Irrigation.lean"} <= set(pins)
+        root_imports = overlay_file("AgriLibTest/Irrigation.lean").decode().splitlines()[3:]
+        assert root_imports == ["public import " + m for m in modules]
+        assert overlay["independentModuleReplays"] == len(modules)
+        assert 'run("lake", "env", "leanchecker", "-v", module)' in audit
+        assert 'run("lake", "env", "leanchecker", "--fresh", "-v", "AgriLibTest.Irrigation")' in audit
+        ordered = [n for file in files for n, data in expected_overlay.items() if data[0] == file]
+        commands = ["import " + m for m in modules] + ["#print axioms " + n for n in ordered]
+        audit = "\n".join(commands) + "\n"
+        assert hashlib.sha256(audit.encode()).hexdigest() == overlay["generatedAuditSHA256"]
+        assert [e["name"] for e in proof_entries] == ordered
+    audited = re.findall(r"^#print axioms (\S+)", audit, re.M)
     assert len(audited) == len(set(audited)) == overlay["namedAuditCount"] and names <= set(audited)
     for link in overlay.get("relatedSeedTasks", []):
         assert task_map[link["id"]]["declaration"] == link["declaration"]
