@@ -1,6 +1,9 @@
 -- SPDX-License-Identifier: 0BSD
 module
 
+public import AgriLibTest.WaterSupply
+public import AgriLibTest.WaterTariff
+public import AgriLibTest.WaterDistribution
 public import AgriLibTest.Nutrition
 public import AgriLibTest.TailDuality
 public import AgriLibTest.RobustTail

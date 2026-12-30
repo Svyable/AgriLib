@@ -8,6 +8,7 @@ on:
       - 'AgriLib/**'
       - 'AgriLibTest.lean'
       - 'AgriLibTest/**'
+      - 'audit/check_water.py'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
@@ -18,6 +19,7 @@ on:
       - 'AgriLib/**'
       - 'AgriLibTest.lean'
       - 'AgriLibTest/**'
+      - 'audit/check_water.py'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'lake-manifest.json'
@@ -54,6 +56,7 @@ jobs:
           mapfile -t modules < <(find AgriLib AgriLibTest -name '*.lean' |
             sed 's/\.lean$//; s|/|.|g' | sort)
           lake build AgriLib AgriLibTest "${modules[@]}"
+          python3 audit/check_water.py
           # A056 depends on the tail lemmas beyond the seed definition audit.
           for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice AgriLib.BayesPrice AgriLib.OddsPrice AgriLib.OddsExample AgriLib.Endpoint; do
             lake env lean -DwarningAsError=true "${module//.//}.lean"

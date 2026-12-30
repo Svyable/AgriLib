@@ -9,6 +9,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
 import shutil
+import subprocess
 import sys
 from playwright.sync_api import sync_playwright, expect
 
@@ -110,6 +111,9 @@ def check_page(page, url, path, width):
 
 def main():
     root = Path(sys.argv[1] if len(sys.argv) > 1 else "docs").resolve()
+    # Run the test that ships with this checkout. Older PR heads predate the tool.
+    subprocess.run(["node", str(Path(__file__).resolve().parents[1] / "docs/test_reservoir.js"),
+                    str(root / "reservoir.html")], check=True)
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as playwright:
