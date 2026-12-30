@@ -4,6 +4,12 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 
 [Project website](https://svyable.github.io/AgriLib/) · [Build status](https://github.com/Svyable/AgriLib/actions/workflows/lean.yml) · [LibLicense](LIBLICENSE.md)
 
+## [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html)
+
+Plan a season with a limited number or total cost of dry dates. [The offline calculator](docs/reservoir.html) separates minimum starting stock from minimum storage capacity. It returns the dates behind both limits, simulates daily spill and shortages, and exports a JSON record in integer litres. The [Lean model](https://github.com/Svyable/AgriLib/pull/42) treats water as divisible and permits free spill after each date's flows. Use hypothetical or locally validated inputs.
+
+Run `node docs/test_reservoir.js` to compare the browser calculation with direct enumeration of affordable weather histories. These are independent numerical tests of the implementation.
+
 ## First verified module: finite nutrition and usable supply
 
 For a finite collection of foods with nonnegative nutrient yields, let `A` denote the nutrient matrix, `r` the minimum requirements, `u` usable stocks, and `x` a divisible basket. The constraints are

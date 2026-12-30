@@ -1,0 +1,339 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: 0BSD. Original text and example data are CC0-1.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103d37">
+<title>Reservoir Desk · AgriLib</title>
+<style>
+:root{--ink:#103d37;--muted:#4b655f;--paper:#f6f6f0;--teal:#006d6a;--rule:#d3ddd4;--gold:#ac501b;--soft:#def0e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1120px,92%);margin:auto}
+nav,header,.line,.actions,.flex,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{padding:15px 0;border-bottom:1px solid var(--rule)}
+nav a,footer a{display:inline-flex;align-items:center;min-height:44px}
+a{color:var(--teal);text-underline-offset:4px}
+.brand{font-weight:800;letter-spacing:-.03em;text-decoration:none;color:var(--ink);font-size:21px}
+.brand svg{margin-right:9px}
+header{padding:38px 0 26px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(37px,6vw,67px)/1.12 Georgia,serif;letter-spacing:-.05em}
+h2{font:normal 27px/1.22 Georgia,serif;letter-spacing:-.025em}
+h3,label,summary{font-weight:650;font-size:15px}
+small,.hint,footer{font-size:14px;color:var(--muted)}
+p{max-width:70ch}
+.lead{margin-top:12px;max-width:58ch;color:var(--muted);font-size:17px}
+.kicker{font-size:11px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.grid{display:grid;grid-template-columns:minmax(285px, .85fr) minmax(0,1.65fr);gap:20px;align-items:start}
+section,aside,.card{background:white;border:1px solid var(--rule);border-radius:18px;padding:clamp(16px,2.25vw,27px);min-width:0}
+section+section,.spaced{margin-top:18px}
+label{display:block;margin:14px 0 5px}
+input,textarea,select,button{max-width:100%;min-height:44px;color:var(--ink);border:1px solid #91aaa2;background:#fff;border-radius:9px;font:inherit;padding:9px 11px}
+input,textarea,select{width:100%}
+textarea{resize:vertical;font:16px/1.7 ui-monospace,monospace;background:#fcfdfb}
+textarea::selection{background:#bfe2da}
+button{font-weight:650;cursor:pointer;font-size:14px}
+button:hover{background:var(--soft)}
+:focus-visible{outline:3px solid #bd631f;outline-offset:3px}
+.actions{justify-content:start;margin-top:18px}
+button.main{background:var(--ink);color:white;border-color:var(--ink)}
+button.main:hover{background:var(--teal)}
+.pair,.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>*{min-width:0}
+.results{min-width:0}
+.metrics{background:var(--ink);border-radius:18px;padding:25px;color:white;gap:22px}
+.metrics .kicker{color:#b7e5cb}
+.metrics b{font-size:clamp(28px,4.6vw,51px);display:block;line-height:1.13;letter-spacing:-.05em;overflow-wrap:anywhere}
+.metrics b:after{content:" m³";font-size:18px;letter-spacing:0;color:#cbe8dd}
+.metrics p{font-size:14px;margin-top:10px;color:#e6f0e9;overflow-wrap:anywhere}
+.banner{margin-top:15px;border-radius:12px;background:var(--soft);padding:14px 18px;font-weight:600;overflow-wrap:anywhere}
+.warn{background:#f9e8d7;color:#863b11}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:14px 0 0}
+.legend span:before{content:"";display:inline-block;width:21px;height:4px;background:var(--teal);vertical-align:middle;margin-right:6px}
+.legend span+span:before{background:var(--gold)}
+#plot{display:block;width:100%;margin:4px 0}
+.stats{padding:11px 0;border-top:1px solid var(--rule);font-size:14px}
+.scroll{overflow:auto;max-height:360px;margin:14px 0}
+table{width:100%;text-align:right;white-space:nowrap;font-size:14px;border-collapse:collapse}
+th,td{padding:9px 7px;border-bottom:1px solid var(--rule)}
+th{position:sticky;top:0;background:#f0f4ef;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+tr.dry{background:#fff5e6}
+details{margin-top:16px}
+summary{cursor:pointer;padding:10px 0}
+details p,.copy p{margin:10px 0;color:var(--muted)}
+footer{border-top:1px solid var(--rule);margin:32px 0;padding-top:15px}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid{grid-template-columns:1fr}header{padding:24px 0}.metrics{padding:20px}.metrics b{font-size:36px}}
+@media(max-width:470px){.metrics{grid-template-columns:1fr;gap:16px}.metrics p{margin-top:5px}.metrics .kicker{margin-bottom:4px}.pair{gap:7px}.grid{gap:14px}h2{font-size:24px}.line{gap:6px}input{padding:8px}}
+@media print{.grid{display:block}.actions,nav,select{display:none}.scroll{max-height:none;overflow:visible}.metrics{background:white;border:1px solid}.metrics *,.metrics b:after{color:black!important}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a href="./" class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#103d37"/><path d="M5 13Q16 3 27 13M5 19Q16 9 27 19M5 25Q16 15 27 25" fill="none" stroke="#c0e4bf" stroke-width="2.5"/></svg>AgriLib</a><a href="#model">Model &amp; proofs ↓</a></nav>
+<header>
+<div><div class="kicker">Water &amp; irrigation &nbsp; / &nbsp; A028</div>
+<h1>Reservoir Desk</h1>
+<p class="lead">How much water must you start with, and how big must the tank be? Find the dates that set each limit.</p></div>
+</header>
+<noscript>Enable JavaScript to calculate the two thresholds. The model notes below describe the method.</noscript>
+<main class="grid">
+<aside>
+<h2>Season inputs</h2>
+<label for="preset">Illustrative calendar</label>
+<select id="preset"><option>Refill before drought</option><option>Two small shocks or one large</option><option>Free shock at zero budget</option><option>Custom calendar</option></select>
+<label for="calendar">Normal m³, stressed m³, cost</label>
+<textarea id="calendar" rows="5" spellcheck="false" aria-describedby="help">2, 5, 1
+-12, -12, 1
+3, 8, 1
+4, 7, 1</textarea>
+<p class="hint" id="help">One date per line. Positive values draw water. Negative values refill the tank. Enter up to 366 dates, with up to three decimals per volume.</p>
+<label for="budget">Stress budget</label>
+<input id="budget" value="1" inputmode="numeric" autocomplete="off">
+<p class="hint">Normal dates cost zero. The sum of the costs of stressed dates cannot exceed this budget (0–500). Use whole numbers.</p>
+<div class="pair">
+<div><label for="opening">Opening m³</label><input id="opening" value="5" inputmode="decimal"></div>
+<div><label for="capacity">Tank m³</label><input id="capacity" value="11" inputmode="decimal"></div>
+</div>
+<div class="actions"><button class="main" id="fit">Use both minima</button><button id="reset">Reset</button></div>
+<div class="actions"><button id="save">Save analysis ↓</button></div>
+<p class="hint" style="margin-top:10px">Calculations stay on this device. Save the inputs, thresholds and selected path as JSON.</p>
+</aside>
+<div class="results">
+<div id="error" role="alert" class="banner warn" hidden></div>
+<div id="out">
+<div class="metrics">
+<div><div class="kicker">Minimum opening</div><b id="need"></b><p id="front"></p></div>
+<div><div class="kicker">Minimum tank</div><b id="tank"></b><p id="window"></p></div>
+</div>
+<div class="banner" role="status" id="verdict"></div>
+<section>
+<h2>Cost of a wider stress budget</h2>
+<p class="hint">Each point allows all cheaper weather patterns too.</p>
+<div class="legend"><span>Tank (m³)</span><span>Opening (m³)</span></div>
+<svg id="plot" role="img" aria-label="Water requirements by stress budget. Exact values in the table below."></svg>
+<div id="marginal" class="stats"></div>
+<details><summary>All budget thresholds</summary><div class="scroll" tabindex="0"><table><thead><tr><th>Budget</th><th>Opening m³</th><th>Tank m³</th></tr></thead><tbody id="curve"></tbody></table></div></details>
+</section>
+<section>
+<h2>Replay the critical dates</h2>
+<label for="mode">Weather path</label><select id="mode"><option value="tank">Tank constraint</option><option value="opening">Opening constraint</option></select>
+<p id="scenario" class="hint spaced"></p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Date</th><th>Start</th><th>Draw</th><th>Spill</th><th>End</th><th>Short</th></tr></thead><tbody id="trace"></tbody></table></div>
+<p class="hint" id="result"></p>
+</section>
+</div>
+</div>
+</main>
+<section class="spaced copy" id="model">
+<div class="kicker">Model &amp; proofs</div><h2>Why two numbers?</h2>
+<p>A refill can cover a later draw only if there is room to store it. Opening water must cover the largest cumulative draw from the beginning. The tank must cover the largest draw over <em>any consecutive stretch</em>. Dry weather can wait until that stretch without spending any budget.</p>
+<p>For the default calendar, a dry first date needs 5 m³ immediately. A different path saves its one shock for date 3. Dates 3 and 4 then draw 8 + 4 = 12 m³. Even a full 11 m³ tank runs short. Switch to the minimum sizes and replay both paths.</p>
+<p>Within each date, flows net before unlimited spill. The model keeps as much water as possible and never borrows. Inputs are assumed known in advance except for which weather outcomes occur. Losses must already be included in the draws. The examples are hypothetical.</p>
+<p><a href="https://github.com/Svyable/AgriLib/pull/42">Lean model and regressions</a> · <a href="https://github.com/Svyable/AgriLib/pull/41">Pump, tariffs and farm allocation</a> · <a href="https://github.com/Svyable/AgriLib/actions/workflows/lean.yml">Verification runs</a></p>
+<p>The browser uses integer litres and a backward calculation over dates and budgets. Its implementation is tested separately from the Lean mathematics. Real reservoirs may also face routing delays, spill limits, forecast errors and regulatory constraints.</p>
+</section>
+<footer><span>AgriLib · Illustrative water accounting</span><a href="./">Back to the library ↑</a></footer>
+</div>
+<script id="engine">
+// SPDX-License-Identifier: 0BSD
+// All water arithmetic is in integer litres. 366 * 10^9 is below 2^53.
+function cubic(text, label, signed = false, limit = 1000000) {
+  const s = String(text).trim();
+  if (!/^[+-]?\d+(?:\.\d{1,3})?$/.test(s))
+    throw Error(label + " needs a number with at most three decimal places.");
+  const [whole, part = ""] = s.replace(/^[+-]/, "").split(".");
+  const value = (Number(whole) * 1000 + Number(part.padEnd(3, "0"))) * (s[0] === "-" ? -1 : 1);
+  if (Math.abs(value) > limit*1000 || (!signed && value < 0))
+    throw Error(label + " must be between " + (signed ? "−1,000,000" : "0") + " and " + limit + " m³.");
+  return value;
+}
+function integer(s, label, limit) {
+  if (!/^\d+$/.test(String(s).trim()) || Number(s) > limit)
+    throw Error(label + " needs a whole number from 0 to " + limit + ".");
+  return Number(s);
+}
+function parseRows(raw) {
+  const lines = raw.trim().split(/\r?\n/);
+  if (!raw.trim() || lines.length > 366) throw Error("Provide 1 to 366 dates.");
+  return lines.map((line, i) => {
+    const label = "Date " + (i + 1);
+    const a = line.trim().split(/\s*,\s*|\s+/);
+    if (a.length !== 3) throw Error(label + " needs normal draw, stressed draw and cost.");
+    return {normal:cubic(a[0], label, true), stress:cubic(a[1], label, true),
+      cost:integer(a[2], label + " cost", 1000000)};
+  });
+}
+
+// Backward induction. Each row uses only the next row. Keep the table so a
+// witness can be reconstructed without copying histories into every cell.
+function sizeSeason(rows, budget) {
+  const n = rows.length;
+  const R = Array.from({length:n+1}, () => new Float64Array(budget+1));
+  const T = new Float64Array(budget+1);
+  const start = new Int32Array(budget+1);
+  for (let i=n-1; i>=0; i--) {
+    const d=rows[i], next=R[i+1];
+    for (let b=0; b<=budget; b++) {
+      const regular = d.normal + next[b];
+      const dry = d.cost <= b ? d.stress + next[b-d.cost] : -Infinity;
+      R[i][b] = Math.max(0, regular, dry);
+      if (R[i][b] >= T[b]) { T[b]=R[i][b]; start[b]=i; }
+    }
+  }
+  function trace(i) {
+    const first=i, shocks=[];
+    let b=budget, total=0;
+    while (i<n && R[i][b]>0) {
+      const d=rows[i];
+      if (R[i][b] === d.normal + R[i+1][b]) total+=d.normal;
+      else { shocks.push(i+1); total+=d.stress; b-=d.cost; }
+      i++;
+    }
+    return {first:first+1, last:i, total, spent:budget-b, shocks};
+  }
+  return {opening:trace(0), tank:trace(start[budget]),
+    curve:Array.from(T, (capacity,b) => ({budget:b, opening:R[0][b], capacity}))};
+}
+
+// Take normal draws outside the attaining interval. Keep all available water
+// up to capacity and stop at the first physical shortage.
+function replay(rows, event, opening, tank) {
+  if (opening>tank) throw Error("The starting water exceeds the tank.");
+  const stress = new Set(event.shocks);
+  const path=[];
+  let stock=opening;
+  for (let i=0;i<rows.length;i++) {
+    const dry=stress.has(i+1), draw=dry ? rows[i].stress : rows[i].normal;
+    const balance=stock-draw;
+    const spill=Math.max(0,balance-tank), short=Math.max(0,-balance);
+    path.push({day:i+1,dry,draw,stock,spill,short,carry:Math.min(tank,Math.max(0,balance))});
+    if (short) break;
+    stock=balance-spill;
+  }
+  return path;
+}
+</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const set=(id,t)=>el(id).textContent=t;
+const m3=x=>String(x/1000);
+const sizes=[
+  [el("calendar").value,1,5,11],
+  ["0, 9, 2\n0, 6, 1\n0, 5, 1",2,9,11],
+  ["-1, 3, 0",0,0,3]
+];
+let analysis;
+function witness(w) {
+  if (w.first>w.last) return "No positive net draw required";
+  const span=w.first===w.last ? "Date "+w.first : "Dates "+w.first+"–"+w.last;
+  return span+" · "+(w.shocks.length ? "stress on "+w.shocks.join(", ") : "normal weather")+" · cost "+w.spent;
+}
+function plot(curve,b) {
+  const svg=el("plot");
+  const W=Math.max(225,Math.floor(svg.getBoundingClientRect().width));
+  const H=214, max=Math.max(1000,curve.at(-1).capacity);
+  const left=Math.min(100,9+7.5*Math.max(m3(max).length,m3(Math.round(max/2)).length));
+  const x=i=>left+i*(W-left-20)/(curve.length-1), y=v=>H-36-v*(H-61)/max;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  let data="";
+  for(const t of [...new Set([0,Math.round(max/2),max])]){
+    data+='<path d="M'+left+" "+y(t)+"H"+(W-12)+'" stroke="#d3ddd4"/>'+
+      '<text x="'+(left-7)+'" y="'+(y(t)+4)+'" text-anchor="end">'+m3(t)+'</text>';
+  }
+  const end=curve.length-1;
+  const count=Math.min(end,Math.max(2,Math.floor((W-left)/60)));
+  for(let j=0;j<=count;j++) {
+    const i=Math.round(j*end/count);
+    data+='<text x="'+x(i)+'" y="'+(H-14)+'" text-anchor="middle">'+i+'</text>';
+  }
+  data+='<path d="M'+x(b)+' 15V'+(H-36)+'" stroke="#839b94" stroke-dasharray="3 4"/>';
+  for(const [key,color] of [["capacity","#006d6a"],["opening","#ac501b"]]){
+    data+='<polyline fill="none" stroke="'+color+'" stroke-width="2.6" points="'+
+      curve.map((v,i)=>x(i)+","+y(v[key])).join(" ")+'"/>';
+    if(end<=25) for(const v of curve){
+      data+='<circle cx="'+x(v.budget)+'" cy="'+y(v[key])+'" r="3" fill="'+color+'"/>';
+    }
+    data+='<circle cx="'+x(b)+'" cy="'+y(curve[b][key])+'" r="'+(key==="opening"?4:7)+'" fill="'+color+'" stroke="white"/>';
+  }
+  svg.innerHTML='<g fill="#48655d" font-family="system-ui" font-size="12">'+data+'</g>';
+}
+function render(fit=false) {
+  try {
+    const rows=parseRows(el("calendar").value);
+    const budget=integer(el("budget").value,"Stress budget",500);
+    const {opening,tank}=sizeSeason(rows,budget);
+    const {curve}=sizeSeason(rows,Math.min(500,Math.max(4,budget+1)));
+    if (fit) {
+      el("opening").value=m3(opening.total);
+      el("capacity").value=m3(tank.total);
+    }
+    const s=cubic(el("opening").value,"Opening",false,366000000);
+    const C=cubic(el("capacity").value,"Tank",false,366000000);
+    el("error").hidden=true; el("out").hidden=false;
+    set("need",m3(opening.total)); set("tank",m3(tank.total));
+    set("front",witness(opening)); set("window",witness(tank));
+    const problems=[];
+    if (s>C) problems.push("Opening stock exceeds capacity by "+m3(s-C)+" m³.");
+    if (C<tank.total) problems.push("The tank is "+m3(tank.total-C)+" m³ too small. More starting water alone cannot fix this.");
+    if (s<opening.total) problems.push("Opening water is "+m3(opening.total-s)+" m³ short.");
+    set("verdict",problems.join(" ") || "Feasible for every permitted weather path under this model.");
+    el("verdict").classList.toggle("warn",!!problems.length);
+    plot(curve,budget);
+    const next=curve[budget+1];
+    set("marginal",next ? "At budget "+(budget+1)+", the tank needs "+m3(next.capacity-tank.total)+
+      " m³ more and opening stock needs "+m3(next.opening-opening.total)+" m³ more." :
+      "This is the largest stress budget supported here.");
+    el("curve").innerHTML=curve.map(v=>'<tr'+(v.budget===budget?' class="dry"':'')+'><td>'+
+      v.budget+'</td><td>'+m3(v.opening)+'</td><td>'+m3(v.capacity)+'</td></tr>').join("");
+    const event=el("mode").value==="tank"?tank:opening;
+    const path=s>C?[]:replay(rows,event,s,C);
+    set("scenario",witness(event)+". Other dates use normal draws. All volumes in m³.");
+    el("trace").innerHTML=path.map(d=>'<tr'+(d.dry?' class="dry"':'')+'><td>'+
+      d.day+(d.dry?" · stress":"")+'</td>'+[d.stock,d.draw,d.spill,d.carry,d.short]
+      .map(v=>'<td>'+m3(v)+'</td>').join("")+'</tr>').join("");
+    const last=path.at(-1);
+    set("result",!last ? "Correct the initial overfill to simulate." :
+      last.short ? "First failure on date "+last.day+". Unmet draw is "+m3(last.short)+" m³." :
+      "All dates served on this path. The guarantee above includes every permitted path.");
+    analysis={unit:"litres",rows,budget,initial:s,capacity:C,feasible:!problems.length,
+      opening,tank,curve,selected:el("mode").value,path};
+    el("save").disabled=false;
+  } catch (err) {
+    analysis=null; el("out").hidden=true; el("save").disabled=true;
+    el("error").hidden=false; set("error",err.message);
+    if (err.name!=="Error") throw err;
+  }
+}
+function preset(i) {
+  if(i===3) return;
+  el("preset").selectedIndex=i;
+  ["calendar","budget","opening","capacity"].forEach((k,j)=>el(k).value=sizes[i][j]);
+  el("mode").value="tank";
+  render();
+}
+el("reset").onclick=()=>preset(0);
+el("preset").onchange=e=>preset(e.target.selectedIndex);
+el("fit").onclick=()=>render(true);
+el("save").onclick=()=>{
+  if (!analysis) return;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(analysis,null,2)],{type:"application/json"}));
+  a.download="agrilib-reservoir.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+};
+for(const id of ["budget","calendar","capacity","opening","mode"]){
+  el(id).addEventListener("input",()=>{
+    if (id==="calendar") el("preset").selectedIndex=3;
+    render();
+  });
+}
+window.addEventListener("resize",()=>{if(analysis)plot(analysis.curve,analysis.budget);});
+render();
+</script>
+</body>
+</html>
