@@ -85,7 +85,7 @@ theorem allocationDeficit_attains_iff :
 
 theorem uniformityCoefficient_le_one (hn : 0 < ∑ i, n i) :
     uniformityCoefficient x n ≤ 1 :=
-  sub_le_self _ (div_nonneg (Finset.sum_nonneg fun i _ => abs_nonneg _) hn.le)
+  sub_le_self _ (div_nonneg (Finset.sum_nonneg fun i _ => abs_nonneg (x i - n i)) hn.le)
 
 theorem uniformityCoefficient_eq_one_iff (hn : 0 < ∑ i, n i) :
     uniformityCoefficient x n = 1 ↔ ∀ i, x i = n i := by
