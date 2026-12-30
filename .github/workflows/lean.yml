@@ -55,7 +55,7 @@ jobs:
             sed 's/\.lean$//; s|/|.|g' | sort)
           lake build AgriLib AgriLibTest "${modules[@]}"
           # A056 depends on the tail lemmas beyond the seed definition audit.
-          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice AgriLib.BayesPrice AgriLib.OddsPrice AgriLib.OddsExample AgriLib.Endpoint; do
+          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice AgriLib.BayesPrice AgriLib.OddsPrice AgriLib.OddsExample AgriLib.Endpoint AgriLib.Calibration; do
             lake env lean -DwarningAsError=true "${module//.//}.lean"
             lake env leanchecker -v "$module"
           done
@@ -66,6 +66,7 @@ jobs:
           lake env lean -DwarningAsError=true audit/BayesPrice.lean | tee -a "$RUNNER_TEMP/robust.log"
           lake env lean -DwarningAsError=true audit/OddsPrice.lean | tee -a "$RUNNER_TEMP/robust.log"
           lake env lean -DwarningAsError=true audit/PathBudget.lean | tee -a "$RUNNER_TEMP/robust.log"
+          lake env lean -DwarningAsError=true audit/Calibration.lean | tee -a "$RUNNER_TEMP/robust.log"
           python3 - "$RUNNER_TEMP/robust.log" <<'PY'
           import pathlib, re, sys
           log = pathlib.Path(sys.argv[1]).read_text()
@@ -76,7 +77,8 @@ jobs:
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/BayesPrice.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/OddsPrice.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/PathBudget.lean").read_text(), re.M)
-          assert len(set(names)) == 96
+          names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/Calibration.lean").read_text(), re.M)
+          assert len(set(names)) == 113
           for name in names:
               match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
               if match:
