@@ -1,0 +1,91 @@
+name: Molecule 94 freight-only focused gate
+on:
+  push:
+    branches: [audit/molecule94-freight-only-held]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/matheconlib
+          ref: be6aed147eeeaeef264c4805275f0115e3586110
+          path: .mel
+          persist-credentials: false
+      - name: Pinned native dependencies only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          test "$(git -C .mel rev-parse HEAD)" = be6aed147eeeaeef264c4805275f0115e3586110
+          test "$(git hash-object Bridges/FreightOnly.lean)" = c7adb241b76c7f85f91a19dd0000d66e4075203a
+          test "$(git hash-object Bridges/FreightOnlyExample.lean)" = d9d23c084065ecb61c710d35776daf127b713637
+          test "$(git hash-object Bridges/SharingCuts.lean)" = 348a8d05b042a1674a57aacb8a24c2fffafaa1e0
+          test "$(git hash-object Bridges/ConnectionValue.lean)" = 97d40df48ca17befec15aef9d240bf9852718009
+          test "$(git hash-object Bridges/SharingExample.lean)" = f40b4b5b7728eb28b0fbed562377b69dd7bf2fd4
+          test "$(git hash-object .mel/MathEconLibExamples/Choice/AidEntry.lean)" = ccabebc2a645c666a07982b05e8808a5c2885f17
+          test "$(git hash-object lake-manifest.json)" = 611a11bf2d769e8a1bf31635251d7ef91668d86e
+          test "$(git hash-object lean-toolchain)" = 00f848359b1cdaf7c12cd6b7acc5b4364752e154
+          test "$(git hash-object lakefile.toml)" = e269cbe98618c8772ca52332e7bcb3d43ff6db29
+          curl -fL --retry 2 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' AgriLib/{ControlledRemoval,GrainReserve,SeasonsStorage,Sharing,Logistics}.lean AgriLibTest/Sharing.lean Bridges/{SharingCuts,ConnectionValue,SharingExample,FreightOnly,FreightOnlyExample}.lean .mel/MathEconLibExamples/Choice/AidEntry.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Strict target and pinned donor build
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake --wfail build AgriLibTest.Sharing
+          mkdir -p "$RUNNER_TEMP/m94/MathEconLibExamples/Choice"
+          echo "M94_OUT=$RUNNER_TEMP/m94" >> "$GITHUB_ENV"
+          lake env bash -euo pipefail <<'SH'
+          out="$RUNNER_TEMP/m94"
+          export LEAN_PATH="$out:$LEAN_PATH"
+          lean -R .mel -DwarningAsError=true -DautoImplicit=false -o "$out/MathEconLibExamples/Choice/AidEntry.olean" .mel/MathEconLibExamples/Choice/AidEntry.lean
+          for unit in SharingCuts ConnectionValue SharingExample FreightOnly FreightOnlyExample; do
+            lean -R Bridges -DwarningAsError=true -DautoImplicit=false -o "$out/$unit.olean" "Bridges/$unit.lean"
+            echo "STRICT $unit EXIT 0"
+          done
+          SH
+      - name: Six named theorem audits and independent fresh replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          lake env bash -euo pipefail <<'SH'
+          export LEAN_PATH="$M94_OUT:$LEAN_PATH"
+          cat > "$M94_OUT/Audit.lean" <<'LEAN'
+          import FreightOnlyExample
+          #print axioms AgriLib.Cooperative.Sharing.freight_nonneg
+          #print axioms AgriLib.Cooperative.Sharing.minimum_freight
+          #print axioms AgriLib.Cooperative.Sharing.minimum_freight_iff_cuts
+          #print axioms AgriLibTest.Sharing.road_freight
+          #print axioms AgriLibTest.Sharing.road_minimum_freight
+          #print axioms AgriLibTest.Sharing.zero_road_money
+          LEAN
+          lean -DwarningAsError=true "$M94_OUT/Audit.lean" | tee "$M94_OUT/audit.log"
+          python3 - <<'PY'
+          import os,re,pathlib
+          root=pathlib.Path(os.environ["M94_OUT"])
+          names=re.findall(r'#print axioms (\S+)',(root/"Audit.lean").read_text())
+          log=(root/"audit.log").read_text()
+          assert len(names)==6
+          for n in names:
+              m=re.search("'"+re.escape(n)+r"' depends on axioms: \[([^\]]*)\]",log)
+              if m: assert set(map(str.strip,m[1].split(','))) <= {"propext","Classical.choice","Quot.sound"}, n
+              else: assert f"'{n}' does not depend on any axioms" in log,n
+          for file in ["Bridges/FreightOnly.lean","Bridges/FreightOnlyExample.lean"]:
+              assert not re.search(r'\b(sorry|admit|native_decide|unsafe|implemented_by)\b|^\s*(axiom|constant)\b',pathlib.Path(file).read_text(),re.M),file
+          print("6 named audits: standard only")
+          PY
+          leanchecker --fresh FreightOnly
+          leanchecker --fresh FreightOnlyExample
+          SH
