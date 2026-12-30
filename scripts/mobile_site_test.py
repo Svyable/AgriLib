@@ -30,7 +30,7 @@ def check_page(page, url, path, width):
         page.locator("#budget").fill("2")
         expect(page.locator("#tank")).to_have_text("15")
         page.locator("#mode").select_option("opening")
-        expect(page.locator("#scenario")).to_contain_text("Date 1")
+        expect(page.locator("#scenario")).to_contain_text("Dates 1–4 · stress on 3, 4")
         page.locator("#calendar").fill("0,9,2\n0,6,1\n0,5,1")
         expect(page.locator("#need")).to_have_text("11")
         page.locator("#calendar").fill("1,2,-1")
