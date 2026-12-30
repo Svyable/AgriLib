@@ -303,4 +303,35 @@ theorem factor_iff (K τ C : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : �
     rw [mul_left_comm τ C, ← mul_assoc]
     exact mul_le_mul_of_nonneg_right h pos
 
+
+/-- The exact uniform factor under a pathwise product cap M, over trees
+of arbitrary finite depth. A single observation already forces the bound. -/
+theorem budget_factor_iff (M τ C : ℝ) (hk : 1 ≤ M) (ht : 0 < τ) (hu : τ ≤ 1)
+    (hc : 1 ≤ C) :
+    (∀ (S : Type) [Fintype S] (p : S → ℝ) (T : StopTree S)
+      (u : (S → ℝ) → (S → Bool) → Bool → S → ℝ), PathBudget u T p M →
+      (∀ i, 0 ≤ p i) → (∑ i, p i) = 1 → T.PositiveLeaves →
+      ∀ x ∈ restart u τ T p, tailMean p x τ ≤ C * T.value p τ) ↔
+    M ≤ C * τ := by
+  constructor
+  · intro h
+    have one := (factor_iff M τ C 0 hk ht hu hc).mp
+    rw [Nat.zero_add, pow_one] at one
+    apply one
+    intro S inst p T u ho hp hs hd hl
+    have hb := uniform_budget u M T p hk ho hp hs 1 hd.le
+    rw [pow_one] at hb
+    exact h S p T u hb hp hs hl
+  · intro h S inst p T u ho hp hs hl x hx
+    have v := budget_price u M τ T p hk ho hp hs ht hu hl x hx
+    obtain ⟨_, _, y, hy, _, _, ey⟩ := T.attain p τ hp ht (hu.trans_eq hs.symm)
+    have pos : 0 ≤ T.value p τ := by
+      rw [← ey]
+      exact (show 0 ≤ meanReturn p y from Finset.sum_nonneg fun i _ =>
+        mul_nonneg (hp i) (leaf_bound T hl y hy i)).trans (mean_le_tail y _ ht hu hp hs)
+    apply le_of_mul_le_mul_left _ ht
+    apply v.trans
+    rw [mul_left_comm τ C, ← mul_assoc]
+    exact mul_le_mul_of_nonneg_right h pos
+
 end AgriLib.Risk.StopTree.Odds
