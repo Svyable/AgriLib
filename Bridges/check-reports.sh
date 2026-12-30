@@ -15,15 +15,17 @@ lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/ReportLotter
 lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/ExpectedLottery.olean" Bridges/ExpectedLottery.lean
 lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/CreditLottery.olean" Bridges/CreditLottery.lean
 lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/FinancedReports.olean" Bridges/FinancedReports.lean
+lean -R Bridges -DautoImplicit=false -DwarningAsError=true -o "$out/ReportLending.olean" Bridges/ReportLending.lean
 python3 - "$out" <<'PY'
 import re,sys,pathlib
 out=pathlib.Path(sys.argv[1])
-audit=['import AgriLibTest.ReportBudget','import ReportLottery','import AgriLibTest.ReportGap','import FinancedReports','import AgriLibTest.CreditLine']
+audit=['import AgriLibTest.ReportBudget','import ReportLottery','import AgriLibTest.ReportGap','import ReportLending','import AgriLibTest.CreditLine','import AgriLibTest.Lending']
 for module in ['AgriLib/ReportBudget','AgriLib/ReportSelection','AgriLib/OptimalReporting',
                'AgriLibTest/ReportBudget','Bridges/ReportLottery','AgriLib/ExpectedBudget',
                'AgriLib/ReportDual','AgriLibTest/ReportGap','Bridges/ExpectedLottery',
                'AgriLib/ReportCredit','AgriLibTest/ReportCredit','Bridges/CreditLottery',
-               'AgriLib/CreditLine','AgriLibTest/CreditLine','Bridges/FinancedReports']:
+               'AgriLib/CreditLine','AgriLibTest/CreditLine','Bridges/FinancedReports',
+               'AgriLib/Lending','AgriLibTest/Lending','Bridges/ReportLending']:
     s=pathlib.Path(module+'.lean').read_text()
     assert not re.search(r'\b(sorry|admit|native_decide|unsafe|implemented_by|axiom)\b',s)
     ns=re.search(r'^namespace (\S+)',s,re.M)[1]
@@ -44,9 +46,9 @@ for n in names:
     else: assert "'"+n+"' does not depend on any axioms" in results,n
 print('Audited',len(names),'declarations')
 PY
-for mod in AgriLib.ReportBudget AgriLib.ReportSelection AgriLib.OptimalReporting AgriLibTest.ReportBudget ReportLottery AgriLib.ExpectedBudget AgriLib.ReportDual AgriLibTest.ReportGap ExpectedLottery AgriLib.ReportCredit AgriLibTest.ReportCredit CreditLottery AgriLib.CreditLine AgriLibTest.CreditLine FinancedReports; do
+for mod in AgriLib.ReportBudget AgriLib.ReportSelection AgriLib.OptimalReporting AgriLibTest.ReportBudget ReportLottery AgriLib.ExpectedBudget AgriLib.ReportDual AgriLibTest.ReportGap ExpectedLottery AgriLib.ReportCredit AgriLibTest.ReportCredit CreditLottery AgriLib.CreditLine AgriLibTest.CreditLine FinancedReports AgriLib.Lending AgriLibTest.Lending ReportLending; do
   leanchecker -v "$mod"
 done
-printf 'import ReportLottery\nimport FinancedReports\nimport AgriLibTest.CreditLine\nimport AgriLibTest.ReportGap\n' > "$out/ReportReplay.lean"
+printf 'import ReportLottery\nimport ReportLending\nimport AgriLibTest.Lending\nimport AgriLibTest.CreditLine\nimport AgriLibTest.ReportGap\n' > "$out/ReportReplay.lean"
 lean -R "$out" -o "$out/ReportReplay.olean" "$out/ReportReplay.lean"
 leanchecker --fresh -v ReportReplay

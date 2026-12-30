@@ -41,6 +41,7 @@ public import AgriLib.OptimalReporting
 public import AgriLib.ReportDual
 public import AgriLib.ReportCredit
 public import AgriLib.CreditLine
+public import AgriLib.Lending
 public import AgriLib.ReportSpread
 public import AgriLib.TailCertificate
 public import AgriLib.Endpoint

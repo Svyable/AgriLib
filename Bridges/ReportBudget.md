@@ -183,3 +183,93 @@ interest is 20%, the penalty is 0.4 and the ceiling is 5. A line of
 one is optimal exactly for commitment rates in $[1/30,3/10]$ among
 nonnegative rates. At 10% the net value is 3.2 versus 3 without a
 line and 44/15 at full commitment.
+
+## Uniform pricing and rationing
+
+Fix one facility (line and interest rate) and an observable distribution
+of private borrower types. A lender posts one flat fee payable upon
+funding. Each type chooses its plans before the harvest and enters on
+indifference. From FinancedReports, the optimal value with the facility
+less the outside payoff gives the maximum fee $v_a$. If multiple best
+responses have different risks, specify the response used to price the
+pool. Holding that selection fixed, a flat fee does not change the
+conditional optimum.
+
+ReportLending computes net bank cost $c_a$ as origination cost plus
+funding spread times mean borrowing plus servicing loss times default
+probability. As in #30, default means cash shortfall, interest remains
+due, and there is no principal write-off. Bank servicing loss and
+borrower penalty are separate. The applicant prior, plan draw and
+cash distribution are native MEL FinDist objects.
+
+For positive type weights $w_a$, define
+$S(p)=\{a:v_a\ge p\}$ and $P(p)=\sum_{a\in S(p)}w_a(p-c_a)$.
+AgriLib.Lending defines a competitive fee as a nonnegative fee with
+positive demand, zero expected profit and strictly loss-making lower
+nonnegative fees. This is a lowest viable uniform quote for a fixed
+product. It does not optimize a monopoly contract, screen applicants
+or model strategic entry to serve a residual queue.
+
+Under nonnegative net costs and adverse selection
+($v_a<v_b$ implies $c_a\le c_b$), such a fee exists exactly when
+some nonnegative $v_a$ has $P(v_a)\ge0$. Choose the least such
+valuation and charge the weighted mean cost of its pool. Moving down
+to this mean cannot bring in a cheaper type. Otherwise the newly
+included type's valuation would already have been viable. Thus
+the pool is unchanged and the price breaks even. The proof allows
+valuation ties. The ordering hypothesis matters for existence.
+
+For capacity $Q>0$ measured in applicant mass, test every nonnegative
+valuation whose entire pool fits. If all these tests lose money, every
+viable positive-trade fee entails rationing. This equivalence needs no
+cost ordering. It follows by raising any candidate fee to the lowest
+participating valuation without changing demand. At a zero-profit
+fee with demand $H>Q$, independent random priority serves fraction
+$Q/H$ of each type and preserves zero profit. This is a divisible
+population model, with no finite-sample guarantee on realized losses.
+
+In AgriLibTest.Lending two equally likely types have cash 2 and 0,
+values for report B of 3.8 and 4.6, and the same A worth 3. Their
+willingness to pay is 0.30 and 0.50. Origination costs 0.05 and
+servicing costs 1 per default, with the funding and interest rates
+equal. Pooling at 0.30 breaks even. Any increase leaves only the
+higher-risk group at cost 0.55 or removes all demand. Capacity 0.50
+therefore excludes half of each group, including strictly willing
+applicants. The live desk varies weights, capacity and bank costs.
+
+The reversed_selection regression shows why the cost ordering cannot
+simply be omitted. With equal weights and (willingness, cost) pairs
+(0, 1) and (1, 0), every fee in (0, 1] is profitable. Zero loses
+money and no positive-trade fee breaks even.
+
+## Optimizing the lender's offer
+
+For a lender maximizing profit, the competitive zero-profit rule is a
+benchmark. The lender picks **one** facility from a finite menu of line
+and interest pairs, any nonnegative fee and a type-independent service
+probability. Capacity is applicant mass, with one slot per funded
+applicant. The lender may decline to trade.
+
+For each facility f and type a, ReportLending.lender_design obtains a
+two-plan optimal response to the terms before the flat fee. It computes
+the value above the outside option and charges the bank the expected
+cost of that selected response. It holds the selection fixed if several
+responses are optimal. Fees are paid only on funding.
+
+Write H for demand and P for full-pool profit. At positive demand the
+best nonnegative profit is
+
+$$\max\left(0,\max_{f,a:\ v_{fa}\ge0}
+\min(1,Q/H_f(v_{fa}))P_f(v_{fa})\right).$$
+
+Empty or zero-mass pools contribute zero. AgriLib.Lending.optimal_offer
+proves the reduction for arbitrary costs without adverse selection.
+Raising a trading fee to the lowest participating valuation preserves
+the applicant pool and the feasible service fractions. At a positive
+margin serve as many applicants as capacity permits.
+
+In AgriLibTest.capacity_switch the two values are 0.30 and 0.50, with
+equal weights and costs 0.05 and 0.15. For capacity Q from 1/2 to 1,
+the sharp maximum is max(Q/5, 7/40). Both prices maximize profit at
+Q = 7/8. Below this threshold it pays to serve only the high type.
+Above it the pooling fee wins.
