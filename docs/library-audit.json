@@ -1,0 +1,6888 @@
+{
+  "schema": 1,
+  "proofCommit": "6130126fb4d4f224fa338e336ea210fd9e7426af",
+  "ciRun": 52764275107,
+  "root": "AgriLibTest",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "dependencySHA256": {
+    ".github/workflows/lean.yml": "13ec9860e4e71c210df78c0fe786c6aa99efcc30de040fb5cff05b889fd06b7e",
+    "AgriLib.lean": "525b6d587f7694cd15e4faa3c40b60b8f52db16c4c85509e780397ed81fcefc1",
+    "AgriLib/AdaptiveStop.lean": "b5cf1eaa855a09dae536684945a26e99c705b9d7af08475e355bb44492b4c443",
+    "AgriLib/BayesPrice.lean": "3600b486ef73510d05273139e6448875ffe3dab418d2add815791acfe4e36b1a",
+    "AgriLib/ControlledRemoval.lean": "160efd0c50e5a38bcbfbfe0598d424a0402e271c30af5dd54a9945f48d07dce7",
+    "AgriLib/Cooperative.lean": "7ac3a370b698b19ce95593c43b128599dcddef3e03cd931670144c2172843ba0",
+    "AgriLib/CreditLine.lean": "48493b314ff466b3a128d6591ef2a4de824b7c0c7dc3d03bcc7cbabff86707ba",
+    "AgriLib/DownsideReport.lean": "3377f6085d5541c291e7f7b6c84608cdf54e9ec65216585712154e53bde9ff74",
+    "AgriLib/Endpoint.lean": "9b899f80b5b99453e60f7bc1447adae83f133e280a17b5109112075f9362e8de",
+    "AgriLib/ExpectedBudget.lean": "cbba360e1c77049ec6ca6c30ce5327819922739ed1aa1a940b5521d448d1adfa",
+    "AgriLib/FarmFinance.lean": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+    "AgriLib/GrainCapacity.lean": "2a771e321d94586adc3f110c70414afcc3b7c81ca725243e96b3789517c37fc9",
+    "AgriLib/GrainReserve.lean": "7b1a844ed764be0641e55218f6b7cf5a71ca367e1b5b6a4442b3a8ee3e071a4e",
+    "AgriLib/HarvestPlan.lean": "167de95d286539a0b06adc23600d39bfb5f73d1f3c5cb29ba818aab7fc640869",
+    "AgriLib/Logistics.lean": "20321f839ff36122dd459065a310ddcae8af7ce6f513a18633feb63f1bf655e8",
+    "AgriLib/Logistics/LossyRouteInventory.lean": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+    "AgriLib/Nutrition.lean": "90ebc00fb3592d4b6d5c924ae68e6f76a4ee7921110693547913282b71488c24",
+    "AgriLib/NutritionData.lean": "e3f5984d6413c3ba7e63f3d049e4983caf8788b248b67838a89bbe0c4977bff9",
+    "AgriLib/OddsExample.lean": "a4ecdedf5b0b240fbb8b3fefa20dada6139865526ecf920468938a7be8c8494c",
+    "AgriLib/OddsPrice.lean": "2d749f682614c64ba161e0dcaf5d4ac4dbdafdbad030876464075ea34c2aae5f",
+    "AgriLib/OptimalReporting.lean": "64bbc012d9278d90b2ebc4398b3ad4a324e6455e8db86ac7b047b4e105387034",
+    "AgriLib/Production.lean": "33ae06b26412d17fc628f77f54cc7c263d553214ea3e1ce0acb38ce6b91feb39",
+    "AgriLib/RemovalValue.lean": "f08a5bb827f64936f4a3fbbc5fec94dbd824b3f8a0f00ec7dedb46755aff5912",
+    "AgriLib/ReportBudget.lean": "da237ae26284793db0ffd87d93439f1154bd9c111b0571b5b55517e5baaab5f5",
+    "AgriLib/ReportCover.lean": "bc65e23b118046bd92b4d5b7a92e170b5a75fcdbdb5af1c16e6c2c83b2a39a76",
+    "AgriLib/ReportCredit.lean": "c4adeed8b8ca6b88503bfb4adb27840f3627ffacc14684f60d110706d0943fac",
+    "AgriLib/ReportDual.lean": "a7a695b5a79fde29b764790610277e8633383897042fbf334ee0ab9ca490e056",
+    "AgriLib/ReportSelection.lean": "2391009aef9b3790641c0f577a357d42522a28228476e7635adf98b4c0e6e534",
+    "AgriLib/ReportSpread.lean": "62d92062d37c81746969b3bf6ffc8c090aba608dfaf98d10111493ef59000920",
+    "AgriLib/Reservoir.lean": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+    "AgriLib/Risk.lean": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+    "AgriLib/RobustTail.lean": "657017aed18f96ef67d0d6cb38dfd972ef01175fc371053dc8cd803fa4b27c9e",
+    "AgriLib/SeasonsStorage.lean": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+    "AgriLib/Sharing.lean": "71a63bca47bce67bc1a5ff534449aad845a02d3450cc394fdbb085432d2fe3f8",
+    "AgriLib/SoilCrops.lean": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+    "AgriLib/SoilCrops/LandMatching.lean": "d6a9353f070307cdf8a75b6892fbc16e6807ebc9f0ca9367bbea226cda5854b2",
+    "AgriLib/SoilEstablishment.lean": "8b30a9f9b762918dc40570f8dc18cecd48315de137d90cdefdb1b6d5ab708d90",
+    "AgriLib/SurplusSales.lean": "37fc01666d4afdbca95791bee71a320b102da6d083fa91b8e3977304e7a07b22",
+    "AgriLib/TailCertificate.lean": "b613f52438853ed3217a7cf44a5bf42eabc6d76165139475e90eb6c0d0499b88",
+    "AgriLib/TailDuality.lean": "c8feedc38c5ca3f97ff9a4021175c7927b9129405be7649a4ce77974857352d7",
+    "AgriLib/TimeConsistency.lean": "b55df342342157a5bc98c1079b383115116be3914ad85d323d50991b16ef1ee8",
+    "AgriLib/UniversalPrice.lean": "afc853c0e22d71a39cb42b188a19a6380c80966716b5b19fce512852082f8ff1",
+    "AgriLib/WaterDistribution.lean": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+    "AgriLib/WaterIrrigation.lean": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+    "AgriLib/WaterPlan.lean": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+    "AgriLib/WaterSupply.lean": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+    "AgriLib/WaterTariff.lean": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+    "AgriLib/Yield.lean": "bf89da0d8d2a6bf3333e45be4af3cb259c338bc184fa57132061212192e261fc",
+    "AgriLib/YieldResponse.lean": "c01c1bbde27f212c10b346be390982f18232e32eafcb4d92861ce151da7fecc2",
+    "AgriLibTest.lean": "6aa3f6a5db66752db6b5801d046c9c11e513dd73a92fa3ba73388b705a1d4e77",
+    "AgriLibTest/AdaptiveStop.lean": "d07484cb839dee2f7c9851b0626d8b0a3f928677910e6e2369a1597792281485",
+    "AgriLibTest/CreditLine.lean": "84cacd1a7b7cf408d5ea0f5a435d975212c8dc3eccaa942c2390c149f807a28f",
+    "AgriLibTest/DownsideReport.lean": "7d3afe76fcfbd35d4f8cb08fdd0b040ca6e88bbe8967e4ae3b9c4d3e7d398d73",
+    "AgriLibTest/GrainCapacity.lean": "b26146ffd43d12268cad25d168321f221f05d8f2c4e75255ab581c2bde8df81d",
+    "AgriLibTest/GrainReserve.lean": "17680f4b6a69850e53cc72c90429b7daacea43167001438707e24c23f8f03ffd",
+    "AgriLibTest/HarvestPlan.lean": "3980482a589edbb84793a496c672dad58881754fffc89b7b1f88a0d1992ba1a7",
+    "AgriLibTest/Irrigation.lean": "3be34281cc72c4abe815bf3e7cabb9a3c62df7d8e8be065330340e73d1fbcdaf",
+    "AgriLibTest/Logistics/LossyRouteInventory.lean": "6da3b02a7f688b70b360ce18d8548b9697529cc93c58b680c4e31d0f862d4522",
+    "AgriLibTest/Nutrition.lean": "36cf2b3edb9246b48131f7569767b749074495d9bff9d020cbf3a7533fed9c2f",
+    "AgriLibTest/Removal.lean": "4c014ff865952a6294b753aa89f220b9e90fa9a6c78429c5e81ebefdc929688f",
+    "AgriLibTest/ReportBudget.lean": "c1ea8b28c1bcbbbf203123f134b373db340d7953e96c6780bedeb862c5669a06",
+    "AgriLibTest/ReportCredit.lean": "22b4efc386ccce7a9dc11cc977d505a7f01cfade06dbdaaa249898a6c9541964",
+    "AgriLibTest/ReportGap.lean": "5e3e0a3e6bf449a0ac572d965eb2c3c0c7d0acde1cba49dea7e7f2227404bb5a",
+    "AgriLibTest/Reservoir.lean": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+    "AgriLibTest/RobustTail.lean": "61c4e7bd4df4da07bb2de8b1a332efcd321a3321dbcb02620e156c7ea24b18e2",
+    "AgriLibTest/Sharing.lean": "d4293f5639b23ff1a40875b48bcc9c89d3fef1f5adc5140dfe5d5f2982fa075b",
+    "AgriLibTest/SoilCrops/LandMatching.lean": "5f2aa40d470cba0a1eb883096389c66391f74c4d956c4d9760830c272b3ecbcb",
+    "AgriLibTest/SoilEstablishment.lean": "50a7c16606e8893b453e625d3fd200ecc3a734d789459208c9c9dfa087dc51aa",
+    "AgriLibTest/TailCertificate.lean": "5941b6da959eaf891eac8f9a996dcebfee78371c816e12efdf65d7aa87dcf423",
+    "AgriLibTest/TailDuality.lean": "7abf13c1447944e9dc665ff4871a548106407585a7ac5e4dcd8c69280c343177",
+    "AgriLibTest/WaterDistribution.lean": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+    "AgriLibTest/WaterPlan.lean": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+    "AgriLibTest/WaterSupply.lean": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+    "AgriLibTest/WaterTariff.lean": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+    "AgriLibTest/YieldResponse.lean": "89e094992f19b1e61486d816776a3b03665b03af9635e1b0b47c491c9c3cff31",
+    "audit/library.py": "12e9a153370f100b2ea5f2b7ef3aa0a92a09db1ba2be15ff342d2bc896353505",
+    "docs/lean_inventory.py": "e9c3ef766972f520aa8d8767d3bf33bf83a676ea5f79d5ca54fc1947e6db417e",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "auditSHA256": "37a5e412267c051f32f0a6d30972fc966b3ea3ac265f6a3f1d5fcb3cf87ef380",
+  "entries": [
+    {
+      "name": "AgriLib.Risk.StopTree.Allows",
+      "kind": "def",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.excess",
+      "kind": "def",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.cost",
+      "kind": "def",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.cost_exact",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.grid",
+      "kind": "def",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.zero_mem",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.cut_mem",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.value",
+      "kind": "def",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.value_le",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 135,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.attain",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.guarantee_iff",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 160,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.choose_value",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 174,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.worth_waiting_iff",
+      "kind": "theorem",
+      "file": "AgriLib/AdaptiveStop.lean",
+      "line": 192,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.restart_mean_le",
+      "kind": "theorem",
+      "file": "AgriLib/BayesPrice.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.bayes_price",
+      "kind": "theorem",
+      "file": "AgriLib/BayesPrice.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.bayes_damage",
+      "kind": "theorem",
+      "file": "AgriLib/BayesPrice.lean",
+      "line": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.sparse",
+      "kind": "theorem",
+      "file": "AgriLib/BayesPrice.lean",
+      "line": 146,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.bayes_family",
+      "kind": "theorem",
+      "file": "AgriLib/BayesPrice.lean",
+      "line": 162,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removalPlan",
+      "kind": "def",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removalCapacity",
+      "kind": "def",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.overflowTotal",
+      "kind": "def",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.reserve_le_removalCapacity",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removalPlan_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removalPlan_necessary",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.overflow_attains",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removal_feasible_iff",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.least_removal_capacity",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.overflow_comparison",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 103,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.least_removal",
+      "kind": "theorem",
+      "file": "AgriLib/ControlledRemoval.lean",
+      "line": 135,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.householdGap",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.effectiveGrant",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.contributionCapacity",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.cooperativePool",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.sharedEquipmentBill",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.proportionalCostShare",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.memberArrears",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.externalFundingGap",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.cooperativeServiceCoverage",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.postContributionAffordability",
+      "kind": "def",
+      "file": "AgriLib/Cooperative.lean",
+      "line": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.drawCharge",
+      "kind": "def",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.bestLine",
+      "kind": "def",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.bestLine_iff",
+      "kind": "theorem",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.bestLine_exists",
+      "kind": "theorem",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.bestLine_tight",
+      "kind": "theorem",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.line_antitone",
+      "kind": "theorem",
+      "file": "AgriLib/CreditLine.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.downside_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.downside_zero_iff",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.pooledDownside",
+      "kind": "def",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.cancelled",
+      "kind": "def",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.pooling_gap",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.pooled_le_downside",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.one_bit_exact",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.pooled_eq_iff_no_straddle",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.pooled_band_iff",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 167,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.band_label_bound",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 196,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.band_label_attained",
+      "kind": "theorem",
+      "file": "AgriLib/DownsideReport.lean",
+      "line": 215,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.echo",
+      "kind": "def",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 21,
+      "axioms": []
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.settle",
+      "kind": "def",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.contract",
+      "kind": "def",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.Calibrated",
+      "kind": "def",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.repair",
+      "kind": "def",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.repair_exact",
+      "kind": "theorem",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.contract_allows",
+      "kind": "theorem",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.contract_restart",
+      "kind": "theorem",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.endpoint_failure",
+      "kind": "theorem",
+      "file": "AgriLib/Endpoint.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.priceBound",
+      "kind": "def",
+      "file": "AgriLib/ExpectedBudget.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.crossing",
+      "kind": "theorem",
+      "file": "AgriLib/ExpectedBudget.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.cropRevenue",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.contributionMargin",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.farmOperatingSurplus",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.periodCashAfter",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.simpleLoanRepayment",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.capitalizedDebt",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.cashBalancePrefix",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.peakBridgeNeed",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.discountedFarmProfit",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.FarmFinance.debtCoverageMargin",
+      "kind": "def",
+      "file": "AgriLib/FarmFinance.lean",
+      "line": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.peakStock",
+      "kind": "def",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.openingCeiling",
+      "kind": "def",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.fitsStore",
+      "kind": "def",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.peakStock_le_iff",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.fitsStore_iff",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.exists_fitsStore_iff",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.peakStock_strictMono",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.minimum_store",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.minimum_store_unique",
+      "kind": "theorem",
+      "file": "AgriLib/GrainCapacity.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockAfterFlow_nonneg_iff",
+      "kind": "theorem",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockAfterFlow_conservation",
+      "kind": "theorem",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.coversSchedule",
+      "kind": "def",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.openingReserve",
+      "kind": "def",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.coversSchedule_iff",
+      "kind": "theorem",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.openingReserve_least",
+      "kind": "theorem",
+      "file": "AgriLib/GrainReserve.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saleFactor",
+      "kind": "def",
+      "file": "AgriLib/HarvestPlan.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.marketable_factor",
+      "kind": "theorem",
+      "file": "AgriLib/HarvestPlan.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.zero_factor_iff",
+      "kind": "theorem",
+      "file": "AgriLib/HarvestPlan.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.marketable_target_iff",
+      "kind": "theorem",
+      "file": "AgriLib/HarvestPlan.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.contract_budget_iff",
+      "kind": "theorem",
+      "file": "AgriLib/HarvestPlan.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeDelivered",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeCost",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.routeCapacitySlack",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.hubBalance",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.shipmentMassDistance",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.deliveryTimeCost",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delayAdjustedDelivery",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.procurementBill",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.inventoryTransitExposure",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.minimumTruckCount",
+      "kind": "def",
+      "file": "AgriLib/Logistics.lean",
+      "line": 72,
+      "axioms": []
+    },
+    {
+      "name": "AgriLib.Logistics.finalStock",
+      "kind": "def",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.covers_append",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delivered_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.delivered_compose",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.minimumDispatch",
+      "kind": "def",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.maximumDispatch",
+      "kind": "def",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 76,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.DispatchFeasible",
+      "kind": "def",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.dispatch_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.exists_dispatch_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.least_dispatch",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.zero_retention_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.DatedCashCover",
+      "kind": "def",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.dated_cash_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 159,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.funded_dispatch_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "line": 174,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.Adequate",
+      "kind": "def",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.shortage",
+      "kind": "def",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.supply_mono",
+      "kind": "theorem",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.feasible_iff_fullStock",
+      "kind": "theorem",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.infeasible_iff_shortage",
+      "kind": "theorem",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.shortage_le_added",
+      "kind": "theorem",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Nutrition.repair_cost_certificate",
+      "kind": "theorem",
+      "file": "AgriLib/Nutrition.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.usableFoodStock",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.nutrientUpperSlack",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.dietBudgetSlack",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.nutrientCoverageRatio",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.servingCost",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.sharedMealDemand",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.weightedShortage",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.mealRangePenalty",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.foodPricesAfterLoss",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.NutritionData.restorationBudgetGap",
+      "kind": "def",
+      "file": "AgriLib/NutritionData.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.alarm",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 15,
+      "axioms": []
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.hazard",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.weight",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.tilt",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.bounded",
+      "kind": "theorem",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.chain",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.insured",
+      "kind": "def",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.sharp_chain",
+      "kind": "theorem",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 187,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.sharp",
+      "kind": "theorem",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 274,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.factor_iff",
+      "kind": "theorem",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 285,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Odds.budget_factor_iff",
+      "kind": "theorem",
+      "file": "AgriLib/OddsExample.lean",
+      "line": 318,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.OddsBound",
+      "kind": "def",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.PositiveLeaves",
+      "kind": "def",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.leaf_bound",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.PathBudget",
+      "kind": "def",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.uniform_budget",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.budget_mean",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.odds_mean",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 208,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.budget_price",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 215,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.odds_price",
+      "kind": "theorem",
+      "file": "AgriLib/OddsPrice.lean",
+      "line": 229,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.recovery",
+      "kind": "def",
+      "file": "AgriLib/OptimalReporting.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.recovery_attained",
+      "kind": "theorem",
+      "file": "AgriLib/OptimalReporting.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.recovery_bound",
+      "kind": "theorem",
+      "file": "AgriLib/OptimalReporting.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.unit_fee_value",
+      "kind": "theorem",
+      "file": "AgriLib/OptimalReporting.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.inputRequirement",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.remainingResource",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.productionFeasible",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.fixedVariableCost",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.averageProductionCost",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.discreteMarginalCost",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.laborRequirement",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.capacityUtilization",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.processingOutput",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Production.netResourceValue",
+      "kind": "def",
+      "file": "AgriLib/Production.lean",
+      "line": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.routedPlan",
+      "kind": "def",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removalBill",
+      "kind": "def",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.least_discard",
+      "kind": "theorem",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.least_bill",
+      "kind": "theorem",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.expansion_fee",
+      "kind": "theorem",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.expansion_saves",
+      "kind": "theorem",
+      "file": "AgriLib/RemovalValue.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.Admissible",
+      "kind": "def",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.flag",
+      "kind": "def",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.flag_admissible",
+      "kind": "theorem",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.cancelled_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.gain_le",
+      "kind": "theorem",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.flag_gain",
+      "kind": "theorem",
+      "file": "AgriLib/ReportBudget.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.packing_cover",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCover.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.minimum_report",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCover.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.packing_lower",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCover.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.minimum_downside_report",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCover.lean",
+      "line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.blend",
+      "kind": "def",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.finances",
+      "kind": "def",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.clears",
+      "kind": "def",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.clears_exists",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.clears_iff",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.least_credit",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.liquidity_value",
+      "kind": "theorem",
+      "file": "AgriLib/ReportCredit.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.supportsBudget",
+      "kind": "def",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.fractional_upper",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.plan_upper",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.marginal",
+      "kind": "def",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.marginal_sum",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.dual_attained",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.report_gap",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 65,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.factor_two",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.shadow_support",
+      "kind": "theorem",
+      "file": "AgriLib/ReportDual.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.budgetValue",
+      "kind": "def",
+      "file": "AgriLib/ReportSelection.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.budget_optimal",
+      "kind": "theorem",
+      "file": "AgriLib/ReportSelection.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.top_dominates",
+      "kind": "theorem",
+      "file": "AgriLib/ReportSelection.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.top_exists",
+      "kind": "theorem",
+      "file": "AgriLib/ReportSelection.lean",
+      "line": 89,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.report_spread_iff",
+      "kind": "theorem",
+      "file": "AgriLib/ReportSpread.lean",
+      "line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.safeReservoirRelease_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.no_safe_release",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.reserve_balance_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.Step",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.draw",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.carry_balance",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.Serves",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.tank",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_step",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_mono",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.tank_mono",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 121,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_le_tank",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 129,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.serves_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 136,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.least_tank",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 165,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.least_opening",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 170,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.Front",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 176,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.Window",
+      "kind": "def",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 182,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.worst_front",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 187,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.worst_window",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 226,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.serves_iff_intervals",
+      "kind": "theorem",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 255,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.meanReturn",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.returnVariance",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.downsideExposure",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.shortageProbability",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.worstScenarioLoss",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailRiskAtThreshold",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.defaultProbability",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.certaintyEquivalent",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.realizedRegret",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.returnCovariance",
+      "kind": "def",
+      "file": "AgriLib/Risk.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.CappedLaw",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailMean",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.completeTail",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.completeTail_spec",
+      "kind": "theorem",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.robust_tail",
+      "kind": "theorem",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.cellExcess",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.reportCurve",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.reportCurve_exact",
+      "kind": "theorem",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 105,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.reportValue",
+      "kind": "def",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.report_minimax",
+      "kind": "theorem",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.information_value",
+      "kind": "theorem",
+      "file": "AgriLib/RobustTail.lean",
+      "line": 174,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.retainedStock",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageLoss",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockAfterFlow",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.stockShortfall",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageCapacityExcess",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.usableHarvest",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.storageCost",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.carryOverValue",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.seasonalCoverageRatio",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.discountedStorageCost",
+      "kind": "def",
+      "file": "AgriLib/SeasonsStorage.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.balance",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.need",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.room",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.survives",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.survives_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Sharing.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.receipt",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.shares",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 56,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.purchase",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.purchase_le_iff",
+      "kind": "theorem",
+      "file": "AgriLib/Sharing.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Cooperative.Sharing.bill",
+      "kind": "def",
+      "file": "AgriLib/Sharing.lean",
+      "line": 70,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.bulkDensity",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.porosity",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.rootWaterCapacity",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.organicMatterStock",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientRemoval",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientBalance",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.seedRequirement",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.emergedPlants",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.growingDegreeDays",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.landUseSlack",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.MatchesMixture",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_le",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_output",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.landEquivalentRatio",
+      "kind": "def",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.total_matchingArea",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_slack_ge",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_resource_le",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_cost_gap",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.matchingArea_cost_le",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 123,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.exists_matching_budget_iff",
+      "kind": "theorem",
+      "file": "AgriLib/SoilCrops/LandMatching.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.bulkDensity_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.bulkDensity_mono",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.porosity_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.rootWaterCapacity_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.rootWaterCapacity_mono",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.rootWaterCapacity_zero",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.organicMatterStock_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientRemoval_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientRemoval_factor",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.FeasibleNutrientBalance",
+      "kind": "def",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.feasibleNutrientBalance_iff",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 78,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.nutrientBalance_extra_loss",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.target_le_seedRequirement",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 90,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.seedRequirement_delivers",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 95,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.emergedPlants_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.stand_iff_seedRequirement",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.seedRequirement_emerges",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 113,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.robust_stand_iff",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.least_robust_seedRequirement",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 133,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.zero_survival_impossible",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 145,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.growingDegreeDays_nonneg",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 151,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.growingDegreeDays_antitone",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 156,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.growingDegreeDays_zero_iff",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 166,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.landUseSlack_nonneg_iff",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 177,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.landUseSlack_congr",
+      "kind": "theorem",
+      "file": "AgriLib/SoilEstablishment.lean",
+      "line": 182,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.salePotential",
+      "kind": "def",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.saleLimit",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.greatest_removal",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.mix_removal",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.removal_interval",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.sale_and_discard",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 110,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.sale_value",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 127,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.SeasonsStorage.sales_expansion",
+      "kind": "theorem",
+      "file": "AgriLib/SurplusSales.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tail_certificate",
+      "kind": "theorem",
+      "file": "AgriLib/TailCertificate.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.mean_le_tail",
+      "kind": "theorem",
+      "file": "AgriLib/TailCertificate.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tail_min_iff",
+      "kind": "theorem",
+      "file": "AgriLib/TailCertificate.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.massAbove",
+      "kind": "def",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.massAtLeast",
+      "kind": "def",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailCut",
+      "kind": "def",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailCut_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailFill",
+      "kind": "def",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 75,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tailFill_spec",
+      "kind": "theorem",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 82,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tail_duality",
+      "kind": "theorem",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 141,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.tail_min_iff_mass",
+      "kind": "theorem",
+      "file": "AgriLib/TailDuality.lean",
+      "line": 157,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.normalizeCell",
+      "kind": "def",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.restart",
+      "kind": "def",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.restart_nonempty",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.restart_allows",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.Aligned",
+      "kind": "def",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.loss_split",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 85,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.aligned_iff",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.damage",
+      "kind": "def",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.sharp_damage",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.consistent_iff",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.compatible_iff",
+      "kind": "theorem",
+      "file": "AgriLib/TimeConsistency.lean",
+      "line": 155,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.observations",
+      "kind": "def",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.tail_range",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.universal_bound",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.no_signal",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.deliver",
+      "kind": "def",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 93,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.delivery",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 98,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.delivery_value",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 104,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Risk.StopTree.price_family",
+      "kind": "theorem",
+      "file": "AgriLib/UniversalPrice.lean",
+      "line": 132,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_ge_gap",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_eq_zero_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_balance",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_gap",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_attains_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_le_one",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_eq_one_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 90,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.district_error_decomposition",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_gap",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 120,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_ceiling",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 126,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.proportional_delivery",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 137,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_optimum",
+      "kind": "theorem",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 160,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 31,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.grossIrrigationDemand",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.safeReservoirRelease",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.tieredWaterBill",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit",
+      "kind": "def",
+      "file": "AgriLib/WaterIrrigation.lean",
+      "line": 73,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.energyFor",
+      "kind": "def",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.Positive",
+      "kind": "def",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.CanRun",
+      "kind": "def",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.limit",
+      "kind": "def",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 61,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.canRun_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.feasible_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.Shortfalls",
+      "kind": "def",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 96,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.least_shortfall",
+      "kind": "theorem",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.full_service_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 117,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand_antitone",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand_zero_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.net_le_grossIrrigationDemand",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.grossIrrigationDemand_delivers",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance_extra_release",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 48,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance_nonneg_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.work_le_pumpEnergy",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy_eq_volume_mul",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy_add",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost_mono",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 74,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost_zero",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity_le_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 84,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity_eq_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.diversionLimit",
+      "kind": "def",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 94,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pump_caps_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 99,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.irrigation_feasible_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 118,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_first",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_second",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_breakpoint",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_mono",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_strictMono",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterVolumeAtBudget",
+      "kind": "def",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 60,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_at_budget",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_le_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 79,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterVolume_nonneg_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 86,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_credit",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_split_gain",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 100,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_split_cheaper_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 107,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_equal_split_optimal",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_exists_cheaper_split_iff",
+      "kind": "theorem",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.limitingFactorYield",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.incrementalYieldGain",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 41,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.harvestIndex",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.marketableOutput",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldGap",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.standYield",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 58,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldResponseRatio",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.laborProductivity",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.rotationAverageYield",
+      "kind": "def",
+      "file": "AgriLib/Yield.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.limitingFactorYield_target",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.limitingFactorYield_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield_lt",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield_mono",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.saturatingFertilizerYield_half",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 62,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.fertilizer_threshold",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 69,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.capped_target_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.fertilizer_budget_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 90,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.incrementalYieldGain_accounting",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 109,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.harvestIndex_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 114,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.marketableOutput_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 119,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldGap_zero_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 128,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldGap_antitone",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 134,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.standYield_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 138,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.yieldResponseRatio_le_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 144,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.input_pays_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 149,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.response_pays_iff",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 153,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.input_loss_at_zero_price",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 158,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.laborProductivity_scale",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 164,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.rotationAverageYield_bounds",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 171,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLib.Yield.rotationAverageYield_const",
+      "kind": "theorem",
+      "file": "AgriLib/YieldResponse.lean",
+      "line": 180,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.cap",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.first",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 15,
+      "axioms": []
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.second",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 16,
+      "axioms": []
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.fixed",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.later",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.safeLater",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.adaptive",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.profile",
+      "kind": "def",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.adaptive_gap",
+      "kind": "theorem",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.reversal",
+      "kind": "theorem",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 92,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.AdaptiveStop.fee_limit",
+      "kind": "theorem",
+      "file": "AgriLibTest/AdaptiveStop.lean",
+      "line": 108,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.netAB",
+      "kind": "def",
+      "file": "AgriLibTest/CreditLine.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.financed_steps",
+      "kind": "theorem",
+      "file": "AgriLibTest/CreditLine.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.interior_rate",
+      "kind": "theorem",
+      "file": "AgriLibTest/CreditLine.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.pooling_misses_all",
+      "kind": "theorem",
+      "file": "AgriLibTest/DownsideReport.lean",
+      "line": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.zero_weight_failure",
+      "kind": "theorem",
+      "file": "AgriLibTest/DownsideReport.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.endpoints_miss_loss",
+      "kind": "theorem",
+      "file": "AgriLibTest/DownsideReport.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainCapacity.interval",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainCapacity.lean",
+      "line": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainCapacity.impossible",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainCapacity.lean",
+      "line": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainCapacity.tight",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainCapacity.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainReserve.catalog",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainReserve.lean",
+      "line": 11,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainReserve.delivery",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainReserve.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainReserve.lateHarvest",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainReserve.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.GrainReserve.totalLoss",
+      "kind": "theorem",
+      "file": "AgriLibTest/GrainReserve.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.HarvestPlan.desk_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/HarvestPlan.lean",
+      "line": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.HarvestPlan.desk_harvest",
+      "kind": "theorem",
+      "file": "AgriLibTest/HarvestPlan.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.HarvestPlan.lost_crop",
+      "kind": "theorem",
+      "file": "AgriLibTest/HarvestPlan.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.source",
+      "kind": "def",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.beforeArrival",
+      "kind": "def",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.afterArrival",
+      "kind": "def",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.source_rates",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.destination_rates",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.precovered",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.required_load",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.source_room",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.unique_load",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.capacity_failure",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 52,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.missed_deadline",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.full_transit_loss",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.funded_boundary",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 77,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.LossyRouteInventory.retained_stock_illiquidity",
+      "kind": "theorem",
+      "file": "AgriLibTest/Logistics/LossyRouteInventory.lean",
+      "line": 88,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.A",
+      "kind": "def",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.r",
+      "kind": "def",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.u",
+      "kind": "def",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.z",
+      "kind": "def",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.c",
+      "kind": "def",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.nonneg_yield",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.nonneg_stock",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.exact_shortage",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.impossible",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.repair",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.repaired",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.yield_per_cost",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.every_repair_cost",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Nutrition.sharp",
+      "kind": "theorem",
+      "file": "AgriLibTest/Nutrition.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.sizing",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.unavoidable",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.fee",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.growth",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.sale",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 54,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Removal.interior_sale",
+      "kind": "theorem",
+      "file": "AgriLibTest/Removal.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.both_greedy_rules_fail",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportBudget.lean",
+      "line": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.free_at_zero",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportBudget.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.feeAB",
+      "kind": "def",
+      "file": "AgriLibTest/ReportCredit.lean",
+      "line": 12,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.gainAB",
+      "kind": "def",
+      "file": "AgriLibTest/ReportCredit.lean",
+      "line": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.credit_steps",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportCredit.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.must_switch",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportCredit.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.gap_family",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportGap.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.no_factor",
+      "kind": "theorem",
+      "file": "AgriLibTest/ReportGap.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.release_limit",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.clipped_but_impossible",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.calendar",
+      "kind": "def",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.independent_bounds",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.binding_window",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.overfilling_cannot_repair",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.budget_curve",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.unequal_costs",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 49,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.zero_cost_stress",
+      "kind": "theorem",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 53,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.cap",
+      "kind": "def",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 17,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.loss",
+      "kind": "def",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.blind",
+      "kind": "def",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 19,
+      "axioms": []
+    },
+    {
+      "name": "AgriLibTest.RobustTail.high_cut",
+      "kind": "theorem",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.blind_low",
+      "kind": "theorem",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.informed_low",
+      "kind": "theorem",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 34,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.retuning",
+      "kind": "theorem",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.RobustTail.warning_fee",
+      "kind": "theorem",
+      "file": "AgriLibTest/RobustTail.lean",
+      "line": 66,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.farms",
+      "kind": "def",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.road",
+      "kind": "def",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.rates",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 21,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.fits",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.needs",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.routes",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.one_way",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 33,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.balances",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.sharing_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 43,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Sharing.room_obstruction",
+      "kind": "theorem",
+      "file": "AgriLibTest/Sharing.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.sole",
+      "kind": "def",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.mixture",
+      "kind": "def",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.price",
+      "kind": "def",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.labor",
+      "kind": "def",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.matching_land",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.matching_cost",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.matching_labor",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.simultaneous_boundary",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 64,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.budget_bottleneck",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 81,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.land_bottleneck",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 91,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.labor_bottleneck",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 102,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.land_advantage_cost_disadvantage",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 115,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.LandMatching.negative_price_falsifier",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilCrops/LandMatching.lean",
+      "line": 122,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.density_samples",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.pore_samples",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 22,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.available_water",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.layer_stock",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.removal_pair",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 36,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.loss_increment",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.germination_only",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 46,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.conditional_survival",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.robust_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.sharp_stand",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.heat_sample",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 68,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilEstablishment.land_sample",
+      "kind": "theorem",
+      "file": "AgriLibTest/SoilEstablishment.lean",
+      "line": 72,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.loss",
+      "kind": "def",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 13,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.weight",
+      "kind": "def",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.takeMass",
+      "kind": "def",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.fractional",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 19,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.value",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 35,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.constant_loss",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailCertificate.oversized",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailCertificate.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.loss",
+      "kind": "def",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 15,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.weight",
+      "kind": "def",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.cutoff",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 27,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.tied_split",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.flat",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 47,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.TailDuality.full_mass",
+      "kind": "theorem",
+      "file": "AgriLibTest/TailDuality.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.target",
+      "kind": "def",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.balanced_but_short",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.half_uniformity",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 25,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.exact_delivery",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 28,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.severe_excess",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.drought_and_misdirection",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 37,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.pump",
+      "kind": "def",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.positive_pump",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 39,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.farms",
+      "kind": "def",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 42,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.nonnegative_needs",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 44,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.both_farms",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 50,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.cut_power",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 57,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.capacity_veto",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.rain_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 16,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.gross_volume",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.closing_volume",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 23,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.energy_input",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 26,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.converted_bill",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.comparison_and_tie",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 32,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.budget_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 40,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.breakpoint_and_overage",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 14,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.rising_tariff_cap",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 18,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.falling_tariff_cap",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.below_fixed_charge",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 29,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.extra_account_threshold",
+      "kind": "theorem",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 38,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.binding_water",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 20,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.half_and_zero",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 24,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.two_parcel_budget",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 30,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.impossible_potential",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 45,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.gain_five",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 51,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.harvest_half_and_full",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 55,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.after_losses",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 59,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.short_and_above",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 63,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.surviving_stand",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 67,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.positive_and_zero_price",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 71,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.scale_hours",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 76,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "name": "AgriLibTest.YieldResponse.weighted_rotation",
+      "kind": "theorem",
+      "file": "AgriLibTest/YieldResponse.lean",
+      "line": 80,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

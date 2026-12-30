@@ -21,7 +21,9 @@ def package(root, output, commit):
     mark = f"mark-{version}.svg"
     for source, destination in (
         ("style.css", stylesheet), ("app.js", script),
-        ("reservoir.html", "reservoir.html"),
+        ("reservoir.html", "reservoir.html"), ("yield.html", "yield.html"),
+        ("seed.html", "seed.html"),
+        ("library-audit.json", "library-audit.json"), ("library-audit.sha256", "library-audit.sha256"),
         ("report-budget.html", "report-budget.html"),
         (".nojekyll", ".nojekyll"), ("proof-receipts.json", "proof-receipts.json"),
         ("definition-receipts.json", "definition-receipts.json"), ("mark.svg", mark), ("mark.svg", "mark.svg")

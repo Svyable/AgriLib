@@ -13,7 +13,7 @@ import subprocess
 import sys
 from playwright.sync_api import sync_playwright, expect
 
-PAGES = ['', 'tasks/', 'report-budget.html', 'reservoir.html']
+PAGES = ['', 'tasks/', 'report-budget.html', 'reservoir.html', 'yield.html', 'seed.html']
 
 def check_page(page, url, path, width):
     errors = []
@@ -22,6 +22,55 @@ def check_page(page, url, path, width):
     page.wait_for_load_state("networkidle")
     assert page.evaluate("document.documentElement.clientWidth") == width
     assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "document overflow")
+    if path == "seed.html":
+        expect(page.locator("#need")).to_have_text("500")
+        expect(page.locator("#alone")).to_have_text("250")
+        expect(page.locator("#established")).to_have_text("100")
+        page.locator("#apply").click()
+        expect(page.locator("#established")).to_have_text("200")
+        page.locator("#lower").click()
+        expect(page.locator("#established")).to_have_text("199.6")
+        page.locator("#s").fill("0")
+        expect(page.locator("#need")).to_have_text("None")
+        expect(page.locator("#apply")).to_be_disabled()
+        page.locator("#target").fill("0")
+        expect(page.locator("#need")).to_have_text("0")
+        page.locator("#trial").fill("-1")
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#results")).to_be_hidden()
+        page.locator("#reset").click()
+        expect(page.locator("#need")).to_have_text("500")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        assert not errors, errors
+        return
+    if path == "yield.html":
+        def check_yield(minimum, harvest):
+            expect(page.locator("#out")).to_be_visible()
+            expect(page.locator("#error")).to_be_hidden()
+            expect(page.locator("#minimum")).to_have_text(minimum)
+            expect(page.locator("#harvest")).to_have_text(harvest)
+            assert page.evaluate("document.documentElement.scrollWidth") <= width + 1, (path, width, "yield overflow")
+
+        check_yield("6", "18")
+        expect(page.locator("#verdict")).to_contain_text("2 units/ha short")
+        page.locator("#preset").select_option("limit")
+        check_yield("None", "28.8")
+        expect(page.locator("#verdict")).to_contain_text("asymptote")
+        page.locator("#preset").select_option("tied")
+        check_yield("6", "21.6")
+        expect(page.locator("#binding")).to_contain_text("water, nutrients")
+        page.locator("#half").fill("0")
+        expect(page.locator("#error")).to_be_visible()
+        expect(page.locator("#error")).to_contain_text("positive")
+        expect(page.locator("#out")).to_be_hidden()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
+        page.locator("#reset").click()
+        check_yield("6", "18")
+        expect(page.locator("#half")).to_have_value("4")
+        expect(page.locator("#preset")).to_have_value("default")
+        expect(page.locator('#model a[href="./?q=marketable_target_iff#catalog"]')).to_be_visible()
+        assert not errors, errors
+        return
     if path == "reservoir.html":
         expect(page.locator("#need")).to_have_text("5")
         expect(page.locator("#tank")).to_have_text("12")
@@ -95,6 +144,21 @@ def check_page(page, url, path, width):
         expect(page.locator("#catalog-count")).not_to_have_text("Catalog unavailable")
         expect(page.locator(".theorem").first).to_be_visible()
         page.locator("#theorem-search").press("Escape")
+        page.locator("#theorem-search").fill("AgriLibTest.Nutrition")
+        page.locator("#theorem-role").select_option("regression-theorem")
+        expect(page.locator(".theorem .theorem-status").first).to_contain_text("REGRESSION PROOF")
+        page.locator("#catalog-clear").click()
+        expect(page.locator("#theorem-role")).to_have_value("")
+        page.locator("#catalog-more").click()
+        expect(page.locator(".theorem")).to_have_count(48)
+        page.goto(url + "?q=marketable_target_iff#catalog")
+        expect(page.locator("#theorem-search")).to_have_value("marketable_target_iff")
+        first = page.locator(".theorem").first
+        expect(first.locator("strong")).to_have_text("AgriLib.Yield.marketable_target_iff")
+        first.locator("summary").click()
+        expect(first.locator("pre")).to_contain_text("y < p")
+        expect(first.locator('a[href="tasks/#A065"]')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth") <= width + 1
         page.locator("#stock").fill("3")
         expect(page.locator("#shortage")).to_have_text("0")
         expect(page.locator("#verdict")).to_contain_text("physically feasible")
@@ -114,6 +178,10 @@ def main():
     # Run the test that ships with this checkout. Older PR heads predate the tool.
     subprocess.run(["node", str(Path(__file__).resolve().parents[1] / "docs/test_reservoir.js"),
                     str(root / "reservoir.html")], check=True)
+    subprocess.run(["node", str(Path(__file__).resolve().parents[1] / "docs/test_yield.js"),
+                    str(root / "yield.html")], check=True)
+    subprocess.run(["node", str(Path(__file__).resolve().parents[1] / "docs/test_seed.js"),
+                    str(root / "seed.html")], check=True)
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(root))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as playwright:

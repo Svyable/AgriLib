@@ -11,6 +11,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent.parent
 
 from lean_inventory import inventory
+from library_evidence import attach, describe
 
 def proof_receipts(root):
     """Load the historical receipt plus independent, source-bound overlays."""
@@ -90,7 +91,16 @@ def generate(root, commit):
             "matchedCount": len(matched),
             "sourceTheoremCount": sum(e["role"] == "source-theorem" for e in matched),
             "regressionTheoremCount": sum(e["role"] == "regression-theorem" for e in matched)})
-    return {"schema": 2, "inventoryCommit": commit,
+    for entry in entries:
+        if "role" not in entry:
+            entry["role"] = ("definition" if entry["kind"] == "def" else
+                             "regression-theorem" if entry["file"].startswith("AgriLibTest/") else
+                             "source-theorem")
+    replay = attach(root, entries, proof_batches)
+    if replay:
+        proof_summaries.append(replay[1])
+    describe(root, entries, proof_batches)
+    return {"schema": 2, "inventoryCommit": commit, "libraryAudit": replay[0] if replay else None,
             "proofReceipts": proof_summaries,
             "proofReceipt": {"proofCommit": receipts["proofCommit"], "ciRun": receipts["ciRun"],
                              "auditCount": receipts["auditCount"], "toolchain": receipts["toolchain"]},

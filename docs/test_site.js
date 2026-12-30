@@ -14,6 +14,7 @@ class Element {
     this.events = {};
     this.classList = { toggle() {} };
   }
+  focus() { this.focused = true; }
   addEventListener(n, fn) { this.events[n] = fn; }
   setAttribute(k, v) { this.attrs[k] = v; }
   append(...x) { this.children.push(...x); }
@@ -22,7 +23,8 @@ class Element {
 }
 const ids = ['stock','stock-value','shortage','cost','meter-fill','verdict','plot-guide',
   'plot-point','plot-label','proof-receipt','theorem-search','theorem-family',
-  'catalog-results','catalog-count'];
+  'catalog-results','catalog-count','theorem-role','catalog-more','catalog-clear',
+  'result-total','example-total','definition-total'];
 const nodes = Object.fromEntries(ids.map(id => [id, new Element()]));
 nodes.stock.value = '1';
 nodes['theorem-family'].value = 'all';
@@ -35,7 +37,7 @@ const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'utf8'), {
   document: {getElementById: x => nodes[x], createElement: t => new Element(t),
     currentScript: {dataset: {catalog: 'catalog-versioned.json'}}},
-  Number, Math, Set, fetch: async url => {
+  Number, Math, Set, URLSearchParams, location:{search:'?q=A007'}, history:{replaceState(){}}, fetch: async url => {
     assert.equal(url, 'catalog-versioned.json');
     return {ok: true, json: async () => data};
   }
@@ -52,6 +54,23 @@ vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'u
     assert.equal(nodes['plot-point'].attrs.cx, px);
     assert.equal(nodes['plot-point'].attrs.cy, py);
   }
+  const n = data.entries.length;
+  const query = nodes['theorem-search'], role = nodes['theorem-role'];
+  const more = nodes['catalog-more'], results = nodes['catalog-results'];
+  const reset = () => nodes['catalog-clear'].events.click({preventDefault(){}});
+  assert.equal(query.value, 'A007');
+  const seed = data.entries.filter(e => e.seedIds.includes('A007'));
+  assert.ok(seed.length > 1);
+  assert.equal(nodes['catalog-count'].textContent, seed.length + ' of ' + n + ' declarations');
+  reset();
+  assert.ok(query.focused);
+  assert.equal(results.children.length, Math.min(24,n));
+  for (let j=0; !more.hidden && j<n; j+=24) more.events.click();
+  assert.equal(results.children.length, n);
+  for (const [id,kind] of [['result-total','source-theorem'],['example-total','regression-theorem'],
+                           ['definition-total','definition']]) {
+    assert.equal(+nodes[id].textContent,data.entries.filter(e => e.role === kind).length);
+  }
   const checked = data.entries.filter(x=>x.status==='kernel-checked-definition').length;
   assert.equal(nodes['catalog-results'].children.filter(x=>x.children.some(y=>y.textContent==='KERNEL-CHECKED DEFINITION · NOT A THEOREM')).length, checked);
   const pinned = data.entries.filter(x=>x.status==='pinned-proof');
@@ -67,7 +86,26 @@ vm.runInNewContext(fs.readFileSync(require('path').join(__dirname, 'app.js'), 'u
     assert.ok(item.children.some(x=>x.href==='https://github.com/Svyable/AgriLib/actions/runs/'+e.ciRun));
     assert.equal(item.children.at(-1).href,'https://github.com/Svyable/AgriLib/blob/'+e.sourceCommit+'/'+e.file+'#L'+e.line);
   }
-  const n = data.entries.length;
+  for (const k of ['source-theorem','regression-theorem','definition','source-only']) {
+    role.value=k;
+    role.events.change();
+    const expected = data.entries.filter(e=>e.role===k || e.status===k).length;
+    assert.equal(nodes['catalog-count'].textContent, expected + ' of ' + n + ' declarations');
+  }
+  reset();
+  query.value='marketable_target_iff';
+  query.events.input();
+  const first = results.children[0];
+  assert.ok(first.children.some(x => x.textContent==='AgriLib.Yield.marketable_target_iff'));
+  const panel = first.children.find(x=>x.tag==='details');
+  assert.ok(panel.children.some(x=>x.tag==='pre' && x.textContent.includes('y < p')));
+  assert.ok(panel.children.some(x=>x.href==='tasks/#A065'));
+  if(data.libraryAudit) {
+    const covered = data.entries.filter(e=>e.libraryReplay);
+    assert.equal(covered.length, data.libraryAudit.matchedCount);
+    assert.ok(covered.every(e=>Array.isArray(e.axioms) && e.status!=='source-only'));
+  }
+  reset();
   assert.equal(nodes['catalog-count'].textContent, n + ' of ' + n + ' declarations');
   if (n) {
     const e = data.entries[0];
