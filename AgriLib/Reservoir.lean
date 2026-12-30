@@ -86,7 +86,7 @@ theorem need_step (d : Day) (ds : List Day) (b : ℕ) (s : ℝ) :
     need (d :: ds) b ≤ s ↔
       0 ≤ s ∧ ∀ x k, Step d b x k → need ds k ≤ s - x := by
   by_cases h : d.cost ≤ b
-  · simp only [need, if_pos h, max_le_iff]
+  · simp only [need, ite_eq_left h, max_le_iff]
     constructor
     · rintro ⟨⟨hs, hn⟩, hd⟩
       refine ⟨hs, ?_⟩
@@ -95,7 +95,7 @@ theorem need_step (d : Day) (ds : List Day) (b : ℕ) (s : ℝ) :
       have hn := hu d.normal b (Or.inl ⟨rfl, rfl⟩)
       have hd := hu d.stress (b - d.cost) (Or.inr ⟨h, rfl, rfl⟩)
       exact ⟨⟨hs, by linarith⟩, by linarith⟩
-  · simp only [need, if_neg h, max_le_iff]
+  · simp only [need, ite_eq_right h, max_le_iff]
     constructor
     · rintro ⟨hs, hn⟩
       refine ⟨hs, ?_⟩
@@ -203,14 +203,14 @@ theorem worst_front (ds : List Day) (b : ℕ) :
           exact Or.inr ⟨_, _, _, Or.inl ⟨rfl, rfl⟩, (ih b).1, rfl⟩
         · exact Or.inl (max_eq_left h)
       by_cases hc : d.cost ≤ b
-      · simp only [need, if_pos hc]
+      · simp only [need, ite_eq_left hc]
         rcases le_total (max 0 (d.normal + need ds b)) (d.stress + need ds (b - d.cost))
           with h | h
         · rw [max_eq_right h, Front]
           exact Or.inr ⟨_, _, _, Or.inr ⟨hc, rfl, rfl⟩, (ih _).1, rfl⟩
         · rw [max_eq_left h]
           exact hn
-      · simp only [need, if_neg hc]
+      · simp only [need, ite_eq_right hc]
         exact hn
     · intro z hz
       have hu := (need_step d ds b _).mp le_rfl

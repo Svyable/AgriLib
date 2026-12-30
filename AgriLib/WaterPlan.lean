@@ -94,7 +94,7 @@ variable {F : Type*} [Fintype F] (n : F → ℝ) (e : ℝ)
 
 /-- Achievable farm-level shortfalls after one common delivery loss. -/
 def Shortfalls : Set ℝ :=
-  {d | ∃ q (x : F → ℝ), CanRun p ds b q ∧ (∀ i, 0 ≤ x i) ∧
+  {d | ∃ q, ∃ x : F → ℝ, CanRun p ds b q ∧ (∀ i, 0 ≤ x i) ∧
     (∑ i, x i) = q * e ∧ allocationDeficit n x = d}
 
 /-- Exact minimum aggregate deficit over all diversions and all farm deliveries,
@@ -108,7 +108,7 @@ theorem least_shortfall [Nonempty F] (hp : Positive p) (hn : ∀ i, 0 ≤ n i)
     exact ⟨_, y, (canRun_iff p ds b hp _).mpr ⟨h0,le_rfl,hC⟩, hy, hs, hd⟩
   · rintro d ⟨q,x,hq,_,hs,rfl⟩
     have hv := mul_le_mul_of_nonneg_right ((canRun_iff p ds b hp q).mp hq).2.1 he
-    apply le_trans _ (allocationDeficit_ge_gap n x)
+    refine le_trans ?_ (allocationDeficit_ge_gap n x)
     rw [hs]
     exact max_le_max le_rfl (by linarith)
 
