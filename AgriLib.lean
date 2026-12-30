@@ -1,6 +1,9 @@
 -- SPDX-License-Identifier: 0BSD
 module
 
+public import AgriLib.SoilEstablishment
+public import AgriLib.YieldResponse
+public import AgriLib.HarvestPlan
 public import AgriLib.WaterSupply
 public import AgriLib.WaterTariff
 public import AgriLib.WaterDistribution
