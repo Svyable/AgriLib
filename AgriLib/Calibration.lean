@@ -1,7 +1,8 @@
 -- SPDX-License-Identifier: 0BSD
 module
 
-public import AgriLib.TimeConsistency
+public import AgriLib.Endpoint
+import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -72,15 +73,15 @@ theorem skip_mem (T : StopTree S) (k : ℕ) : skip T ∈ plans T k := by
     rw [skip, plans]
     exact Finset.mem_union_left _ (Finset.mem_image.mpr ⟨(_, _), Finset.mem_product.mpr ⟨il, ir⟩, rfl⟩)
 
-private def check : Plan → Bool
+def check : Plan → Bool
   | done => false
   | fork a _ _ => a
 
-private def left : Plan → Plan
+def left : Plan → Plan
   | done => done
   | fork _ x _ => x
 
-private def right : Plan → Plan
+def right : Plan → Plan
   | done => done
   | fork _ _ y => y
 
@@ -204,5 +205,126 @@ theorem nonneg (ht : 0 < τ) (k : ℕ) : 0 ≤ optimum u τ T p q k := by
   obtain ⟨a, _, _, _, ⟨x, hx, e⟩, _⟩ := optimal_timing u τ T p q k
   rw [← e]
   exact sub_nonneg.mpr (T.value_le p τ ht x (run_allows u τ T a p q x hx))
+
+
+omit [Fintype S] in
+theorem zero_unique (h : fits T s) (hz : usage s ≤ 0) : s = skip T := by
+  induction T generalizing s with
+  | stop x => cases s <;> simp_all [fits, skip]
+  | choose l r il ir | observe _ l r il ir =>
+    cases s with
+    | done => simp [fits] at h
+    | fork a x y =>
+      cases a with
+      | true => simp [usage] at hz
+      | false =>
+        simp only [fits] at h
+        simp only [usage, Bool.false_eq_true, ite_false, Nat.add_zero, max_le_iff] at hz
+        rw [skip, il x h.1 hz.1, ir y h.2 hz.2]
+
+theorem zero_budget : optimum u τ T p p 0 = damage u τ T p := by
+  obtain ⟨a, ha, ea⟩ := Finset.exists_mem_eq_inf' (show (plans T 0).Nonempty from
+    ⟨_, skip_mem T 0⟩) (fun b => loss u τ T b p p)
+  obtain ⟨hf, hz⟩ := (plans_exact T a 0).mp ha
+  have e : optimum u τ T p p 0 = loss u τ T a p p := ea
+  rw [zero_unique T a hf hz] at e
+  exact e.trans (skip_loss u τ T p)
+
+open Odds
+
+private theorem settled (v : Rule) (x m n : State → ℝ) :
+    run v τ (settle x) s m n = {x} := by
+  simp [settle, run]
+
+/-- Audit on the warning branch at the last instant before signing. -/
+def before : Plan :=
+  let finish := fork false done done
+  fork false (fork true finish finish) finish
+
+/-- Checking at settlement consumes the same allowance. -/
+def late : Plan :=
+  let finish := fork true done done
+  fork false (fork false finish finish) finish
+
+theorem timing_cost (a : ℝ) :
+    fits (contract a) before ∧ fits (contract a) late ∧ usage before = 1 ∧ usage late = 1 := by
+  simp [contract, settle, fits, before, late, usage]
+
+/-- An audit elsewhere cannot affect the contract. -/
+theorem classify (v : Rule) (a : ℝ) (m : State → ℝ) :
+    run v τ (contract a) s m m =
+      if check (left s) then restart normalizeCell τ (contract a) m
+      else restart v τ (contract a) m := by
+  rw [← skip_run normalizeCell τ (contract a) m m, ← skip_run v τ (contract a) m m]
+  unfold contract
+  cases h : check (left s) <;>
+    simp only [skip, run, settled, right, left, check, h, Bool.false_eq_true, ite_false,
+      ite_true, ite_self]
+
+theorem classify_loss (v : Rule) (a : ℝ) (m : State → ℝ) :
+    loss v τ (contract a) s m m =
+      if check (left s) then damage normalizeCell τ (contract a) m
+      else damage v τ (contract a) m := by
+  unfold loss damage
+  cases h : check (left s) <;> simp only [classify, h, Bool.false_eq_true, ite_false, ite_true]
+
+theorem late_loss (v : Rule) (a : ℝ) (m : State → ℝ) :
+    loss v τ (contract a) late m m = damage v τ (contract a) m := by
+  rw [classify_loss]
+  rfl
+
+/-- A single check suffices to reach the best result at any positive
+budget. Use it before signing exactly when the Bayesian alternative wins. -/
+theorem contract_optimum (v : Rule) (a : ℝ) (m : State → ℝ) (k : ℕ) :
+    optimum v τ (contract a) m m (k+1) =
+      min (damage v τ (contract a) m) (damage normalizeCell τ (contract a) m) := by
+  have hi : optimum v τ (contract a) m m (k+1) ≤ loss v τ (contract a) before m m := by
+    have h := timing_cost a
+    exact Finset.inf'_le (fun b => loss v τ (contract a) b m m)
+      ((plans_exact _ _ _).mpr ⟨h.1, by rw [h.2.2.1]; exact Nat.succ_le_succ (Nat.zero_le k)⟩)
+  rw [classify_loss] at hi
+  have hlo := antitone v τ (contract a) m m (Nat.zero_le (k+1))
+  rw [zero_budget] at hlo
+  refine le_antisymm (le_min hlo hi) ?_
+  obtain ⟨b, _, e⟩ := Finset.exists_mem_eq_inf' (show (plans (contract a) (k+1)).Nonempty from
+    ⟨_, skip_mem _ _⟩) (fun j => loss v τ (contract a) j m m)
+  apply le_trans _ e.ge
+  rw [classify_loss]
+  split
+  · exact min_le_right _ _
+  · exact min_le_left _ _
+
+/-- The original worst tail cost of a late check can exceed any fixed
+multiple of the optimally timed one-check cost, even under terminal repair. -/
+theorem timing_gap (C : ℝ) (ht : 0 < τ) (hu : τ ≤ 1) (hc : 1 ≤ C) :
+    ∃ (m : State → ℝ) (a : ℝ) (v : Rule),
+      (∀ i, 0 ≤ m i) ∧ (∑ i, m i = 1) ∧ Calibrated m v ∧
+      0 < (contract a).value m τ ∧
+      C * ((contract a).value m τ + optimum v τ (contract a) m m 1) <
+        (contract a).value m τ + loss v τ (contract a) late m m := by
+  have hC : 1 ≤ C / τ := (le_div_iff₀ ht).mpr (by rw [one_mul]; exact hu.trans hc)
+  obtain ⟨m, a, v, hn, hm, cal, _, _, hl, _, pos, x, hx, hbad⟩ :=
+    endpoint_failure τ (C / τ) ht hu hC
+  let W := contract a
+  obtain ⟨y, hy, ey⟩ := Finset.exists_mem_eq_sup' (restart_nonempty normalizeCell τ W m)
+    (fun z => tailMean m z τ - W.value m τ)
+  have hp := bayes_price τ W m hn hm ht hu y hy 0
+    (leaf_bound W hl y (restart_allows normalizeCell τ W m y hy))
+  simp only [sub_zero] at hp
+  have ha : W.value m τ + damage normalizeCell τ W m ≤ W.value m τ / τ := by
+    unfold damage
+    rw [ey]
+    apply (le_div_iff₀ ht).mpr
+    linarith
+  have hb : tailMean m x τ - W.value m τ ≤ damage v τ W m :=
+    Finset.le_sup' (fun z => tailMean m z τ - W.value m τ) hx
+  refine ⟨m, a, v, hn, hm, cal, pos, ?_⟩
+  rw [late_loss, contract_optimum τ v a m 0]
+  have hle := (add_le_add (le_refl (W.value m τ)) (min_le_right (damage v τ W m)
+    (damage normalizeCell τ W m))).trans ha
+  apply lt_of_le_of_lt (mul_le_mul_of_nonneg_left hle (zero_le_one.trans hc))
+  have eq : C * (W.value m τ / τ) = C / τ * W.value m τ := by ring
+  rw [eq]
+  exact hbad.trans_le (by change tailMean m x τ ≤ W.value m τ + damage v τ W m; linarith)
 
 end AgriLib.Risk.StopTree.Calibration

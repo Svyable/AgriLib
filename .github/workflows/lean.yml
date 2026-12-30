@@ -78,7 +78,7 @@ jobs:
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/OddsPrice.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/PathBudget.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/Calibration.lean").read_text(), re.M)
-          assert len(set(names)) == 113
+          assert len(set(names)) == 126
           for name in names:
               match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
               if match:

@@ -16,3 +16,16 @@ import AgriLib.Calibration
 #print axioms AgriLib.Risk.StopTree.Calibration.guarantee_iff
 #print axioms AgriLib.Risk.StopTree.Calibration.antitone
 #print axioms AgriLib.Risk.StopTree.Calibration.nonneg
+#print axioms AgriLib.Risk.StopTree.Calibration.zero_unique
+#print axioms AgriLib.Risk.StopTree.Calibration.zero_budget
+#print axioms AgriLib.Risk.StopTree.Calibration.before
+#print axioms AgriLib.Risk.StopTree.Calibration.late
+#print axioms AgriLib.Risk.StopTree.Calibration.timing_cost
+#print axioms AgriLib.Risk.StopTree.Calibration.classify
+#print axioms AgriLib.Risk.StopTree.Calibration.classify_loss
+#print axioms AgriLib.Risk.StopTree.Calibration.late_loss
+#print axioms AgriLib.Risk.StopTree.Calibration.contract_optimum
+#print axioms AgriLib.Risk.StopTree.Calibration.timing_gap
+#print axioms AgriLib.Risk.StopTree.Calibration.check
+#print axioms AgriLib.Risk.StopTree.Calibration.left
+#print axioms AgriLib.Risk.StopTree.Calibration.right
