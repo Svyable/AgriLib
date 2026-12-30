@@ -16,7 +16,7 @@ open AgriLib.Cooperative.Sharing AgriLib.Logistics AgriLib.SeasonsStorage
 
 theorem road_freight (x : ℝ) :
     freight (fun _ _ => 1) (fun _ _ => 3) (road x) = 3 * x := by
-  simp [freight, routeCost, road] <;> ring
+  simp [freight, routeCost, road]; ring
 
 /-- With four tonnes of required transfer and nonnegative freight, $12 is
 the exact cheapest physically feasible plan at every adequate road capacity. -/
