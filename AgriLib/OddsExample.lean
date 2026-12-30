@@ -184,12 +184,12 @@ private theorem shape (a : ℝ) (ha : 0 ≤ a) (d : ℕ) :
 /-- For every positive depth and every target B in [1,K^depth/τ),
 a unit-loss tree has positive commitment cost and a restart exactly B
 times as expensive. The claim is sharpness as a supremum. -/
-theorem sharp (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
+theorem sharp_chain (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
     (hb : 1 ≤ B) (h : B * τ < K^(d+1)) :
-    ∃ p : State → ℝ, ∃ W : StopTree State,
+    ∃ p : State → ℝ, ∃ a : ℝ, 0 ≤ a ∧ let W := chain a (d+1);
       (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 ∧ W.observations = d+1 ∧ W.PositiveLeaves ∧
       (∀ y, W.Allows y → ∀ i, y i ≤ 1) ∧ 0 < W.value p τ ∧
-      ∃ x ∈ restart (tilt K) τ W p, tailMean p x τ = B * W.value p τ := by
+      insured a ∈ restart (tilt K) τ W p ∧ tailMean p (insured a) τ = B * W.value p τ := by
   let P := K^(d+1)
   have bp := zero_lt_one.trans_le hb
   have pp : 0 < P := pow_pos (zero_lt_one.trans_le hk) _
@@ -262,7 +262,7 @@ theorem sharp (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤
     unfold a
     linarith only [mul_nonneg (mul_nonneg (mul_nonneg ht.le ht.le) bp.le) (mul_self_nonneg e)]
   obtain ⟨hd, hl⟩ := shape a (he.le.trans ae) (d+1)
-  refine ⟨p, W, hp, hs, hd, hl, ?_, he.trans_eq val.symm, insured a,
+  refine ⟨p, a, he.le.trans ae, hp, hs, hd, hl, ?_, he.trans_eq val.symm,
     take K τ a hk ht hu al d p hp hs (mul_pos ht he) odds, ?_⟩
   · intro y hy' i
     rcases (cases_chain a d y).mp hy' with rfl | rfl
@@ -270,6 +270,15 @@ theorem sharp (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤
     · unfold hazard; split <;> simp
   · rw [val, ey]
 
+
+theorem sharp (K τ B : ℝ) (d : ℕ) (hk : 1 ≤ K) (ht : 0 < τ) (hu : τ ≤ 1)
+    (hb : 1 ≤ B) (h : B * τ < K^(d+1)) :
+    ∃ p : State → ℝ, ∃ W : StopTree State,
+      (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 ∧ W.observations = d+1 ∧ W.PositiveLeaves ∧
+      (∀ y, W.Allows y → ∀ i, y i ≤ 1) ∧ 0 < W.value p τ ∧
+      ∃ x ∈ restart (tilt K) τ W p, tailMean p x τ = B * W.value p τ := by
+  obtain ⟨p, a, _, hp, hs, hd, hl, h1, h2, h3, h4⟩ := sharp_chain K τ B d hk ht hu hb h
+  exact ⟨p, chain a (d+1), hp, hs, hd, hl, h1, h2, insured a, h3, h4⟩
 
 /-- Exact test for a proposed approximation factor C ≥ 1. The lower
 direction needs only four states, two actions and a repeated binary signal. -/

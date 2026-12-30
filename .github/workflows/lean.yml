@@ -55,7 +55,7 @@ jobs:
             sed 's/\.lean$//; s|/|.|g' | sort)
           lake build AgriLib AgriLibTest "${modules[@]}"
           # A056 depends on the tail lemmas beyond the seed definition audit.
-          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice AgriLib.BayesPrice AgriLib.OddsPrice AgriLib.OddsExample; do
+          for module in AgriLib.RobustTail AgriLibTest.RobustTail AgriLib.AdaptiveStop AgriLibTest.AdaptiveStop AgriLib.TimeConsistency AgriLib.UniversalPrice AgriLib.BayesPrice AgriLib.OddsPrice AgriLib.OddsExample AgriLib.Endpoint; do
             lake env lean -DwarningAsError=true "${module//.//}.lean"
             lake env leanchecker -v "$module"
           done
@@ -76,7 +76,7 @@ jobs:
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/BayesPrice.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/OddsPrice.lean").read_text(), re.M)
           names += re.findall(r"^#print axioms (\S+)", pathlib.Path("audit/PathBudget.lean").read_text(), re.M)
-          assert len(set(names)) == 85
+          assert len(set(names)) == 96
           for name in names:
               match = re.search(re.escape(f"'{name}' depends on axioms: [") + r"([^\]]*)\]", log)
               if match:
