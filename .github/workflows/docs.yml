@@ -31,6 +31,7 @@ jobs:
       - run: node docs/test_site.js "$RUNNER_TEMP/catalog.json"
       - run: node docs/test_tasks.js "$RUNNER_TEMP/catalog.json" docs/tasks.json
       - run: python3 docs/package_site.py --output "$RUNNER_TEMP/site" --commit "$(git rev-parse HEAD)"
+      - run: node docs/test_reservoir.js "$RUNNER_TEMP/site/reservoir.html"
       - name: Check mobile and desktop Pages controls
         if: github.event_name == 'pull_request'
         run: |
