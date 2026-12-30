@@ -109,11 +109,12 @@ theorem run_nonempty : (run u τ T s p q).Nonempty := by
   | stop x => simp [run]
   | choose l r il ir =>
     simp only [run]
+    generalize (if check s then p else q) = w
     split
     · exact il _ _ _
     split
     · exact ir _ _ _
-    exact (il _ _ _).mono Finset.subset_union_left
+    exact (il (left s) p w).mono Finset.subset_union_left
   | observe b l r il ir =>
     rw [run]
     exact ((il _ _ _).product (ir _ _ _)).image _
@@ -123,6 +124,7 @@ theorem run_allows (x : S → ℝ) (hx : x ∈ run u τ T s p q) : T.Allows x :=
   | stop y => simpa [run, Allows] using hx
   | choose l r il ir =>
     simp only [run] at hx
+    generalize (if check s then p else q) = w at hx
     rw [Allows]
     split at hx
     · exact Or.inl (il _ _ _ _ hx)
@@ -255,8 +257,8 @@ theorem classify (v : Rule) (a : ℝ) (m : State → ℝ) :
       else restart v τ (contract a) m := by
   rw [← skip_run normalizeCell τ (contract a) m m, ← skip_run v τ (contract a) m m]
   unfold contract
-  cases h : check (left s) <;>
-    simp [skip, run, settled, right, left, check, h]
+  cases h : check (left s) <;> cases ha : check s <;>
+    simp only [run, settled, h, ha] <;> rfl
 
 theorem classify_loss (v : Rule) (a : ℝ) (m : State → ℝ) :
     loss v τ (contract a) s m m =
