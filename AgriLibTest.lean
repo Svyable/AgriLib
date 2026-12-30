@@ -17,3 +17,6 @@ public import AgriLibTest.ReportCredit
 public import AgriLibTest.CreditLine
 public import AgriLibTest.DownsideReport
 public import AgriLibTest.TailCertificate
+public import AgriLibTest.WaterSupply
+public import AgriLibTest.WaterTariff
+public import AgriLibTest.WaterDistribution

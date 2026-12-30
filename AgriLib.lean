@@ -36,3 +36,6 @@ public import AgriLib.CreditLine
 public import AgriLib.ReportSpread
 public import AgriLib.TailCertificate
 public import AgriLib.Endpoint
+public import AgriLib.WaterSupply
+public import AgriLib.WaterTariff
+public import AgriLib.WaterDistribution
