@@ -40,7 +40,7 @@ def fits : StopTree S → Plan → Prop
   | .choose l r, fork _ x y | .observe _ l r, fork _ x y => fits l x ∧ fits r y
   | _, _ => False
 
-private def combine (a : Bool) (L R : Finset Plan) : Finset Plan :=
+def combine (a : Bool) (L R : Finset Plan) : Finset Plan :=
   (L ×ˢ R).image (fun z => fork a z.1 z.2)
 
 /-- Budget-indexed construction. The second product spends a check now. -/
@@ -108,8 +108,7 @@ theorem run_nonempty : (run u τ T s p q).Nonempty := by
   induction T generalizing s p q with
   | stop x => simp [run]
   | choose l r il ir =>
-    rw [run]
-    dsimp only
+    simp only [run]
     split
     · exact il _ _ _
     split
@@ -123,8 +122,7 @@ theorem run_allows (x : S → ℝ) (hx : x ∈ run u τ T s p q) : T.Allows x :=
   induction T generalizing s p q x with
   | stop y => simpa [run, Allows] using hx
   | choose l r il ir =>
-    rw [run] at hx
-    dsimp only at hx
+    simp only [run] at hx
     rw [Allows]
     split at hx
     · exact Or.inl (il _ _ _ _ hx)
@@ -144,7 +142,7 @@ theorem skip_run : run u τ T (skip T) p q = restart u τ T q := by
   induction T generalizing p q with
   | stop x => simp [run, restart]
   | choose l r il ir | observe _ l r il ir =>
-    simp only [skip, run, check, left, right, Bool.false_eq_true, ite_false, il, ir, restart]
+    simp [skip, run, check, left, right, il, ir, restart]
 
 /-- Original risk above the ex ante commitment optimum. -/
 def loss : ℝ :=
@@ -258,15 +256,14 @@ theorem classify (v : Rule) (a : ℝ) (m : State → ℝ) :
   rw [← skip_run normalizeCell τ (contract a) m m, ← skip_run v τ (contract a) m m]
   unfold contract
   cases h : check (left s) <;>
-    simp only [skip, run, settled, right, left, check, h, Bool.false_eq_true, ite_false,
-      ite_true, ite_self]
+    simp [skip, run, settled, right, left, check, h]
 
 theorem classify_loss (v : Rule) (a : ℝ) (m : State → ℝ) :
     loss v τ (contract a) s m m =
       if check (left s) then damage normalizeCell τ (contract a) m
       else damage v τ (contract a) m := by
   unfold loss damage
-  cases h : check (left s) <;> simp only [classify, h, Bool.false_eq_true, ite_false, ite_true]
+  cases h : check (left s) <;> simp [classify, h]
 
 theorem late_loss (v : Rule) (a : ℝ) (m : State → ℝ) :
     loss v τ (contract a) late m m = damage v τ (contract a) m := by

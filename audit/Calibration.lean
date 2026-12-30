@@ -29,3 +29,4 @@ import AgriLib.Calibration
 #print axioms AgriLib.Risk.StopTree.Calibration.check
 #print axioms AgriLib.Risk.StopTree.Calibration.left
 #print axioms AgriLib.Risk.StopTree.Calibration.right
+#print axioms AgriLib.Risk.StopTree.Calibration.combine
