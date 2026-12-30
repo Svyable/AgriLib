@@ -28,13 +28,16 @@
   update();
 })();
 
-/* Search exact declaration names and summaries from a pinned source inventory. */
+/* Names, statements and verification evidence share a versioned manifest. */
 (async () => {
-  const receipt = document.getElementById('proof-receipt');
-  const query = document.getElementById('theorem-search');
-  const family = document.getElementById('theorem-family');
-  const results = document.getElementById('catalog-results');
-  const count = document.getElementById('catalog-count');
+  const byId = id => document.getElementById(id);
+  const receipt = byId('proof-receipt');
+  const query = byId('theorem-search');
+  const family = byId('theorem-family');
+  const role = byId('theorem-role');
+  const results = byId('catalog-results');
+  const count = byId('catalog-count');
+  const more = byId('catalog-more');
   const repo = 'https://github.com/Svyable/AgriLib';
   const catalogURL = document.currentScript?.dataset?.catalog || 'catalog.json';
   const make = (tag, value, cls) => {
@@ -43,90 +46,127 @@
     if (cls) el.className = cls;
     return el;
   };
+  const link = (label, url) => {
+    const el = make('a', label);
+    el.href = url;
+    return el;
+  };
+  const run = id => repo + '/actions/runs/' + id;
+  const params = new URLSearchParams(location.search);
+  query.value = params.get('q') || '';
   try {
     const response = await fetch(catalogURL);
-    if (!response.ok) throw new Error('catalog unavailable');
+    if (!response.ok) throw Error('catalog unavailable');
     const data = await response.json();
+    const entries = data.entries;
+    for (const [id, name] of [['result-total','source-theorem'],['example-total','regression-theorem'],
+                              ['definition-total','definition']]) {
+      byId(id).textContent = String(entries.filter(e => e.role === name).length);
+    }
+    const pinned = entries.filter(e => e.status === 'pinned-proof').length;
+    const checked = entries.filter(e => e.status === 'kernel-checked-definition').length;
     receipt.replaceChildren();
-    const matched = data.entries.filter(e => e.status === 'pinned-proof').length;
-    const batches = data.proofReceipts || [{...data.proofReceipt, receiptId:'starter-nutrition',
-      receiptPath:'proof-receipts.json', matchedCount:matched}];
-    receipt.append(make('strong', 'Pinned proof receipts'),
-      make('span', matched + ' matching theorem declarations · current inventory ' + data.inventoryCommit.slice(0, 12)));
-    for (const proof of batches) {
-      const label = proof.receiptId === 'starter-nutrition' ? 'Starter nutrition' : proof.receiptId;
-      receipt.append(make('strong', label), make('code', proof.proofCommit.slice(0, 12)),
-        make('span', (proof.namedAuditCount || proof.auditCount) + ' named standard-only audits · independent kernel replay'));
-      if (proof.sourceTheoremCount !== undefined) {
-        receipt.append(make('span', proof.sourceTheoremCount + ' source theorems · ' +
-          proof.regressionTheoremCount + ' regression/control theorems matched'));
-      }
-      if (proof.dependencyPinsMatch === false) receipt.append(make('span', 'Dependency pins stale · no current proof matches'));
-      const ci = make('a', 'View exact CI ↗');
-      ci.setAttribute('aria-label','View exact Lean proof CI run on GitHub for ' + label);
-      ci.href = repo + '/actions/runs/' + proof.ciRun;
-      const raw = make('a','Pinned receipt ↗');
-      raw.href = proof.receiptPath;
-      receipt.append(ci, raw);
+    receipt.append(make('strong', 'Source inventory ' + data.inventoryCommit.slice(0,12)),
+      make('span', pinned + ' matching proofs · ' + checked + ' checked definitions · ' +
+        (entries.length - checked - pinned) + ' source only'));
+    const replay = data.libraryAudit;
+    if (replay) {
+      receipt.append(make('strong', 'Full replay · ' + replay.toolchain),
+        make('span', replay.matchedCount + ' of ' + replay.auditCount + ' records match current files and imports'),
+        make('code', 'SHA-256 ' + replay.sha256));
     }
-    for (const f of [...new Set(data.entries.map(e => e.family))]) {
-      if (![...family.options].some(o => o.value === f)) {
-        const option = make('option', f);
-        option.value = f;
-        family.append(option);
-      }
+    for (const proof of data.proofReceipts) {
+      const label = ({'starter-nutrition':'Nutrition', irrigation:'Irrigation',
+        'lossy-route-inventory':'Lossy routes', library:'Additional proofs from full replay'})[proof.receiptId] || proof.receiptId;
+      receipt.append(make('strong', label + ' · ' + proof.proofCommit.slice(0,12)),
+        make('span', proof.sourceTheoremCount + ' source theorems · ' + proof.regressionTheoremCount + ' regressions'),
+        link('Verification run ↗',run(proof.ciRun)), link('Evidence (JSON)',proof.receiptPath));
     }
-    const checkedCount = data.entries.filter(e => e.status === 'kernel-checked-definition').length;
     if (data.definitionReceipt) {
-      receipt.append(make('span', checkedCount + ' of ' + data.definitionReceipt.auditCount +
-        ' definition receipts match exact source and dependency pins · follow-up targets are separate'));
-      const definitionCI = make('a','Definition verification CI ↗');
-      definitionCI.href = repo + '/actions/runs/' + data.definitionReceipt.ciRun;
-      receipt.append(definitionCI);
+      receipt.append(link('Original seed definition checks ↗',run(data.definitionReceipt.ciRun)));
     }
-    const manifest = make('a', 'Source manifest ↗');
-    manifest.href = catalogURL;
-    receipt.append(manifest);
-    const show = () => {
+    for (const f of [...new Set(entries.map(e => e.family))].sort()) {
+      const option = make('option', f);
+      option.value = f;
+      family.append(option);
+    }
+    const index = entries.map(e => ({e, text:[e.name,e.summary,e.family,e.statementExcerpt,e.file,e.status,
+      ...e.seedIds].join(' ').toLowerCase()}));
+    function card(e) {
+      const item = make('article', undefined, 'theorem');
+      const proof = e.status === 'pinned-proof';
+      const definition = e.status === 'kernel-checked-definition';
+      const status = proof ? (e.role === 'regression-theorem' ? 'PINNED REGRESSION PROOF · MATCHED SOURCE' :
+        'PINNED PROOF · MATCHED SOURCE') : definition ? 'KERNEL-CHECKED DEFINITION · NOT A THEOREM' :
+        'SOURCE ONLY · NO MATCHING RECEIPT';
+      item.append(make('span', e.family.toUpperCase(), 'tag'), make('strong', e.name),
+        make('span',status,'theorem-status ' + (proof ? 'verified' : definition ? 'definition' : 'discovered')),
+        make('p', e.summary));
+      const detail = make('details', undefined, 'evidence');
+      detail.append(make('summary','Lean source and evidence'), make('pre',e.statementExcerpt),
+        make('p','Source excerpt · open the module for imports and section variables.'));
+      if (e.axioms) detail.append(make('p','Axioms · ' + (e.axioms.join(', ') || 'none')));
+      if (e.libraryReplay) detail.append(link('Full replay ↗', run(replay.ciRun)));
+      for (const task of e.seedIds) detail.append(link(task + ' · original question','tasks/#' + task));
+      detail.append(link('Link to this entry','./?q=' + encodeURIComponent(e.name) + '#catalog'));
+      item.append(detail);
+      if (e.file.endsWith('/SoilEstablishment.lean') && e.seedIds.some(id => id==='A007' || id==='A008')) {
+        item.append(link('Seed Desk →','seed.html'));
+      } else if (e.file.endsWith('/HarvestPlan.lean') || (e.file.endsWith('/YieldResponse.lean') &&
+          e.seedIds.some(id=>['A061','A062','A065'].includes(id)))) {
+        item.append(link('Yield Desk →','yield.html'));
+      } else if (e.file.endsWith('/Reservoir.lean')) {
+        item.append(link('Reservoir Desk →','reservoir.html'));
+      }
+      if (proof || definition) item.append(link('Verification run ↗', run(e.ciRun)));
+      item.append(link(proof || definition ? 'Pinned Lean source ↗' : 'Discovered source ↗',
+        repo + '/blob/' + e.sourceCommit + '/' + e.file + '#L' + e.line));
+      return item;
+    }
+    let matches, shown;
+    function nextPage() {
+      const page = matches.slice(shown, shown + 24);
+      for (const {e} of page) results.append(card(e));
+      shown += page.length;
+      more.hidden = shown >= matches.length;
+      more.textContent = 'Show more results · ' + (matches.length - shown) + ' remaining';
+    }
+    function show() {
       const term = query.value.trim().toLowerCase();
-      const selected = family.value;
-      const matches = data.entries.filter(e =>
-        (selected === 'all' || e.family === selected) &&
-        (e.name + ' ' + e.summary + ' ' + e.family + ' ' + e.statementExcerpt + ' ' + e.status).toLowerCase().includes(term)
-      );
-      count.textContent = matches.length + ' of ' + data.entries.length + ' declarations';
+      const task = /^a\d{3}$/.test(term);
+      matches = index.filter(({e,text}) =>
+        (family.value === 'all' || e.family === family.value) &&
+        (!role.value || e.role === role.value || e.status === role.value) &&
+        (task ? e.seedIds.includes(term.toUpperCase()) : text.includes(term)));
+      // Fully qualified names and short names should lead their own search results.
+      const rank = e => term && (e.name.toLowerCase() === term || e.name.toLowerCase().endsWith('.' + term))
+        ? 0 : e.role === 'source-theorem' ? 1 : e.role === 'definition' ? 2 : 3;
+      matches.sort((a,b) => rank(a.e) - rank(b.e));
+      count.textContent = matches.length + ' of ' + entries.length + ' declarations';
+      shown = 0;
       results.replaceChildren();
-      if (!matches.length) {
-        results.append(make('p', 'No matching declarations. Try a different search or family.'));
-      }
-      for (const e of matches) {
-        const item = make('article', undefined, 'theorem');
-        const pinned = e.status === 'pinned-proof';
-        const checked = e.status === 'kernel-checked-definition';
-        item.append(make('span', e.family.toUpperCase(), 'tag'), make('strong', e.name),
-          make('span', pinned ? (e.role === 'regression-theorem' ? 'PINNED REGRESSION PROOF · MATCHED SOURCE' : 'PINNED PROOF · MATCHED SOURCE') : checked ? 'KERNEL-CHECKED DEFINITION · NOT A THEOREM' : 'SOURCE ONLY · NO MATCHING RECEIPT',
-            'theorem-status ' + (pinned ? 'verified' : checked ? 'definition' : 'discovered')),
-          make('p', e.summary));
-        const link = make('a', pinned || checked ? 'Pinned Lean source ↗' : 'Discovered source ↗');
-        link.href = repo + '/blob/' + e.sourceCommit + '/' + e.file + '#L' + e.line;
-        if (pinned) {
-          const proofLink = make('a','Exact proof run ↗');
-          proofLink.href = repo + '/actions/runs/' + e.ciRun;
-          item.append(proofLink);
-        }
-        item.append(link);
-        results.append(item);
-      }
-    };
-    query.addEventListener('input', show);
-    query.addEventListener('keydown', event => { if (event.key === 'Escape') { query.value = ''; show(); } });
-    family.addEventListener('change', show);
+      results.scrollTop = 0;
+      if (!matches.length) results.append(make('p','No matches. Try a different search or clear the filters.'));
+      nextPage();
+    }
+    query.addEventListener('input',show);
+    query.addEventListener('keydown',event => { if (event.key === 'Escape') { query.value = ''; show(); } });
+    family.addEventListener('change',show);
+    role.addEventListener('change',show);
+    more.addEventListener('click',nextPage);
+    byId('catalog-clear').addEventListener('click',event => {
+      event.preventDefault();
+      query.value = '';
+      family.value = 'all';
+      role.value = '';
+      history.replaceState(null,'','./#catalog');
+      show();
+      query.focus();
+    });
     show();
   } catch (e) {
-    receipt.textContent = 'Catalog could not load. Open the source manifest directly.';
-    const link = make('a', ' Open manifest ↗');
-    link.href = catalogURL;
-    receipt.append(link);
+    receipt.textContent = 'Catalog could not load.';
+    receipt.append(link(' Open manifest ↗',catalogURL));
     count.textContent = 'Catalog unavailable';
   }
 })();

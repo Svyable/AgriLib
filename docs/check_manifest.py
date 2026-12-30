@@ -135,3 +135,10 @@ for manifest in sorted((ROOT / "docs/proof-receipts.d").glob("*.json")):
         assert set(link["theoremEvidence"]) <= names and link["note"]
     print(f"Overlay {overlay['receiptId']}: {len(names)} pinned theorem entries ({overlay['sourceTheoremCount']} source, "
           f"{overlay['regressionTheoremCount']} regression), {len(audited)} audit names; raw seed status unchanged.")
+
+# The artifact is intentionally kept byte-for-byte as uploaded by Lean verification.
+from library_evidence import RECEIPT, DIGEST, decode, verify_history
+record = decode((ROOT / "docs" / RECEIPT).read_bytes(), (ROOT / "docs" / DIGEST).read_text().strip())
+verify_history(ROOT, record)
+print("Whole-library replay matches historical source, configuration and audit for",
+      len(record["entries"]), "declarations at", record["proofCommit"])

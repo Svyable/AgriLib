@@ -1,0 +1,153 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: 0BSD. Original examples and text dedicated under CC0-1.0. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seed Desk · AgriLib</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5vw 40px;max-width:1190px;color:#123e35;background:#fbfaf4;font:16px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid #d7dfd5;padding-block:12px;margin-bottom:36px}
+nav a{display:flex;align-items:center;min-height:44px;text-decoration:none}
+nav a:first-child{font-size:22px;font-weight:800}
+a{color:#125e45;font-weight:650;text-underline-offset:.22em}
+a:hover{text-decoration:underline}
+h1,h2,p{margin:0}
+h1,h2,strong{font:400 32px/1.1 Georgia,serif;letter-spacing:-.03em}
+h1{font-size:clamp(42px,6vw,68px);margin:8px 0 16px}
+h2{font-size:27px}
+.kicker{font-size:12px;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+.lead{font-size:18px;max-width:65ch;color:#48635a}
+.grid{display:grid;grid-template-columns:minmax(325px,1fr) minmax(0,1.65fr);gap:20px;margin:26px 0;align-items:start}
+.panel{padding:clamp(18px,2vw,28px);border:1px solid #d7dfd5;background:white;border-radius:15px;min-width:0}
+label{display:flex;margin-top:20px;justify-content:space-between;gap:6px;font-weight:600;font-size:15px}
+input,button{border:1px solid #9cb2a5;border-radius:7px;background:#fff;color:inherit;font:inherit;padding:8px;min-height:44px;max-width:100%}
+input{display:block;margin:5px 0;width:100%;accent-color:#15644d}
+input[type=range]{cursor:pointer;margin:0;padding:0}
+button{font-size:14px;font-weight:650;padding-inline:13px;cursor:pointer}
+button:hover{background:#e9efdf}
+:focus-visible{outline:3px solid #bd631f;outline-offset:3px}
+.hint{font-size:14px;color:#49655c}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:18px;color:white;background:#103d35;overflow-wrap:anywhere}
+.metrics .kicker{color:#c3e4c4}
+strong{display:block;margin-top:5px;line-height:1.1;font-size:clamp(35px,4vw,48px)}
+#fraction{grid-column:1/-1;color:#d7ece3}
+.plot{margin-top:16px}
+.bar{height:14px;border-radius:5px;background:#edf1e9;margin:6px 0 15px;overflow:hidden}
+.bar i{display:block;background:#487a6a;height:100%}
+#established-bar{background:#ca9434}
+#verdict,#error{background:#f8eed7;color:#69430d;margin:15px 0;padding:14px;border-radius:9px;font-weight:600;overflow-wrap:anywhere}
+#verdict.ok{background:#e4f2e7;color:#0d563e}
+#model p{max-width:80ch;margin-top:14px}
+#results{min-width:0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.lead{font-size:16px}nav{margin-bottom:24px}}
+@media(max-width:480px){.metrics{grid-template-columns:1fr}nav a{font-size:14px}.row{font-size:14px}}
+</style>
+</head>
+<body>
+<nav><a href="./">AgriLib</a><a href="yield.html">Yield Desk →</a></nav>
+<main>
+<div class="kicker">Establishment · A007 and A008</div>
+<h1>Seed Desk</h1>
+<p class="lead">How much seed meets a target expected stand if germination and survival both reach their lowest allowed rates? Move either limit to see where plants are lost.</p>
+<noscript>Enable JavaScript to compare scenarios. The formula and assumptions appear below.</noscript>
+<div class="grid">
+<section class="panel">
+<div class="row"><h2>Trial sowing</h2><button id="reset">Reset</button></div>
+<label for="target">Target expected plants</label><input inputmode="numeric" id="target" value="200">
+<label for="trial">Seeds sown</label><input inputmode="numeric" id="trial" value="250">
+<label for="g">Minimum germination <output for="g" id="g-label">80%</output></label>
+<input type="range" min="0" max="100" value="80" id="g">
+<label for="s">Minimum survival <output for="s" id="s-label">50%</output></label>
+<input type="range" min="0" max="100" value="50" id="s">
+<p class="hint">Survival is the fraction of germinated seedlings that establish. Each rate may rise to 100%.</p>
+<p id="error" role="alert" hidden></p>
+</section>
+<div id="results" hidden>
+<div class="panel metrics" aria-live="polite">
+<div><div class="kicker">Whole seeds needed</div><strong id="need"></strong></div>
+<div><div class="kicker">Germination alone</div><strong id="alone"></strong></div>
+<p id="fraction"></p>
+</div>
+<section class="panel plot">
+<h2>At both lower limits</h2>
+<p id="verdict" role="status"></p>
+<div class="row">Seeds sown <b id="seeds"></b></div><div class="bar"><i id="seeds-bar"></i></div>
+<div class="row">Expected sprouts <b id="sprouts"></b></div><div class="bar"><i id="sprouts-bar"></i></div>
+<div class="row">Expected stand <b id="established"></b></div><div class="bar"><i id="established-bar"></i></div>
+<div class="row"><button id="apply">Try the minimum</button><button id="lower">Try one fewer</button></div>
+</section>
+</div>
+</div>
+<section class="panel" id="model">
+<div class="kicker">Scope of the evidence</div>
+<h2>Where the threshold comes from</h2>
+<p>For a target T and positive lower fractions g and s, the least divisible quantity is T / (g × s). The smallest expected stand for n seeds is n × g × s. Every allowed pair of rates gives at least that much, and the two lower limits can occur together.</p>
+<p>Lean proves the <a href="./?q=least_robust_seedRequirement#catalog">divisible threshold</a> and the <a href="./?q=sharp_stand#catalog">499 versus 500 example</a>. The browser rounds up for whole seeds and separately handles zero rates. “Germination alone” assumes every germinated seedling survives.</p>
+<p>This illustration uses supplied rates. A bound on the expected stand gives no guarantee about a realized harvest. Local rates and suitability need independent evidence.</p>
+</section>
+</main>
+<script id="engine">
+"use strict";
+// Integer scale of 10,000. At the form limits, every product fits below 2^53.
+function stand(t,n,g,s) {
+  for(const [value,cap,label] of [[t,1000000,"Target"],[n,10000000000,"Seeds"],
+    [g,100,"Germination"],[s,100,"Survival"]]) {
+    if (!Number.isInteger(value) || value<0 || value>cap)
+      throw Error(label+" must be a whole number between 0 and "+cap+".");
+  }
+  const goal=t*10000, rate=g*s;
+  function ceiling(r) {
+    if (!goal) return 0;
+    if (!r) return null;
+    const rem=goal%r;
+    return (goal-rem)/r+(rem?1:0);
+  }
+  const minimum=ceiling(rate);
+  let a=goal, b=rate;
+  while(b) [a,b]=[b,a%b];
+  const exact=!goal ? "0" : !rate ? null : goal%rate ? (goal/a)+"/"+(rate/a) : String(minimum);
+  return {minimum,alone:ceiling(g*100),exact,goal,seeds:n*10000,sprouts:n*g*100,established:n*rate};
+}
+</script>
+<script>
+const el=id=>document.getElementById(id);
+const write=(id,value)=>el(id).textContent=value;
+const digits=id=>/^\d+$/.test(el(id).value.trim()) ? Number(el(id).value) : NaN;
+const fmt=x=>String(x/10000);
+function update(){
+  const g=digits("g"), s=digits("s");
+  write("g-label",g+"%");
+  write("s-label",s+"%");
+  let r;
+  try{r=stand(digits("target"),digits("trial"),g,s);}
+  catch(e){write("error",e.message);el("error").hidden=false;el("results").hidden=true;return;}
+  el("error").hidden=true;
+  el("results").hidden=false;
+  write("need",r.minimum??"None");
+  write("alone",r.alone??"None");
+  write("fraction",r.exact===null?"A zero lower rate rules out any positive target.":
+    "Exact divisible minimum · "+r.exact+" seeds");
+  el("apply").disabled=r.minimum===null;
+  el("lower").disabled=!r.minimum;
+  for(const [id,delta] of [["apply",0],["lower",1]]){
+    el(id).onclick=()=>{el("trial").value=String(r.minimum-delta);update();};
+  }
+  const gap=r.goal-r.established;
+  el("verdict").classList.toggle("ok",gap<=0);
+  write("verdict",gap>0?"Expected stand falls short by "+fmt(gap)+".":
+    gap===0?"Expected stand meets the target exactly.":"Expected stand exceeds the target by "+fmt(-gap)+".");
+  for(const k of ["seeds","sprouts","established"]){
+    write(k,fmt(r[k]));
+    el(k+"-bar").style.width=(r.seeds?100*r[k]/r.seeds:0)+"%";
+  }
+}
+const inputs=document.querySelectorAll("input");
+for(const input of inputs) input.addEventListener("input",update);
+el("reset").onclick=()=>{for(const input of inputs) input.value=input.defaultValue;update();};
+update();
+</script>
+</body>
+</html>

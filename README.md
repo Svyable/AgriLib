@@ -4,6 +4,31 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 
 [Project website](https://svyable.github.io/AgriLib/) · [Build status](https://github.com/Svyable/AgriLib/actions/workflows/lean.yml) · [LibLicense](LIBLICENSE.md)
 
+## Find a result
+
+[Search the catalog](https://svyable.github.io/AgriLib/#catalog) by farm decision, Lean declaration, module or task ID. Each result links to the relevant source revision. Open its evidence panel for the statement, axiom dependencies and verification run. [The JSON inventory](https://svyable.github.io/AgriLib/catalog.json) separates theorems in the library, regression proofs, and definitions.
+
+| Decision | What the model can establish | Explore |
+| --- | --- | --- |
+| Establish a stand | Least seed quantity that achieves a target expected stand across a specified range of germination and conditional survival | [Seed Desk](https://svyable.github.io/AgriLib/seed.html) |
+| Deliver a marketable harvest | Feasibility and least input for separate parcel contracts, after grading and loss | [Yield Desk](https://svyable.github.io/AgriLib/yield.html) |
+| Allocate water | Pump, electricity, budget and delivery constraints | [Irrigation plan](docs/irrigation.md) |
+| Withstand dry dates | Minimum opening stock and storage capacity | [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html) |
+| Fund a crop forecast | Cost of additional reports, credit constraints and risk | [Report Budget](https://svyable.github.io/AgriLib/report-budget.html) |
+| Cover minimum nutrition | Feasibility, a lower bound on repair cost and an attaining example | [Nutrition explorer](https://svyable.github.io/AgriLib/#explore) |
+
+Lean checks the mathematics under stated hypotheses. Field measurements, parameter estimation, and the suitability of a curve for a particular crop need separate evidence. The interactive examples use hypothetical values.
+
+## From sowing to a sales target
+
+**Stand establishment.** In the [worked stand example](AgriLibTest/SoilEstablishment.lean), the target is 200 expected plants. At 80% germination alone the calculation gives 250 seeds. If survival after germination can fall to 50%, the least robust amount is 500. At both lower endpoints 499 seeds fall short. The [general result](AgriLib/SoilEstablishment.lean) permits every pair of rates in the given rectangle. It is an expected-count guarantee with divisible seed quantities. The browser separately rounds up for whole seeds. Run the Seed Desk test with Node on docs/test_seed.js to check both sides of the integer threshold.
+
+**Marketable yield.** In the [five-hectare example](AgriLibTest/HarvestPlan.lean), 80% passes grade and 90% of that survives handling. A target of 21.6 tonnes requires gross yield of 6 tonnes per hectare. The assumed response is 10f/(4+f), with additional yield ceilings of 7 and 8. At f = 4, the saleable harvest is 18 tonnes. The minimum rate is f = 6, or 30 total input units. No finite rate can reach a gross yield of 10.
+
+[HarvestPlan](AgriLib/HarvestPlan.lean) proves the budget threshold for any finite family of separate contracts. For each parcel divide its target by area, grade fraction and retained fraction to get gross yield y. With positive potential P, positive half-saturation H and positive conversion, y must fit both ceilings and satisfy y < P. The minimum total input is the sum of area × H × y / (P − y). Surplus on one parcel cannot satisfy a different contract in this model.
+
+Run `node docs/test_yield.js` to check the browser arithmetic against direct forward calculations, including ties, total loss and the strict asymptote.
+
 ## [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html)
 
 Plan a season with a limited number or total cost of dry dates. [The offline calculator](docs/reservoir.html) separates minimum starting stock from minimum storage capacity. It returns the dates behind both limits, simulates daily spill and shortages, and exports a JSON record in integer litres. The [Lean model](https://github.com/Svyable/AgriLib/pull/42) treats water as divisible and permits free spill after each date's flows. Use hypothetical or locally validated inputs.
@@ -12,7 +37,7 @@ Plan a season with a limited number or total cost of dry dates. [The offline cal
 
 Run `node docs/test_reservoir.js` to compare the browser calculation with direct enumeration of affordable weather histories. These are independent numerical tests of the implementation.
 
-## First verified module: finite nutrition and usable supply
+## Finite nutrition and usable supply
 
 For a finite collection of foods with nonnegative nutrient yields, let `A` denote the nutrient matrix, `r` the minimum requirements, `u` usable stocks, and `x` a divisible basket. The constraints are
 
@@ -31,11 +56,15 @@ The two-food regression proves that one required nutrient is initially short by 
 
 These results concern nonnegative yields, minimum-only nutrient requirements, nonnegative stocks, and independent stock limits. They are not clinical nutritional recommendations, nor a calibrated model of a real community.
 
-## Community seed: 100 definitions and 100 original proof targets
+## Community tasks
 
-The ten new domain modules supply 100 explicit definitions in soil and crop establishment, seasons and storage, irrigation, nutrition, farm finance, risk, yield, production, logistics and cooperative affordability. The original follow-up mathematical statements are proposals, not asserted as theorems by the manifest. It is not a live claim/completion tracker: check current issues, PRs and source before starting. The inventory has 42 starter, 44 intermediate and 14 advanced entries. Browse the [community task catalog](https://svyable.github.io/AgriLib/tasks/) and [machine-readable task manifest](docs/tasks.json). Run `python3 docs/check_tasks.py` to confirm exact declaration-to-task correspondence.
+The ten domain modules supply 100 explicit definitions in soil and crop establishment, seasons and storage, irrigation, nutrition, farm finance, risk, yield, production, logistics and cooperative affordability. The original follow-up mathematical statements are proposals, not asserted as theorems by the manifest. It is not a live claim/completion tracker: check current issues, PRs and source before starting. The inventory has 42 starter, 44 intermediate and 14 advanced entries. Browse the [community task catalog](https://svyable.github.io/AgriLib/tasks/) and [machine-readable task manifest](docs/tasks.json). Run `python3 docs/check_tasks.py` to confirm exact declaration-to-task correspondence.
 
-## Start contributing
+## Reproduce the checks
+
+[The full audit](docs/library-audit.json) records a proof revision, workflow run, configuration and module hashes, and the exact axiom set for each catalog entry. [Its digest](docs/library-audit.sha256) must match the FULL AUDIT line in that run. The audit covers public, named theorem, lemma and def entries detected by [the scanner](docs/lean_inventory.py) in AgriLib and AgriLibTest. Structures, private helpers and anonymous examples are outside these counts. Lean also checks imported project code during replay.
+
+To reproduce the historical verification, check out the proofCommit from the JSON in a clean clone before building. For the current tree use the commands below.
 
 Requires Lean 4.36.0 and the pinned Mathlib revision. Install [Lean](https://lean-lang.org/lean4/doc/setup.html), then:
 
@@ -44,22 +73,19 @@ git clone https://github.com/Svyable/AgriLib.git
 cd AgriLib
 lake exe cache get
 lake build
-lake env leanchecker -v AgriLib.Nutrition
-lake env leanchecker -v AgriLibTest.Nutrition
+python3 audit/test_library.py
+python3 audit/library.py --output /tmp/agrilib-audit.json
 ```
 
-Read the [contribution guide](CONTRIBUTING.md) for the claim-first convention, four beginner/intermediate starting points, targeted cache, warning-fatal audit and fresh-replay commands. Field professionals can start from the [Lightcone Field Desk](https://svyable.github.io/lightcone/libs/field/) without Lean. Start with a narrow statement and show the economic interpretation, assumptions, and a sharp or falsifying example. Use existing Mathlib definitions, keep files modular, and distinguish a proof from a numerical experiment. CI independently checks the imports and named theorem axioms.
+The audit runs named axiom checks and a fresh kernel replay of AgriLibTest. Local runs record a zero workflow ID. Compare declaration names, axiom sets and dependency hashes when replaying the same revision.
 
-## Roadmap
+Read the [contribution guide](CONTRIBUTING.md) for the claim-first convention, worked examples, targeted cache, warning-fatal audit and fresh-replay commands. Field professionals can start from the [Lightcone Field Desk](https://svyable.github.io/lightcone/libs/field/) without Lean. Start with a narrow statement and show the economic interpretation, assumptions, and a sharp or falsifying example. Use existing Mathlib definitions, keep files modular, and distinguish a proof from a numerical experiment. CI independently checks the imports and named theorem axioms.
 
-1. **Nutrition:** physical feasibility and sharp supply certificates (starter module).
-2. **Seasonality:** storage, spoilage, and time-dependent stocks.
-3. **Production:** land, water, labor, energy, and agricultural output.
-4. **Farm finance:** seasonal liquidity and procurement limits.
-5. **Distribution:** transportation constraints and shared infrastructure.
-6. **Integration:** use MathEconLib's native optimization/economic interfaces as they become available in released dependencies, rather than duplicating its general-purpose LP or Bellman machinery.
+## Reuse and extensions
 
-A related upstream research program exists in [MathEconLib](https://github.com/matheconlib/matheconlib) (e.g. [diet feasibility and prices #1522](https://github.com/matheconlib/matheconlib/pull/1522), [supply repair #1557](https://github.com/matheconlib/matheconlib/pull/1557)). These are contextual references and **not dependencies of this starter**; consult each linked PR for its actual current status.
+A useful contribution starts with an assumption that changes an answer. Examples include correlated losses across parcels, a shared sales contract that permits substitution between farms, or integer seed packets. State the new constraint, prove how it changes the existing threshold and exhibit a case where the old answer fails.
+
+A related upstream research program exists in [MathEconLib](https://github.com/matheconlib/matheconlib) (e.g. [diet feasibility and prices #1522](https://github.com/matheconlib/matheconlib/pull/1522), [supply repair #1557](https://github.com/matheconlib/matheconlib/pull/1557)). Consult each linked PR for its current status. The core dependency lock is in [lake-manifest.json](lake-manifest.json).
 
 ## License
 

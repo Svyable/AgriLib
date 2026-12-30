@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: 0BSD
 """Check local anchors/assets and validate that the source catalog is reachable in the site."""
 from html.parser import HTMLParser
+from urllib.parse import urlsplit, parse_qs
 import json
 from pathlib import Path
 
@@ -22,11 +23,15 @@ class Site(HTMLParser):
 site = Site()
 site.feed((ROOT / "index.html").read_text())
 for ref in site.refs:
-    if ref.startswith("#"):
-        assert ref[1:] in site.ids, ref
+    u = urlsplit(ref)
+    if not u.scheme and u.path in ("", "./"):
+        assert not u.fragment or u.fragment in site.ids, ref
+        if u.query:
+            assert parse_qs(u.query).get("q") and u.fragment == "catalog", ref
     elif not ref.startswith("https://") and ref not in ("./", "catalog.json"):
         assert (ROOT / ref).exists(), ref
-assert {"theorem-search", "theorem-family", "catalog-results", "proof-receipt",
+assert {"theorem-search", "theorem-family", "theorem-role", "catalog-more", "catalog-clear",
+        "result-total", "example-total", "definition-total", "catalog-results", "proof-receipt",
         "stock", "stock-value", "shortage", "cost", "verdict", "plot-point"} <= site.ids
 assert (ROOT / "proof-receipts.json").exists()
 assert (ROOT / "generate_catalog.py").exists()

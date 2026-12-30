@@ -5,81 +5,165 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#123e35">
-  <meta name="description" content="AgriLib — an open Lean 4 library for verified agriculture, food systems and resource allocation.">
-  <title>AgriLib · Verified agriculture</title>
+  <meta name="description" content="Search AgriLib’s open Lean 4 proofs for agriculture and food systems. Try interactive examples of crop yields, water storage, report budgets and nutrition.">
+  <title>AgriLib · The mathematics of agriculture</title>
   <link rel="icon" type="image/svg+xml" href="mark.svg">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="nav shell">
-    <a class="brand" href="./" aria-label="AgriLib home"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib<span class="version">v0.1</span></a>
-    <nav aria-label="Main navigation"><a href="#library">Library</a><a href="#catalog">Catalog</a><a href="tasks/">Tasks</a><a href="#explore">Explore</a><a href="#roadmap">Roadmap</a><a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗</a></nav>
+    <a class="brand" href="./" aria-label="AgriLib home"><img class="mark" src="mark.svg" width="36" height="36" alt="">AgriLib</a>
+    <nav aria-label="Main navigation">
+      <a href="#catalog">Proofs</a><a href="#library">Tools</a><a href="#roadmap">Topics</a>
+      <a href="tasks/">Tasks</a><a href="#contribute">Contribute</a>
+      <a href="https://github.com/Svyable/AgriLib" class="github">GitHub ↗︎</a>
+    </nav>
   </header>
+
   <main id="main">
-    <section class="hero shell">
+    <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="dot"></span> OPEN FORMAL MATHEMATICS</p>
-        <h1>Better harvests.<br><em>Stronger proofs.</em></h1>
-        <p class="lede">An open Lean 4 library for the mathematical foundations of agriculture, food systems and resource allocation.</p>
-        <div class="buttons"><a class="button primary" href="#library">Explore the library</a><a class="button secondary" href="#contribute">Start contributing</a></div>
-        <p class="small">Lean 4.36 · Mathlib · 0BSD code / CC0 content</p>
+        <p class="eyebrow">Open mathematics &nbsp; / &nbsp; Lean 4.36</p>
+        <h1 id="hero-title">The mathematics<br><em>of agriculture.</em></h1>
+        <p class="lede">How much water will a farm need? Can a crop reach its sales target? Test a scenario, see which assumptions matter and read the Lean proofs behind each model.</p>
+        <div class="buttons">
+          <a class="button primary" href="#catalog">Search the proofs <span aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="#library">Try a calculator</a>
+        </div>
       </div>
-      <div class="hero-visual" aria-label="Abstract field map transforming physical supplies into mathematical certificates">
-        <svg viewBox="0 0 520 430" role="img" aria-labelledby="map-title"><title id="map-title">Terraced fields connected to a proof certificate</title>
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#dee7d9" stroke-width="1"/></pattern></defs>
-          <rect width="520" height="430" rx="24" fill="#edf1e7"/><rect x="12" y="12" width="496" height="406" rx="18" fill="url(#grid)"/>
-          <g stroke="#f8fbf4" stroke-width="5">
-            <path d="M44 90 202 48 333 112 172 154Z" fill="#8fad75"/>
-            <path d="M44 97 172 161 172 260 44 196Z" fill="#5a8c60"/>
-            <path d="M179 161 333 119 333 218 179 260Z" fill="#386b50"/>
-            <path d="M44 204 172 268 172 354 44 290Z" fill="#d6b96a"/>
-            <path d="M179 268 333 226 333 312 179 354Z" fill="#789b69"/>
-          </g>
-          <g stroke="#f6f9ef" stroke-width="2" opacity=".75" fill="none"><path d="m65 112 107 55M65 134l107 55M65 156l107 55M65 178l107 55"/><path d="m198 166 112-30M198 189l112-30M198 212l112-30M198 235l112-30"/><path d="m65 226 107 55M65 248l107 55M65 270l107 55"/><path d="m198 276 112-30M198 299l112-30M198 322l112-30"/></g>
-          <path d="M333 169H392" stroke="#183e32" stroke-width="3" stroke-dasharray="5 6"/><circle cx="333" cy="169" r="7" fill="#183e32"/><circle cx="392" cy="169" r="7" fill="#183e32"/>
-          <rect x="365" y="144" width="130" height="111" rx="13" fill="#123e35"/>
-          <text x="380" y="169" font-family="system-ui" font-size="10" letter-spacing="1" fill="#c9e2bc">CERTIFICATE</text>
-          <text x="380" y="202" font-family="Georgia" font-size="26" fill="#fff">Au ≥ r</text>
-          <path d="M382 224l6 6 11-13" stroke="#c5e994" fill="none" stroke-width="3" stroke-linecap="round"/>
-          <text x="406" y="230" font-family="system-ui" font-size="12" fill="#fff">feasible</text>
-          <text x="44" y="394" font-family="system-ui" font-size="12" letter-spacing="1" fill="#3e6254">PHYSICAL MODEL</text>
-          <text x="367" y="394" font-family="system-ui" font-size="12" letter-spacing="1" fill="#3e6254">LEAN THEOREM</text>
+      <a class="landscape" href="reservoir.html">
+        <svg viewBox="0 0 600 320" role="img" aria-labelledby="map-title" xmlns="http://www.w3.org/2000/svg">
+          <title id="map-title">A farm overlooking a reservoir between terraced fields</title>
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#d6e7dd"/><stop offset=".5" stop-color="#fff0c7"/>
+            </linearGradient>
+            <pattern id="grain" patternUnits="userSpaceOnUse" width="9" height="12" patternTransform="rotate(30)">
+              <path stroke="#95602f" stroke-opacity=".37" stroke-width="3" d="M1 0V12"/>
+            </pattern>
+            <pattern id="crop" patternUnits="userSpaceOnUse" width="17" height="10" patternTransform="rotate(-49)">
+              <path stroke="#568858" stroke-width="7" d="M6 0V10"/>
+            </pattern>
+            <g id="cypress">
+              <path fill="#213e35" d="M-1.5 0V-25H1.5V0Z"/>
+              <path fill="#175644" d="M0-68C-5-58-13-8 0-9C13-8 5-58 0-68Z"/>
+              <path fill="#0b3e39" d="M0-68V-9C13-8 5-58 0-68Z"/>
+            </g>
+          </defs>
+          <path fill="url(#sky)" d="M0 0H600V320H0Z"/>
+          <circle cx="430" cy="79" r="42" fill="#f5bc56"/>
+          <path fill="none" stroke="#fdf9e9" stroke-linecap="round" stroke-width="4" d="M54 50h72m-23-8h40m181 26h84m-21 10h55m72-45h54"/>
+          <path fill="none" stroke="#2b5749" stroke-linecap="round" stroke-width="2" d="M248 48q6-1 10 4q3-7 10-8m-51 22q6-1 10 4q3-7 10-8m34 3q5 0 8 3q2-5 8-6"/>
+          <path fill="#9ab5a7" d="M0 87L85 64L179 106L295 83L389 117L503 77L600 91V169H0Z"/>
+          <path fill="#598f79" d="M0 95Q120 89 218 128Q329 104 410 123Q501 123 600 71V207H0Z"/>
+          <path fill="#305f50" d="M0 116Q87 99 219 140Q262 125 331 136Q451 152 600 104V214H0Z"/>
+          <path fill="#c2cc82" d="M0 138Q64 120 198 143T434 154L600 118V320H0Z"/>
+          <path fill="#7ba25d" d="M205 164Q384 129 600 138V207H264Z"/>
+          <path fill="#eab64f" d="M0 147Q118 130 278 175L86 255L0 261Z"/>
+          <path fill="url(#grain)" d="M0 147Q118 130 278 175L86 255L0 261Z"/>
+          <path fill="#fbdf96" d="M272 149Q403 175 481 151Q577 141 600 161V235L294 218Z"/>
+          <path fill="#338b83" d="M278 152Q404 177 480 155Q570 144 600 166V232Q543 201 405 209Q328 203 278 173Q240 156 278 152Z"/>
+          <path fill="none" stroke="#bfe3ca" stroke-width="2" stroke-linecap="round" d="M291 166h53m-9 9h74m-25 9h45m52-13h28m-2-5h26m-20 16h59m-109 13h52"/>
+          <use href="#cypress" transform="translate(92 148) scale(.74)"/>
+          <use href="#cypress" transform="translate(113 148) scale(1.12)"/>
+          <use href="#cypress" transform="translate(225 156) scale(.65)"/>
+          <use href="#cypress" transform="translate(240 157) scale(.93)"/>
+          <path fill="#d7b57d" d="M139 124L157 106L207 126V153H139Z"/>
+          <path fill="#fff0ca" d="M139 124L157 106L175 124V153H139Z"/>
+          <path fill="#a75432" d="M155 104H193L214 127H174Z"/>
+          <path fill="none" stroke="#803f26" stroke-width="4" d="M134 128L156 105L175 126H214"/>
+          <path fill="#15463e" d="M150 153V133H163V153M183 133H190V142H183ZM196 133H203V142H196Z"/>
+          <path fill="#70964e" d="M0 174Q121 125 315 177Q395 200 600 206V320H0Z"/>
+          <path fill="#f1da94" d="M154 153Q237 156 286 182T361 263L351 266Q335 211 277 187T154 155Z"/>
+          <path fill="#27644d" d="M0 196Q180 125 390 264L330 320H0Z"/>
+          <path fill="none" stroke="#74a55e" stroke-width="5" d="M0 210Q179 131 364 265M0 226Q177 133 340 270M0 245Q166 143 317 274M0 268Q160 149 289 283M0 297Q154 151 264 295M20 320Q143 161 241 305M57 320Q145 164 212 317M96 320Q143 161 180 320"/>
+          <path fill="#d79642" d="M600 182Q386 163 184 320H600Z"/>
+          <path fill="none" stroke="#f3c663" stroke-width="6" d="M589 187Q408 177 209 320M599 196Q413 178 241 320M599 207Q414 180 270 320M599 220Q421 188 303 320M600 235Q429 194 341 320M600 251Q444 192 372 320"/>
+          <path fill="#f4e1a2" d="M600 171Q396 149 159 320H187Q381 165 600 181Z"/>
+          <use href="#cypress" transform="translate(508 236) scale(1.03)"/>
+          <use href="#cypress" transform="translate(541 228) scale(1.53)"/>
+          <use href="#cypress" transform="translate(573 235) scale(1.21)"/>
+          <path fill="#1b5441" d="M600 214Q420 218 257 320H600Z"/>
+          <path fill="url(#crop)" d="M600 214Q420 218 257 320H600Z"/>
         </svg>
+        <span class="landscape-caption">
+          <span><span class="tag">Reservoir Desk · One drought shock</span>
+          <strong>5 m³ to start, 12 m³ of capacity</strong></span>
+          <span aria-hidden="true">↗︎</span>
+        </span>
+      </a>
+    </section>
+
+    <div class="proof-strip">
+      <div class="shell proof-grid">
+        <p>In the catalog</p>
+        <div><span id="result-total">—</span>Source theorems</div>
+        <div><span id="example-total">—</span>Regression theorems</div>
+        <div><span id="definition-total">—</span>Definitions</div>
+        <a href="#evidence">How to verify <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <section id="library" class="shell section" aria-labelledby="tools-title">
+      <div class="section-heading">
+        <p class="eyebrow">Interactive models</p>
+        <h2 id="tools-title">Try a field scenario</h2>
+        <p>Change the inputs to see which constraint sets the limit. All data are illustrative.</p>
+      </div>
+      <div class="desks">
+        <a href="seed.html" class="desk seeds">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 35H36M20 35V24Q20 6 36 5Q36 21 20 21M20 25Q4 25 4 10Q20 10 20 25Z"/></svg>
+          <h3>Seed Desk</h3>
+          <p>See how germination and seedling survival change the expected stand.</p>
+          <span>Test a stand →</span>
+        </a>
+        <a href="yield.html" class="desk yield">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 37V15M20 29C10 29 5 24 5 15Q20 16 20 29ZM20 24C30 24 35 19 35 10Q20 11 20 24ZM20 16Q12 9 20 2Q28 9 20 16Z"/></svg>
+          <h3>Yield Desk</h3>
+          <p>Find the least input that meets a sales target after grading and harvest losses.</p>
+          <span>Test a target →</span>
+        </a>
+        <a href="reservoir.html" class="desk water">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2Q4 22 9 29Q13 36 20 36Q27 36 31 29Q36 22 20 2ZM14 24Q14 30 20 31"/></svg>
+          <h3>Reservoir Desk</h3>
+          <p>Find the opening stock and tank capacity needed to survive a sequence of dry days.</p>
+          <span>Replay a drought →</span>
+        </a>
+        <a href="report-budget.html" class="desk reports">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M7 4H27L33 10V36H7ZM26 4V11H33M14 28V24M20 28V20M26 28V16M12 11H18"/></svg>
+          <h3>Report Budget</h3>
+          <p>Choose which harvest reports to buy when cash and credit are limited.</p>
+          <span>Compare purchases →</span>
+        </a>
+        <a href="#explore" class="desk nutrition">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20H37Q35 34 20 34Q5 34 3 20ZM12 36H28M20 20Q16 4 33 4Q33 17 20 17ZM19 20Q17 8 6 10Q7 20 19 20Z"/></svg>
+          <h3>Nutrition</h3>
+          <p>Vary the stock of one food to see how much it costs to cover a nutrient shortfall.</p>
+          <span>Move the slider ↓</span>
+        </a>
       </div>
     </section>
-    <div class="proof-strip"><div class="shell proof-grid"><div><strong>01</strong><span>starter module</span></div><div><strong>05</strong><span>reusable theorems</span></div><div><strong>01</strong><span>attaining repair example</span></div><a href="https://github.com/Svyable/AgriLib/actions/workflows/lean.yml">Live verification ↗<br><small>Exact CI status on GitHub</small></a></div></div>
-    <section id="library" class="shell section">
-      <div class="section-heading"><p class="eyebrow">THE LIBRARY</p><h2>From physical constraints<br>to checkable decisions.</h2><p>AgriLib begins with a foundational question: is an adequate food basket physically available, independent of the budget?</p></div>
-      <div class="cards">
-        <article class="card"><span class="tag">NUTRITION · FOUNDATIONS</span><h3>Feasibility</h3><p>Every required nutrient must be present in available usable stocks. Under minimum-only and nonnegative-yield assumptions, full stock is the exact test.</p><code>feasible_iff_fullStock</code><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLib/Nutrition.lean">Read Lean source ↗</a></article>
-        <article class="card"><span class="tag">NUTRITION · CERTIFICATES</span><h3>Physical shortages</h3><p>A single unmet nutrient certifies impossibility. The model separates missing physical supply from inadequate funding.</p><code>infeasible_iff_shortage</code><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLib/Nutrition.lean">Read Lean source ↗</a></article>
-        <article class="card"><span class="tag">NUTRITION · PROCUREMENT</span><h3>Repair cost</h3><p>When each additional unit has a bounded nutrient yield per cost, every feasible repair must meet a certified expense floor.</p><code>repair_cost_certificate</code><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLibTest/Nutrition.lean">Read exact example ↗</a></article>
-      </div>
-    </section>
-    <section id="catalog" class="catalog shell">
-      <div class="section-heading"><p class="eyebrow">THEOREM CATALOG</p><h2>Find a checked declaration.</h2><p>Search current public source declarations and mathematical summaries. Filter by family. A source-only result is not a kernel certificate, and a pinned proof is verified only at its recorded head.</p></div>
-      <div class="receipt" id="proof-receipt" aria-live="polite">Loading the pinned verification receipts…</div>
-      <div class="catalog-controls">
-        <label for="theorem-search">Search the catalog<input type="search" id="theorem-search" placeholder="Try shortage, repair, feasibility…" autocomplete="off"></label>
-        <label for="theorem-family">Theorem family<select id="theorem-family"><option value="all">All families</option><option value="Feasibility">Feasibility</option><option value="Procurement">Procurement</option><option value="Regression">Checked regression</option></select></label>
-      </div>
-      <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
-      <div id="catalog-results" class="catalog-results" aria-label="Theorem results"></div>
-      <noscript><p>JavaScript is needed to filter the catalog. <a href="catalog.json">View the complete source-backed manifest.</a></p></noscript>
-      <p class="small">The deployment scans public Lean source automatically; new declarations appear as source-only until a matching verified receipt is recorded. <a href="https://github.com/Svyable/AgriLib/blob/main/docs/generate_catalog.py">Inventory generator</a> · <a href="https://github.com/Svyable/AgriLib/blob/main/docs/check_manifest.py">Pinned receipt check</a>. Source theorems and regression/control theorems are distinguished. A match is historical evidence tied to pinned source and any recorded dependency hashes, not a claim that the latest environment has been reverified.</p>
-    </section>
+
     <section id="explore" class="explore">
-      <div class="shell explore-grid">
-        <div><p class="eyebrow">EXAMPLE CERTIFICATE</p><h2>When money is not<br>the only constraint.</h2><p>Two nutrients, two foods. Nutrient A is covered; nutrient B requires two units. Each missing unit of B costs four illustrative cost units to obtain. Move the usable-stock slider to see the shortage and repair expense.</p><div class="formula">shortage = max(0, 2 − stock)<br>minimum repair cost = 4 × shortage</div><a href="https://github.com/Svyable/AgriLib/blob/main/AgriLibTest/Nutrition.lean">Open the actual checked regression ↗</a><p class="small">The Lean regression fixes stock at 1 and verifies the sharp repair cost of 4. The slider applies the same simple arithmetic; it is not a Lean runtime or dietary advice.</p></div>
+      <div class="shell section explore-grid">
+        <div>
+          <p class="eyebrow">Nutrition · Worked example</p>
+          <h2>What does a shortfall cost?</h2>
+          <p>Two foods supply two nutrients. The first requirement is already covered. The second needs two units of food B. Extra stock costs four per unit.</p>
+          <p>Move the stock slider to see when the minimum repair cost reaches zero.</p>
+          <div class="formula">shortage = max(0, 2 − stock)<br>minimum cost = 4 × shortage</div>
+          <a href="./?q=repair_cost_certificate#catalog">See the general lower bound →</a>
+          <p class="small">The <a href="https://github.com/Svyable/AgriLib/blob/main/AgriLibTest/Nutrition.lean">Lean example</a> fixes stock at 1 and attains a cost of 4. The slider computes the formula in your browser. The example uses minimum requirements and hypothetical supplies. It offers no dietary guidance.</p>
+        </div>
         <div class="demo">
-          <div class="demo-header"><span>USABLE SUPPLY</span><span class="tag">ILLUSTRATIVE UNITS</span></div>
+          <div class="demo-header"><span>FOOD B</span><span class="tag">ILLUSTRATIVE UNITS</span></div>
           <label for="stock">Food B stock <output id="stock-value" for="stock">1</output></label><input id="stock" type="range" min="0" max="4" step=".25" value="1">
           <div class="meter"><span id="meter-fill"></span><i></i></div><div class="meter-labels"><span>0</span><span>requirement 2</span><span>4</span></div>
           <div class="results" aria-live="polite"><div><span>Physical shortage</span><strong id="shortage">1</strong></div><div><span>Repair cost</span><strong id="cost">4</strong></div></div>
           <p id="verdict" class="verdict">Infeasible without added supply</p>
           <div class="plot">
-            <div class="plot-header"><strong>Repair expenditure vs usable supply</strong><span>Exact model curve</span></div>
+            <div class="plot-header"><strong>Repair expenditure vs usable supply</strong><span>Linear model</span></div>
             <svg viewBox="0 0 340 184" role="img" aria-labelledby="plot-title plot-desc">
               <title id="plot-title">Repair cost decreases to zero at two stock units</title>
               <desc id="plot-desc">Linear cost from eight at zero stock to zero at two stock units; stays at zero afterward. The marker updates with the slider.</desc>
@@ -101,39 +185,115 @@
         </div>
       </div>
     </section>
-    <section id="roadmap" class="section shell"><div class="section-heading"><p class="eyebrow">RESEARCH ROADMAP</p><h2>One foundation, many fields.</h2><p>Build the domain-specific interfaces, then connect to shared mathematics instead of creating competing general libraries.</p></div>
-      <div class="roadmap-grid">
-        <article><span class="phase ready">STARTER</span><h3>Food & nutrition</h3><p>Feasibility, shortages and repair certificates.</p></article>
-        <article><span class="phase">PLANNED</span><h3>Seasonality</h3><p>Harvest cycles, storage, spoilage, and usable supply.</p></article>
-        <article><span class="phase">PLANNED</span><h3>Production</h3><p>Land, irrigation, energy, labor, and crop portfolios.</p></article>
-        <article><span class="phase">PLANNED</span><h3>Farm finance</h3><p>Liquidity, affordability and harvest-season constraints.</p></article>
-        <article><span class="phase">PLANNED</span><h3>Distribution</h3><p>Transport, market access, and regional infrastructure.</p></article>
-        <article><span class="phase">PLANNED</span><h3>Economic integration</h3><p>MathEconLib-compatible models once shared APIs are available.</p></article>
-      </div>
-    </section>
-    <section id="tasks" class="shell tasks section">
-      <div class="section-heading"><p class="eyebrow">CONTRIBUTION TASKS</p><h2>Find the next useful proof.</h2><p>Open project opportunities, not claimed or assigned work. Each has a specific mathematical acceptance gate.</p></div>
-      <p class="seed-callout"><a href="reservoir.html">Open Reservoir Desk ↗</a> Size a tank under drought risk and replay the dates that set each limit.</p>
-      <p class="seed-callout"><a href="report-budget.html">Open Report Budget ↗</a> Choose which harvest reports to refine under a fixed spending cap.</p>
-      <p class="seed-callout"><strong>100 original community proof targets.</strong> Search ten families, each linked to an actual Lean definition. Seed status is not live availability; check current source, issues and PRs. <a href="tasks/">Open the task catalog ↗</a></p><div class="task-grid">
-        <article class="card"><span class="phase">OPEN · FIRST CONTRIBUTION</span><h3>Nutrient upper limits</h3><p>Show where the minimum-only full-stock criterion fails if upper nutrient requirements are imposed.</p><h4>Acceptance gate</h4><ul><li>Reuse the existing finite nutrient matrix.</li><li>Give an explicit Lean counterexample.</li><li>State the changed feasibility assumptions.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
-        <article class="card"><span class="phase">OPEN · FOUNDATIONS</span><h3>Seasonal stock conservation</h3><p>Model harvest inflows, withdrawals, and bounded spoilage over a finite time horizon.</p><h4>Acceptance gate</h4><ul><li>Prove a telescoping balance identity.</li><li>Verify nonnegative stocks and a boundary case.</li><li>Provide a reusable interface and regression.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
-        <article class="card"><span class="phase">OPEN · INTEGRATION</span><h3>Shared LP bridge</h3><p>Connect physical feasibility to an existing general optimization interface when the relevant dependency lands.</p><h4>Acceptance gate</h4><ul><li>Confirm a pinned public dependency.</li><li>Reuse its native constraints and certificate API.</li><li>Verify a compiling import client, without duplicating an LP solver.</li></ul><a href="https://github.com/Svyable/AgriLib/issues/new">Propose a scoped issue ↗</a></article>
-      </div>
-      <div class="ecosystem"><div><p class="eyebrow">RELATED LIBRARIES</p><h3>Open mathematics, complementary domains.</h3><p>These repositories are related projects and potential integration partners, not current AgriLib dependencies. The starter imports Mathlib directly.</p></div>
-        <div class="ecosystem-links">
-          <a href="https://github.com/Svyable/WaveLib"><span>WaveLib</span><small>Wave mathematics · sister project ↗</small></a>
-          <a href="https://github.com/Svyable/EnergyLib"><span>EnergyLib</span><small>Energy systems · sister project ↗</small></a>
-          <a href="https://github.com/matheconlib/matheconlib"><span>MathEconLib</span><small>Economics · future adapter target ↗</small></a>
-          <a href="https://github.com/FormalChem/FormalChem"><span>FormalChem</span><small>Chemistry · potential future bridge ↗</small></a>
+    <section id="roadmap" class="shell guides" aria-labelledby="guide-title">
+      <h2 id="guide-title">Browse by topic</h2>
+      <div class="topics">
+        <div>
+          <h3>Soil and production</h3>
+          <a href="./?q=SoilEstablishment#catalog">Soil and seed requirements</a>
+          <a href="./?q=marketable_target_iff#catalog">Marketable yield</a>
+          <a href="./?q=LandMatching#catalog">Land, labor and capital</a>
+        </div>
+        <div>
+          <h3>Water and storage</h3>
+          <a href="./?q=irrigation_feasible_iff#catalog">Pumping costs and water limits</a>
+          <a href="./?q=serves_iff_intervals#catalog">Reservoir capacity</a>
+          <a href="./?q=GrainReserve#catalog">Seasonal grain reserves</a>
+        </div>
+        <div>
+          <h3>Trade and uncertainty</h3>
+          <a href="./?q=funded_dispatch_iff#catalog">Delivery losses and cash flow</a>
+          <a href="./?q=ReportCredit#catalog">Credit for forecasts</a>
+          <a href="./?q=RobustTail#catalog">Extreme harvest losses</a>
         </div>
       </div>
     </section>
-    <section id="contribute" class="contribute"><div class="shell contribute-grid"><div><p class="eyebrow">OPEN TO CONTRIBUTORS</p><h2>Help formalize a more resilient food system.</h2><p>Agronomists, engineers, economists and Lean contributors are welcome. Check active work first, start with one precise theorem and its assumptions, or offer a worked field example without Lean.</p><a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contribution guide ↗</a> <a class="button secondary" href="tasks/">Find a first task →</a> <a class="button secondary" href="https://svyable.github.io/lightcone/libs/field/">Field Desk ↗</a></div><div class="terminal"><div><span></span><span></span><span></span> START HERE</div><pre><code>git clone https://github.com/Svyable/AgriLib.git
+
+    <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+      <div class="shell section">
+        <div class="section-heading">
+          <p class="eyebrow">Lean source</p>
+          <h2 id="catalog-title">Proof catalog</h2>
+          <p>Search by theorem, module or keyword. Open a result to inspect its statement and trace it to the source.</p>
+        </div>
+        <div class="catalog-controls">
+          <label for="theorem-search">Search<input type="search" id="theorem-search" placeholder="Try drought, seed or harvest…" autocomplete="off" spellcheck="false"></label>
+          <label for="theorem-family">Family<select id="theorem-family"><option value="all">All families</option></select></label>
+          <label for="theorem-role">Role or evidence<select id="theorem-role">
+            <option value="">All entries</option>
+            <option value="source-theorem">Source theorems</option>
+            <option value="regression-theorem">Regression theorems</option>
+            <option value="definition">Definitions</option>
+            <option value="source-only">Source only</option>
+          </select></label>
+        </div>
+        <div class="catalog-meta">
+          <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+          <a href="./#catalog" id="catalog-clear">Clear filters</a>
+        </div>
+        <div id="catalog-results" class="catalog-results" aria-label="Search results"></div>
+        <button id="catalog-more" class="button secondary" type="button" aria-controls="catalog-results" hidden>Show more results</button>
+        <noscript><p>Filtering requires JavaScript. <a href="catalog.json">Read the catalog in JSON.</a></p></noscript>
+        <aside id="evidence" aria-labelledby="evidence-title">
+          <h3 id="evidence-title">How to verify a result</h3>
+          <p>Catalog counts describe the source files. A theorem states a general result, a regression checks a particular case and a definition introduces a quantity or condition. A definition receipt covers only the definition.</p>
+          <p>Match the audit to the revision you are using. A pinned receipt documents a particular earlier run. “Source only” means this catalog has no matching receipt for that entry. The latest verification run may cover more results.</p>
+          <div class="evidence-links">
+            <a href="library-audit.json">Library audit (JSON)</a>
+            <a href="catalog.json">Full catalog (JSON)</a>
+            <a href="https://github.com/Svyable/AgriLib/actions/workflows/lean.yml">Lean verification runs ↗︎</a>
+            <a href="https://github.com/Svyable/AgriLib">GitHub source ↗︎</a>
+          </div>
+          <details class="receipts">
+            <summary>Inspect revision and proof receipts</summary>
+            <div class="receipt" id="proof-receipt" aria-live="polite">Loading verification records…</div>
+          </details>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tasks" class="shell section tasks">
+      <div>
+        <p class="eyebrow">Community tasks</p>
+        <h2>Find a problem to work on</h2>
+        <p>The original task list includes 100 questions across ten agricultural topics. Each starts with a Lean definition and a proposed result. Some now have proofs.</p>
+        <a class="button secondary" href="tasks/">Browse all 100 tasks →</a>
+      </div>
+      <ol>
+        <li><strong>Choose a question.</strong> Search its ID and definition in the <a href="#catalog">proof catalog</a>, <a href="https://github.com/Svyable/AgriLib/issues">issues</a> and <a href="https://github.com/Svyable/AgriLib/pulls">pull requests</a> to see who is working on it.</li>
+        <li><strong>Specify a boundary case.</strong> Give the inputs, units, assumptions and expected result. A small example that breaks a proposed rule is useful too.</li>
+        <li><strong>Check the proof.</strong> Include the named theorem, a regression and the results of the axiom audit and independent kernel replay.</li>
+      </ol>
+    </section>
+
+    <section id="contribute" class="contribute">
+      <div class="shell section contribute-grid">
+        <div>
+          <p class="eyebrow">Contribute</p>
+          <h2>Bring a proof or a field example</h2>
+          <p>AgriLib welcomes agronomists, engineers, economists and Lean developers. You can contribute a worked case using public or hypothetical data without writing Lean.</p>
+          <div class="buttons">
+            <a class="button primary" href="https://github.com/Svyable/AgriLib/blob/main/CONTRIBUTING.md">Contributor guide ↗︎</a>
+            <a class="button secondary" href="https://svyable.github.io/lightcone/libs/field/">Field Desk ↗︎</a>
+          </div>
+        </div>
+        <div class="terminal">
+          <p>Build locally · Lean 4.36.0 and Mathlib</p>
+          <pre tabindex="0" aria-label="Build commands"><code>git clone https://github.com/Svyable/AgriLib.git
 cd AgriLib
 lake exe cache get
-lake build</code></pre><p>Lean 4.36.0 · machine-checked math, not a solver.</p></div></div></section>
+lake build
+python3 audit/library.py --output /tmp/agrilib-audit.json</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="shell footer"><a class="brand" href="./"><img class="mark" src="mark.svg" width="32" height="32" alt="" aria-hidden="true">AgriLib</a><p>Open-source foundations by Svyable. <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense covenant</a>.</p><a href="https://github.com/Svyable/AgriLib">Repository ↗</a><a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a></footer>
+  <footer class="shell footer">
+    <a class="brand" href="./"><img class="mark" src="mark.svg" width="32" height="32" alt="">AgriLib</a>
+    <p>By Svyable · 0BSD code · CC0 original content · <a href="https://github.com/Svyable/AgriLib/blob/main/LIBLICENSE.md">LibLicense</a></p>
+    <a href="https://github.com/Svyable/AgriLib">Repository ↗︎</a>
+    <a class="liblib-link" href="https://svyable.github.io/LibLib/">Explore LibLib ↗</a>
+  </footer>
   <script src="app.js" defer></script>
-</body></html>
+</body>
+</html>
