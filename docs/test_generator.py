@@ -102,6 +102,14 @@ for manifest in sorted((root / "docs/proof-receipts.d").glob("*.json")):
             assert all(found[n]["status"] == "source-only" for n in declared)
             assert all(found[e["name"]]["status"] == "pinned-proof" for e in receipts["entries"])
             file.write_bytes(original)
+        if overlay.get("auditMode") == "irrigation-closure-v1":
+            for path in ["AgriLib/WaterIrrigation.lean", "AgriLibTest/Irrigation.lean"]:
+                probe = fixture / path
+                original = probe.read_bytes()
+                probe.write_bytes(original + b"\n-- changed input\n")
+                assert overlay_results()[1]["matchedCount"] == 0
+                probe.write_bytes(original)
+            assert overlay_results()[1]["matchedCount"] == overlay["auditCount"]
         # Explicit donor-file pin regression, not only manifest/source changes.
         donor = fixture / "AgriLib/GrainReserve.lean"
         if donor.exists() and "AgriLib/GrainReserve.lean" in overlay["dependencySHA256"]:

@@ -8,6 +8,8 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 
 Plan a season with a limited number or total cost of dry dates. [The offline calculator](docs/reservoir.html) separates minimum starting stock from minimum storage capacity. It returns the dates behind both limits, simulates daily spill and shortages, and exports a JSON record in integer litres. The [Lean model](https://github.com/Svyable/AgriLib/pull/42) treats water as divisible and permits free spill after each date's flows. Use hypothetical or locally validated inputs.
 
+[Follow the worked irrigation plan](docs/irrigation.md) from today’s pump and tariff limits to the least farm shortage compatible with all later draws. The [irrigation verification record](docs/proof-receipts.d/irrigation.json) identifies 58 reusable results and 30 regression theorems, with historical source locations and axiom reports.
+
 Run `node docs/test_reservoir.js` to compare the browser calculation with direct enumeration of affordable weather histories. These are independent numerical tests of the implementation.
 
 ## First verified module: finite nutrition and usable supply

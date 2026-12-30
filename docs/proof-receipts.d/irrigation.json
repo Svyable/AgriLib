@@ -1,0 +1,1470 @@
+{
+  "schema": 1,
+  "receiptId": "irrigation",
+  "proofCommit": "5bd872f9613cccef66352d026a9a2cd99c5e5684",
+  "ciRun": 52695662115,
+  "ciJob": 163082722946,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "auditMode": "irrigation-closure-v1",
+  "auditFile": "audit/check_water.py",
+  "generatedAuditSHA256": "bf54755b5d533b54c73b9721ba0a0862f8fb1e8ee71b52c98c490325af58df30",
+  "independentModuleReplays": 10,
+  "independentFreshReplays": 1,
+  "auditCount": 88,
+  "sourceTheoremCount": 58,
+  "regressionTheoremCount": 30,
+  "namedAuditCount": 88,
+  "namedDefinitionCount": 0,
+  "nativeDonorAuditCount": 0,
+  "verification": "Warning-fatal compilation and per-module kernel replay of five source and five test modules, one shared fresh replay of the entire import closure, and individual axiom reports. Only theorem declarations count. Numerical calculator tests are separate.",
+  "dependencySHA256": {
+    "AgriLib/Reservoir.lean": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+    "AgriLib/WaterDistribution.lean": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+    "AgriLib/WaterIrrigation.lean": "a9d4b0e69c5b5bdcd5997be070d4ef4d79f01bbc71fdb39296e850ef157cbe45",
+    "AgriLib/WaterPlan.lean": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+    "AgriLib/WaterSupply.lean": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+    "AgriLib/WaterTariff.lean": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+    "AgriLibTest/Irrigation.lean": "3be34281cc72c4abe815bf3e7cabb9a3c62df7d8e8be065330340e73d1fbcdaf",
+    "AgriLibTest/Reservoir.lean": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+    "AgriLibTest/WaterDistribution.lean": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+    "AgriLibTest/WaterPlan.lean": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+    "AgriLibTest/WaterSupply.lean": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+    "AgriLibTest/WaterTariff.lean": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+    "audit/check_water.py": "f25c0972ee2f7ccee42b458599b25e9127ad6d8db6eec6ae2710e8671b0ca267",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+  },
+  "relatedSeedTasks": [
+    {
+      "id": "A021",
+      "declaration": "AgriLib.WaterIrrigation.netIrrigationDemand",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.netIrrigationDemand_antitone",
+        "AgriLib.WaterIrrigation.netIrrigationDemand_zero_iff",
+        "AgriLibTest.WaterSupply.rain_threshold"
+      ],
+      "note": "Additional effective rainfall can only reduce the net irrigation requirement."
+    },
+    {
+      "id": "A022",
+      "declaration": "AgriLib.WaterIrrigation.grossIrrigationDemand",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.net_le_grossIrrigationDemand",
+        "AgriLib.WaterIrrigation.grossIrrigationDemand_delivers",
+        "AgriLibTest.WaterSupply.gross_volume"
+      ],
+      "note": "At delivery efficiency in (0,1], gross diversion covers the nonnegative net demand."
+    },
+    {
+      "id": "A023",
+      "declaration": "AgriLib.WaterIrrigation.waterBalance",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.waterBalance_extra_release",
+        "AgriLib.WaterIrrigation.waterBalance_nonneg_iff",
+        "AgriLibTest.WaterSupply.closing_volume"
+      ],
+      "note": "An extra unit released reduces the closing balance by one unit."
+    },
+    {
+      "id": "A024",
+      "declaration": "AgriLib.WaterIrrigation.pumpEnergy",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.work_le_pumpEnergy",
+        "AgriLib.WaterIrrigation.pumpEnergy_eq_volume_mul",
+        "AgriLib.WaterIrrigation.pumpEnergy_add",
+        "AgriLibTest.WaterSupply.energy_input"
+      ],
+      "note": "Pump input energy covers hydraulic work under nonnegative inputs and efficiency in (0,1]."
+    },
+    {
+      "id": "A025",
+      "declaration": "AgriLib.WaterIrrigation.pumpingCost",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.pumpingCost_mono",
+        "AgriLib.WaterIrrigation.pumpingCost_zero",
+        "AgriLibTest.WaterSupply.converted_bill"
+      ],
+      "note": "With positive conversion and nonnegative tariff, more energy cannot lower the bill."
+    },
+    {
+      "id": "A026",
+      "declaration": "AgriLib.WaterIrrigation.waterUseProductivity",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.waterUseProductivity_le_iff",
+        "AgriLib.WaterIrrigation.waterUseProductivity_eq_iff",
+        "AgriLibTest.WaterSupply.comparison_and_tie"
+      ],
+      "note": "Cross products compare water productivity when both denominators are positive."
+    },
+    {
+      "id": "A027",
+      "declaration": "AgriLib.WaterIrrigation.uniformityCoefficient",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.uniformityCoefficient_le_one",
+        "AgriLib.WaterIrrigation.uniformityCoefficient_eq_one_iff",
+        "AgriLibTest.WaterDistribution.half_uniformity",
+        "AgriLibTest.WaterDistribution.exact_delivery",
+        "AgriLibTest.WaterDistribution.severe_excess"
+      ],
+      "note": "With positive total need the delivery coefficient is at most one."
+    },
+    {
+      "id": "A028",
+      "declaration": "AgriLib.WaterIrrigation.safeReservoirRelease",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.safeReservoirRelease_iff",
+        "AgriLib.WaterIrrigation.no_safe_release",
+        "AgriLib.WaterIrrigation.reserve_balance_iff",
+        "AgriLibTest.Reservoir.release_limit",
+        "AgriLibTest.Reservoir.clipped_but_impossible"
+      ],
+      "note": "When the pre-release reserve is feasible the safe release bound is exact."
+    },
+    {
+      "id": "A029",
+      "declaration": "AgriLib.WaterIrrigation.tieredWaterBill",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.waterBill_first",
+        "AgriLib.WaterIrrigation.waterBill_second",
+        "AgriLib.WaterIrrigation.waterBill_breakpoint",
+        "AgriLib.WaterIrrigation.waterBill_mono",
+        "AgriLibTest.WaterTariff.breakpoint_and_overage"
+      ],
+      "note": "Below the block limit the bill uses only the first rate plus the fee."
+    },
+    {
+      "id": "A030",
+      "declaration": "AgriLib.WaterIrrigation.allocationDeficit",
+      "theoremEvidence": [
+        "AgriLib.WaterIrrigation.allocationDeficit_ge_gap",
+        "AgriLib.WaterIrrigation.allocationDeficit_eq_zero_iff",
+        "AgriLibTest.WaterDistribution.balanced_but_short"
+      ],
+      "note": "Aggregate needs minus deliveries lower-bound the sum of farm deficits."
+    }
+  ],
+  "entries": [
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand_antitone",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 22,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Additional effective rainfall can only reduce the net irrigation requirement.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.netIrrigationDemand_zero_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 28,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Net irrigation vanishes precisely when rainfall covers crop demand.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.net_le_grossIrrigationDemand",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 37,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "At delivery efficiency in (0,1], gross diversion covers the nonnegative net demand.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.grossIrrigationDemand_delivers",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 43,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Positive delivery efficiency converts the gross requirement back to the net amount.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance_extra_release",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 48,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "An extra unit released reduces the closing balance by one unit.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBalance_nonneg_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 53,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "The closing stock is nonnegative exactly when total outflow is covered.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.work_le_pumpEnergy",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 58,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Pump input energy covers hydraulic work under nonnegative inputs and efficiency in (0,1].",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy_eq_volume_mul",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 64,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "At fixed pump settings, energy equals volume times the unit requirement.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpEnergy_add",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 69,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Input energies add for successive volumes at the same pump settings.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost_mono",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 74,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "With positive conversion and nonnegative tariff, more energy cannot lower the bill.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pumpingCost_zero",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 81,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Zero consumption leaves the full fixed fee.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity_le_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 84,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Cross products compare water productivity when both denominators are positive.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterUseProductivity_eq_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 88,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Cross products detect ties in water productivity for positive water use.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.pump_caps_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 99,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Invert the water quota, energy quota and electricity budget simultaneously.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.irrigation_feasible_iff",
+      "file": "AgriLib/WaterSupply.lean",
+      "line": 118,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation and energy",
+      "summary": "Characterize when some diversion covers net crop demand within all three caps.",
+      "sourceSHA256": "bfb4a53d75a3c59add11738092c002552536049f592c4a214acaa7d6d36afe1f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.rain_threshold",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 16,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Demand 12 needs seven units at rain five and none at rain 15.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.gross_volume",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 20,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Eight net units require ten gross at 80% efficiency.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.closing_volume",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 23,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The sample reservoir closes with six volume units.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.energy_input",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 26,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The sample pump needs 120 energy units at half efficiency.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.converted_bill",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 29,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Converting 7.2 million joules gives a bill of seven with the stated tariff.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.comparison_and_tie",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 32,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Compare two productivities and verify an exact tie.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterSupply.budget_threshold",
+      "file": "AgriLibTest/WaterSupply.lean",
+      "line": 40,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "All constraints permit delivery of eight net units exactly at budgets of 21 or more.",
+      "sourceSHA256": "8d5bce3188594822769dd4a618996d1131c52e106deb0c3919662ff908fd1a72",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_first",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 21,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Below the block limit the bill uses only the first rate plus the fee.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_second",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 25,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Above the block limit the second rate applies to the excess volume.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_breakpoint",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 29,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "The two block formulas agree at the threshold.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_mono",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 35,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "With nonnegative rates the bill is monotone in consumption.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_strictMono",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 43,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Both rates positive imply a strictly increasing bill.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_at_budget",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 63,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "The signed inverse reproduces the budget for either positive rate ordering.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_le_iff",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 79,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "An active account is affordable exactly up to its signed volume cap.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterVolume_nonneg_iff",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 86,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "For nonnegative block size, a nonnegative volume is affordable iff the fixed fee is covered.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_credit",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 91,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Rewrite the tariff as the second-rate price minus a first-block adjustment.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_split_gain",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 100,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Pooling two accounts saves one fee but changes their total first-block credit.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_split_cheaper_iff",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 107,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Compare the extra fee with the first-block benefit of splitting.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_equal_split_optimal",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 114,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Equal division minimizes the combined bill for two identical accounts with nondecreasing rates.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.waterBill_exists_cheaper_split_iff",
+      "file": "AgriLib/WaterTariff.lean",
+      "line": 128,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Water tariffs",
+      "summary": "Test whether any nonnegative split can strictly beat one account.",
+      "sourceSHA256": "fc1d7f1622980d52c487fd0e6eaf37824532e2d4694affa50fd8d1aa13b63827",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.breakpoint_and_overage",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 14,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The sample rising tariff charges 13 at the boundary and 17 at volume 12.",
+      "sourceSHA256": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.rising_tariff_cap",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 18,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A budget of 17 under the rising tariff buys at most 12 units.",
+      "sourceSHA256": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.falling_tariff_cap",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 24,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A budget of 27 under the declining tariff buys at most 14 units.",
+      "sourceSHA256": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.below_fixed_charge",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 29,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A budget below the activation fee cannot buy even zero volume.",
+      "sourceSHA256": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterTariff.extra_account_threshold",
+      "file": "AgriLibTest/WaterTariff.lean",
+      "line": 38,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "At volume 16 some split saves money exactly for fees below six.",
+      "sourceSHA256": "a8a69acae86f5146e8a0b42a779d304957dc47fd179a72fa08d2a173d7e6e1a5",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_ge_gap",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 28,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Aggregate needs minus deliveries lower-bound the sum of farm deficits.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_eq_zero_iff",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 36,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Zero total deficit is equivalent to meeting every individual need.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_balance",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 46,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Total shortage minus excess equals the district imbalance.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_gap",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 58,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Avoidable shortage equals the smaller of total shortage and total excess.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_attains_iff",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 67,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "A plan hits the district lower bound iff every deviation has the same weak sign.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_le_one",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 86,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "With positive total need the delivery coefficient is at most one.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_eq_one_iff",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 90,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Only exact delivery to every farm gives coefficient one at positive total need.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.district_error_decomposition",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 99,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Each misdirected unit adds twice its volume to absolute delivery error.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_gap",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 120,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Decompose uniformity into total imbalance and misdirected volume.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.uniformityCoefficient_ceiling",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 126,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Bound the delivery coefficient using only district totals.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.proportional_delivery",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 137,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "Proportional delivery attains both best uniformity and minimum shortage at positive total need.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.allocationDeficit_optimum",
+      "file": "AgriLib/WaterDistribution.lean",
+      "line": 160,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "District allocation",
+      "summary": "For nonempty districts the sharp shortage bound is attained even at zero need.",
+      "sourceSHA256": "1f7574ae29f52dedb7c9bf57a3ba40899e40b451c3ca0e069322715c1cc25de3",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.balanced_but_short",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 20,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Equal total supply and demand can conceal a shortage of one.",
+      "sourceSHA256": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.half_uniformity",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 25,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Delivering one and three against two and two yields uniformity one half.",
+      "sourceSHA256": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.exact_delivery",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 28,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Matching both farm targets gives uniformity one.",
+      "sourceSHA256": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.severe_excess",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 32,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Excess delivery can give a negative coefficient even with no shortage.",
+      "sourceSHA256": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterDistribution.drought_and_misdirection",
+      "file": "AgriLibTest/WaterDistribution.lean",
+      "line": 37,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Redistributing three units cuts shortage from two to one and raises uniformity to three quarters.",
+      "sourceSHA256": "3e5aef61acb20e7a2c3de758567f01c1e370c786f7d240199b10423945478e92",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.safeReservoirRelease_iff",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 24,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "When the pre-release reserve is feasible the safe release bound is exact.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.no_safe_release",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 30,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "No nonnegative release can restore an already inadequate reserve.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.reserve_balance_iff",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 35,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "A nonnegative release preserves the reserve iff the stock and release tests both pass.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.carry_balance",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 62,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "A signed draw reproduces the library water balance.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_step",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 85,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "The opening requirement covers each possible current draw plus the next requirement.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_mono",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 109,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "Allowing more weather stress cannot reduce required opening stock.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.tank_mono",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 121,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "Allowing more weather stress cannot reduce minimum tank size.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.need_le_tank",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 129,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "Minimum tank size always covers the minimum opening.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.serves_iff",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 136,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "A causal spill policy exists exactly for openings in the safe interval and a sufficiently large tank.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.least_tank",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 165,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "The largest suffix requirement is the least feasible tank size.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.least_opening",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 170,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "At every adequate capacity the opening requirement is attainable and minimal.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.worst_front",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 187,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "An admissible initial weather segment attains the opening requirement.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.worst_window",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 226,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "An admissible contiguous draw attains the tank requirement.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Drought.serves_iff_intervals",
+      "file": "AgriLib/Reservoir.lean",
+      "line": 255,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Reservoir sizing",
+      "summary": "Checks on opening, prefixes and contiguous intervals suffice without advance weather information.",
+      "sourceSHA256": "d8ec7071beb8b972a0015d3ad40a997fba3376c135d84f8d9e27964e34a19ed9",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.release_limit",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 13,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The example permits at most seven units of release.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.clipped_but_impossible",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 18,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A clipped zero release conceals a failed reserve that only negative release could repair.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.independent_bounds",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 28,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The four-date calendar requires opening at least five and capacity at least twelve.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.binding_window",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 33,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A permitted interval in the calendar draws twelve.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.overfilling_cannot_repair",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 38,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "No initial stock makes capacity eleven sufficient.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.budget_curve",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 44,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Stress budgets zero, one and two require tanks of seven, twelve and fifteen.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.unequal_costs",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 49,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Two inexpensive shocks draw eleven, exceeding the single expensive shock of nine.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.Reservoir.zero_cost_stress",
+      "file": "AgriLibTest/Reservoir.lean",
+      "line": 53,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A free stress can matter even with a zero budget.",
+      "sourceSHA256": "c23e0ec6d5308437b0eb63f02b8fd98551102965fbc63157e9a118028c681a21",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.canRun_iff",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 68,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation plans",
+      "summary": "Reduce a jointly feasible diversion to a signed cap and a separate tank test.",
+      "sourceSHA256": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.feasible_iff",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 84,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation plans",
+      "summary": "Some diversion is possible iff the signed cap is nonnegative and the tank is adequate.",
+      "sourceSHA256": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.least_shortfall",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 102,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation plans",
+      "summary": "Minimize farm shortage under two bills, energy and water quotas, and guaranteed future service.",
+      "sourceSHA256": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.WaterIrrigation.Station.full_service_iff",
+      "file": "AgriLib/WaterPlan.lean",
+      "line": 117,
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Irrigation plans",
+      "summary": "Characterize zero farm shortage with common positive delivery efficiency.",
+      "sourceSHA256": "673f7bc144a018ec3e4d9cb94786b1600315fde94d40159ab1aaead140825f8f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.positive_pump",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 39,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "The sample pump has positive intensity, conversion and marginal prices.",
+      "sourceSHA256": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.nonnegative_needs",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 44,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Both illustrative farm needs are nonnegative.",
+      "sourceSHA256": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.both_farms",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 50,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "A tank of twelve and electricity budget 21 permit full service to both farms.",
+      "sourceSHA256": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.cut_power",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 57,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "Reducing the electricity budget to 19 forces a minimum deficit of four fifths.",
+      "sourceSHA256": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.WaterPlan.capacity_veto",
+      "file": "AgriLibTest/WaterPlan.lean",
+      "line": 71,
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Irrigation examples",
+      "summary": "No electricity budget can compensate for a tank of eleven.",
+      "sourceSHA256": "7dc5ba4f4bbdcad70ae6ac02816b77a8b3ec1020bdc55d2bb24ecb10d3b65052",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
