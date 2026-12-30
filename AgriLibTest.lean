@@ -20,3 +20,4 @@ public import AgriLibTest.TailCertificate
 public import AgriLibTest.WaterSupply
 public import AgriLibTest.WaterTariff
 public import AgriLibTest.WaterDistribution
+public import AgriLibTest.Reservoir
