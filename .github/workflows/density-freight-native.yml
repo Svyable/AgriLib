@@ -12,15 +12,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: fa3e2f31afc32301a9ac70cda5e93467ba46d26b
+          ref: bcab64059e21008e059e002508365278ddcc27d9
           persist-credentials: false
       - name: Exact source pins
         run: |
           set -euxo pipefail
-          test "$(git rev-parse HEAD)" = "fa3e2f31afc32301a9ac70cda5e93467ba46d26b"
-          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "93dbbde592b1a60510228e03d2cc98662fdb3b75"
+          test "$(git rev-parse HEAD)" = "bcab64059e21008e059e002508365278ddcc27d9"
+          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "805f198e5cc739e6b430259c233cd852efc75cb2"
           test "$(git hash-object AgriLibTest/PrefixFreight.lean)" = "dadc96fa7c88dd8a06f44310cc79d4c5ecb116e6"
-          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "8c47c619754a88a834a35425d6cde63633274740"
+          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "cf26031efad844a8af54d53f9fe56b389b5f2efa"
           test "$(git hash-object AgriLibTest/SoilCrops/DensityDispersion.lean)" = "89f4f45bec4baf91b91dc45a51320775c4e7d989"
           test "$(git hash-object AgriLib/Logistics/LossyRouteInventory.lean)" = "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
           test "$(git hash-object AgriLib/SoilCrops.lean)" = "0362a7ab708ef49d1b1ef0d833063eff59f68305"
@@ -100,11 +100,11 @@ jobs:
       - name: Confirm exact source unchanged
         run: |
           set -euxo pipefail
-          test "$(git rev-parse HEAD)" = "fa3e2f31afc32301a9ac70cda5e93467ba46d26b"
+          test "$(git rev-parse HEAD)" = "bcab64059e21008e059e002508365278ddcc27d9"
           git diff --exit-code
-          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "93dbbde592b1a60510228e03d2cc98662fdb3b75"
+          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "805f198e5cc739e6b430259c233cd852efc75cb2"
           test "$(git hash-object AgriLibTest/PrefixFreight.lean)" = "dadc96fa7c88dd8a06f44310cc79d4c5ecb116e6"
-          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "8c47c619754a88a834a35425d6cde63633274740"
+          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "cf26031efad844a8af54d53f9fe56b389b5f2efa"
           test "$(git hash-object AgriLibTest/SoilCrops/DensityDispersion.lean)" = "89f4f45bec4baf91b91dc45a51320775c4e7d989"
           test "$(git hash-object AgriLib/Logistics/LossyRouteInventory.lean)" = "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
           test "$(git hash-object AgriLib/SoilCrops.lean)" = "0362a7ab708ef49d1b1ef0d833063eff59f68305"
