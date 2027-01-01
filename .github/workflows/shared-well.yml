@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: 0BSD
+name: Shared well and the market impact game
+on:
+  push:
+    branches: [main]
+    paths: &paths ['Bridges/SharedWell*', 'Bridges/check-well*', 'AgriLib/WaterIrrigation.lean', 'lean-toolchain', 'lake-manifest.json', '.github/workflows/shared-well.yml']
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [controls, fresh-replay]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/mathfinlib
+          ref: 84bb2f7fcbbbe669f387f19d8f99bc9ce658e8ff
+          path: .mathfinlib
+          persist-credentials: false
+      - name: Exact control
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 -I Bridges/check-well.py
+      - name: Build the donor
+        working-directory: .mathfinlib
+        shell: bash
+        run: |
+          curl --retry 5 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          for i in 1 2 3; do lake exe cache get && break; sleep 20; done
+          lake build MathFinLib.Markets.Execution.MarketImpactGame \
+            MathFinLib.Markets.Execution.CriticalTransactionCostNonconvex \
+            MathFinLib.Markets.Execution.ObizhaevaWang | tail -5
+      - name: Withdraw the donor, break statements, audit and replay
+        working-directory: .mathfinlib
+        run: lake env bash ../Bridges/check-well.sh .. ${{ matrix.part }}
