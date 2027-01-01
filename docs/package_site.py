@@ -21,6 +21,7 @@ def package(root, output, commit):
     mark = f"mark-{version}.svg"
     for source, destination in (
         ("style.css", stylesheet), ("app.js", script),
+        ("share-card-v1.png", "share-card-v1.png"),
         ("reservoir.html", "reservoir.html"), ("yield.html", "yield.html"),
         ("seed.html", "seed.html"),
         ("library-audit.json", "library-audit.json"), ("library-audit.sha256", "library-audit.sha256"),
