@@ -14,6 +14,7 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 | Deliver a marketable harvest | Feasibility and least input for separate parcel contracts, after grading and loss | [Yield Desk](https://svyable.github.io/AgriLib/yield.html) |
 | Allocate water | Pump, electricity, budget and delivery constraints | [Irrigation plan](docs/irrigation.md) |
 | Plant whole fields | How little margin is lost by not splitting fields under several limits, with resource prices that prove it | [Whole fields](Bridges/WholeFields.md) |
+| Share one well | The one pumping plan that no farm wants to leave, and the least pipe friction that keeps all farms pumping on every schedule | [Shared well](Bridges/SharedWell.md) |
 | Withstand dry dates | Minimum opening stock and storage capacity | [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html) |
 | Fund a crop forecast | Cost of additional reports, credit constraints and risk | [Report Budget](https://svyable.github.io/AgriLib/report-budget.html) |
 | Cover minimum nutrition | Feasibility, a lower bound on repair cost and an attaining example | [Nutrition explorer](https://svyable.github.io/AgriLib/#explore) |
