@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "receiptId": "density-dispersion",
+  "proofCommit": "e38ab2b2493a38531687fa3f1fea46627f94f2e5",
+  "ciRun": 53135560994,
+  "ciJob": 164541478719,
+  "verificationSourceCommit": "75e3e82a46ec1da29b1d0ea87232f326502fe5bf",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "auditCount": 13,
+  "namedAuditCount": 16,
+  "sourceTheoremCount": 9,
+  "regressionTheoremCount": 4,
+  "namedDefinitionCount": 3,
+  "nativeDonorAuditCount": 0,
+  "independentFreshReplays": 2,
+  "verification": "Focused exact source 75e3e82a and native pins passed warning-fatal build, named standard-only audits and two fresh module replays for this packet. This integration preserves all four audited leaf blobs; the source commit adds umbrella imports and retains the audit commands. Ordinary integrated PR CI remains a separate gate.",
+  "auditFile": "docs/research/DensityDispersionAudit.lean",
+  "dependencySHA256": {
+    "AgriLib/SoilCrops/DensityDispersion.lean": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+    "AgriLibTest/SoilCrops/DensityDispersion.lean": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
+    "docs/research/DensityDispersionAudit.lean": "6dd20817d8bc34c4fe0a0a4aa14bd353fbd1007c1be85ecfaa9e0e63fe0283fb",
+    "AgriLib/SoilCrops.lean": "8855a65c8675c75221c6659006ffdecac3bdf5694bf8e526a4e394443b930990",
+    "AgriLib/Risk.lean": "915bf2188986f222df5c6bcb0071f40e7f13cd7ae3156dd54ada63d4e66533fb",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966"
+  },
+  "relatedSeedTasks": [],
+  "elements": [],
+  "entries": [
+    {
+      "name": "AgriLib.SoilCrops.totalVolume_pos",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "A nonempty collection of positive volumes has positive total.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 41,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.weighted_density_sum",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Volume-weighted individual densities recover total dry mass.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 46,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.pooled_centered",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Volume-weighted deviations about pooled density sum to zero.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 54,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.density_loss_gap",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Exact squared-loss decomposition separates pooled dispersion and center error.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 64,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.pooled_minimum",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Pooled density is the unique volume-weighted squared-loss minimizer.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 85,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.density_pairwise",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Ordered pairwise squared differences equal twice total volume times dispersion.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 108,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.dispersion_zero_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Zero dispersion is equivalent to equal measured densities.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 142,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.normalized_density_mean",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Native scenario mean with normalized volume weights equals pooled density.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 160,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.SoilCrops.normalized_density_variance",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Soil and crop establishment",
+      "summary": "Native weighted variance equals dispersion divided by total volume.",
+      "file": "AgriLib/SoilCrops/DensityDispersion.lean",
+      "line": 177,
+      "sourceSHA256": "eda977894c61148f8b8f21f5316c2532da048f18333ad4b5012e802123dcb0d1",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.DensityDispersion.unequal_cores",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "The two unequal-volume cores attain pooled density 5/2, dispersion 3, and loss 4 at center 2.",
+      "file": "AgriLibTest/SoilCrops/DensityDispersion.lean",
+      "line": 16,
+      "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.DensityDispersion.homogeneous_cores",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "Unequal masses with equal densities have zero dispersion.",
+      "file": "AgriLibTest/SoilCrops/DensityDispersion.lean",
+      "line": 23,
+      "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.DensityDispersion.zero_volume_falsifier",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "A zero-volume sample falsifies the weighted pooling identity.",
+      "file": "AgriLibTest/SoilCrops/DensityDispersion.lean",
+      "line": 28,
+      "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
+      "axioms": [
+        "propext",
+        "2027-01-01T12:03:03.5391442Z  Classical.choice",
+        "2027-01-01T12:03:03.5391641Z  Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLibTest.SoilCrops.DensityDispersion.unequal_pairwise_and_variance",
+      "kind": "theorem",
+      "role": "regression-theorem",
+      "family": "Regression",
+      "summary": "The unequal-core fixture verifies pairwise total 24 and normalized variance 3/4.",
+      "file": "AgriLibTest/SoilCrops/DensityDispersion.lean",
+      "line": 35,
+      "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
+      "axioms": [
+        "propext",
+        "2027-01-01T12:03:03.5392541Z  Classical.choice",
+        "2027-01-01T12:03:03.5392733Z  Quot.sound"
+      ]
+    }
+  ]
+}
