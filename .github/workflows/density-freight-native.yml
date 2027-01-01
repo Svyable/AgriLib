@@ -1,0 +1,117 @@
+name: AgriLib dated freight and density focused replay
+on:
+  push:
+    branches: ['research/density-freight-native-gate']
+    paths: ['.github/workflows/density-freight-native.yml']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fa3e2f31afc32301a9ac70cda5e93467ba46d26b
+          persist-credentials: false
+      - name: Exact source pins
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "fa3e2f31afc32301a9ac70cda5e93467ba46d26b"
+          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "93dbbde592b1a60510228e03d2cc98662fdb3b75"
+          test "$(git hash-object AgriLibTest/PrefixFreight.lean)" = "dadc96fa7c88dd8a06f44310cc79d4c5ecb116e6"
+          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "8c47c619754a88a834a35425d6cde63633274740"
+          test "$(git hash-object AgriLibTest/SoilCrops/DensityDispersion.lean)" = "89f4f45bec4baf91b91dc45a51320775c4e7d989"
+          test "$(git hash-object AgriLib/Logistics/LossyRouteInventory.lean)" = "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
+          test "$(git hash-object AgriLib/SoilCrops.lean)" = "0362a7ab708ef49d1b1ef0d833063eff59f68305"
+          test "$(git hash-object AgriLib/Risk.lean)" = "322ac9d15df928ac3ee02940d4bdf538d4a9c03e"
+          test "$(git hash-object AgriLib/FarmFinance.lean)" = "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3"
+          test "$(git hash-object AgriLib/SeasonsStorage.lean)" = "a942381a229798c89bf3ca3366be2085debc69d3"
+          test "$(git hash-object lakefile.toml)" = "e269cbe98618c8772ca52332e7bcb3d43ff6db29"
+          test "$(git hash-object lean-toolchain)" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(git hash-object lake-manifest.json)" = "611a11bf2d769e8a1bf31635251d7ef91668d86e"
+      - name: Install native toolchain and pinned Mathlib cache
+        run: |
+          set -euxo pipefail
+          curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Pin dependencies
+        run: |
+          set -euxo pipefail
+          lake exe cache get Mathlib.Tactic Mathlib.Algebra.Order.BigOperators.Ring.Finset Mathlib.LinearAlgebra.Matrix.Notation Mathlib.Algebra.BigOperators.Fin
+          git diff --exit-code -- lake-manifest.json
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      - name: Native warning-fatal build and fixture
+        run: |
+          set -euxo pipefail
+          lake --wfail build AgriLibTest.PrefixFreight AgriLibTest.SoilCrops.DensityDispersion
+          for source in AgriLib/Logistics/PrefixFreight.lean AgriLibTest/PrefixFreight.lean AgriLib/SoilCrops/DensityDispersion.lean AgriLibTest/SoilCrops/DensityDispersion.lean; do lake env lean -DwarningAsError=true "$source"; done
+      - name: Named standard-only axioms
+        run: |
+          set -euxo pipefail
+          cat >/tmp/AgriAudit.lean <<'LEAN'
+          import AgriLib.Logistics.PrefixFreight
+          import AgriLibTest.SoilCrops.DensityDispersion
+          #print axioms AgriLib.Logistics.PrefixCashCover
+          #print axioms AgriLib.Logistics.prefix_cash_iff
+          #print axioms AgriLib.Logistics.least_prefix_cash
+          #print axioms AgriLib.Logistics.prefix_cash_antitone
+          #print axioms AgriLib.Logistics.freightNet
+          #print axioms AgriLib.Logistics.freight_bridge_mono
+          #print axioms AgriLib.Logistics.PrefixFundedDispatch
+          #print axioms AgriLib.Logistics.prefix_funded_dispatch_iff
+          #print axioms AgriLib.Logistics.least_prefix_funded_dispatch
+          #print axioms AgriLib.SoilCrops.pooledDensity
+          #print axioms AgriLib.SoilCrops.densityLoss
+          #print axioms AgriLib.SoilCrops.densityDispersion
+          #print axioms AgriLib.SoilCrops.totalVolume_pos
+          #print axioms AgriLib.SoilCrops.weighted_density_sum
+          #print axioms AgriLib.SoilCrops.pooled_centered
+          #print axioms AgriLib.SoilCrops.density_loss_gap
+          #print axioms AgriLib.SoilCrops.pooled_minimum
+          #print axioms AgriLib.SoilCrops.density_pairwise
+          #print axioms AgriLib.SoilCrops.dispersion_zero_iff
+          #print axioms AgriLib.SoilCrops.normalized_density_mean
+          #print axioms AgriLib.SoilCrops.normalized_density_variance
+          #print axioms AgriLibTest.SoilCrops.DensityDispersion.unequal_cores
+          #print axioms AgriLibTest.SoilCrops.DensityDispersion.homogeneous_cores
+          #print axioms AgriLibTest.SoilCrops.DensityDispersion.zero_volume_falsifier
+          #print axioms AgriLibTest.SoilCrops.DensityDispersion.unequal_pairwise_and_variance
+          LEAN
+          lake env lean -DwarningAsError=true /tmp/AgriAudit.lean | tee /tmp/agri-audit.log
+          python3 - <<'PY'
+          import re
+          names=["AgriLib.Logistics.PrefixCashCover","AgriLib.Logistics.prefix_cash_iff","AgriLib.Logistics.least_prefix_cash","AgriLib.Logistics.prefix_cash_antitone","AgriLib.Logistics.freightNet","AgriLib.Logistics.freight_bridge_mono","AgriLib.Logistics.PrefixFundedDispatch","AgriLib.Logistics.prefix_funded_dispatch_iff","AgriLib.Logistics.least_prefix_funded_dispatch","AgriLib.SoilCrops.pooledDensity","AgriLib.SoilCrops.densityLoss","AgriLib.SoilCrops.densityDispersion","AgriLib.SoilCrops.totalVolume_pos","AgriLib.SoilCrops.weighted_density_sum","AgriLib.SoilCrops.pooled_centered","AgriLib.SoilCrops.density_loss_gap","AgriLib.SoilCrops.pooled_minimum","AgriLib.SoilCrops.density_pairwise","AgriLib.SoilCrops.dispersion_zero_iff","AgriLib.SoilCrops.normalized_density_mean","AgriLib.SoilCrops.normalized_density_variance","AgriLibTest.SoilCrops.DensityDispersion.unequal_cores","AgriLibTest.SoilCrops.DensityDispersion.homogeneous_cores","AgriLibTest.SoilCrops.DensityDispersion.zero_volume_falsifier","AgriLibTest.SoilCrops.DensityDispersion.unequal_pairwise_and_variance"]
+          rows=re.findall(r"'([^']+)' (does not depend on any axioms|depends on axioms: \[([^\]]*)\])",open('/tmp/agri-audit.log').read())
+          assert len(rows)==len(names),(len(rows),len(names))
+          for n in names:
+              found=[r for r in rows if r[0]==n]
+              assert len(found)==1,(n,found)
+              assert {a.strip() for a in found[0][2].split(',') if a.strip()} <= {'propext','Classical.choice','Quot.sound'},(n,found)
+          print(f'AGRI {len(names)} named standard-only audits passed')
+          PY
+      - name: Fresh independent kernel replay
+        run: |
+          set -euxo pipefail
+          for module in AgriLib.Logistics.PrefixFreight AgriLib.SoilCrops.DensityDispersion AgriLibTest.PrefixFreight AgriLibTest.SoilCrops.DensityDispersion; do
+            timeout 20m lake env leanchecker --fresh --verbose "$module"
+          done
+      - name: Confirm exact source unchanged
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "fa3e2f31afc32301a9ac70cda5e93467ba46d26b"
+          git diff --exit-code
+          test "$(git hash-object AgriLib/Logistics/PrefixFreight.lean)" = "93dbbde592b1a60510228e03d2cc98662fdb3b75"
+          test "$(git hash-object AgriLibTest/PrefixFreight.lean)" = "dadc96fa7c88dd8a06f44310cc79d4c5ecb116e6"
+          test "$(git hash-object AgriLib/SoilCrops/DensityDispersion.lean)" = "8c47c619754a88a834a35425d6cde63633274740"
+          test "$(git hash-object AgriLibTest/SoilCrops/DensityDispersion.lean)" = "89f4f45bec4baf91b91dc45a51320775c4e7d989"
+          test "$(git hash-object AgriLib/Logistics/LossyRouteInventory.lean)" = "98f6f85aeb653da38fe92f5cc8162bbc573f690b"
+          test "$(git hash-object AgriLib/SoilCrops.lean)" = "0362a7ab708ef49d1b1ef0d833063eff59f68305"
+          test "$(git hash-object AgriLib/Risk.lean)" = "322ac9d15df928ac3ee02940d4bdf538d4a9c03e"
+          test "$(git hash-object AgriLib/FarmFinance.lean)" = "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3"
+          test "$(git hash-object AgriLib/SeasonsStorage.lean)" = "a942381a229798c89bf3ca3366be2085debc69d3"
+          test "$(git hash-object lakefile.toml)" = "e269cbe98618c8772ca52332e7bcb3d43ff6db29"
+          test "$(git hash-object lean-toolchain)" = "00f848359b1cdaf7c12cd6b7acc5b4364752e154"
+          test "$(git hash-object lake-manifest.json)" = "611a11bf2d769e8a1bf31635251d7ef91668d86e"
+          echo "AGRI FREIGHT AND DENSITY VERIFIED"
