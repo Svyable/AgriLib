@@ -47,7 +47,7 @@ theorem weighted_density_sum (mass volume : I → ℝ) (hv : ∀ i, 0 < volume i
     (∑ i, volume i * bulkDensity (mass i) (volume i)) = ∑ i, mass i := by
   apply Finset.sum_congr rfl
   intro i _
-  rw [bulkDensity, mul_div_assoc, mul_comm (volume i) (mass i),
+  rw [bulkDensity, ← mul_div_assoc, mul_comm (volume i) (mass i),
     mul_div_cancel_right₀ _ (hv i).ne']
 
 /-- The pooled density exactly centers the volume-weighted deviations. -/
@@ -57,7 +57,7 @@ theorem pooled_centered [Nonempty I] (mass volume : I → ℝ) (hv : ∀ i, 0 < 
   simp_rw [mul_sub]
   rw [Finset.sum_sub_distrib, ← Finset.sum_mul, weighted_density_sum mass volume hv]
   unfold pooledDensity bulkDensity
-  rw [mul_div_assoc, mul_comm (∑ i, volume i) (∑ i, mass i),
+  rw [← mul_div_assoc, mul_comm (∑ i, volume i) (∑ i, mass i),
     mul_div_cancel_right₀ _ (totalVolume_pos volume hv).ne', sub_self]
 
 /-- Exact cost of using any other density in the weighted square loss. -/

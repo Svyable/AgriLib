@@ -86,9 +86,9 @@ theorem freight_bridge_mono (opening : ℝ) (net : ℕ → ℝ) (horizon departu
     unfold routeCost
     linarith only [mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hxy hd) hr]
   by_cases ht : t = departure
-  · simp only [freightNet, ht, if_true]
+  · simp only [freightNet, ht, ite_true]
     exact sub_le_sub_left hb _
-  · simp only [freightNet, ht, if_false, sub_zero, le_refl]
+  · simp only [freightNet, ht, ite_false, sub_zero, le_refl]
 
 /-- A finite funded-route calendar retains all three physical bounds.
 A budget does not erase a missed pre-arrival deadline. -/
