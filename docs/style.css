@@ -455,3 +455,8 @@ button,select,summary,input[type=range]{cursor:pointer}
 footer .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;max-width:100%;min-width:0}
 footer .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;color:inherit;text-decoration:underline;text-underline-offset:.18em}
 footer .project-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* A short shimmer on the illustrated reservoir, not an observed water level. */
+.reservoir-ripple{opacity:0;stroke-dasharray:20 100;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.reservoir-ripple{animation:reservoir-shimmer 4.4s ease-in-out 1}@keyframes reservoir-shimmer{0%{opacity:0;stroke-dashoffset:20}18%{opacity:.85}80%{opacity:.75}100%{opacity:0;stroke-dashoffset:-100}}}
+@media(prefers-reduced-motion:reduce){.reservoir-ripple{animation:none;opacity:0}}
