@@ -450,3 +450,8 @@ button,select,summary,input[type=range]{cursor:pointer}
 
 @media(min-width:1001px) and (max-width:1180px){.desk{padding:16px}.desk h3{font-size:1.1rem}}
 @media(min-width:621px) and (max-width:1000px){.desks{grid-template-columns:repeat(2,minmax(0,1fr))}.desk:last-child{grid-column:1/-1}}
+
+/* Compact project navigation; keep links readable and touch-friendly. */
+footer .project-links{display:flex;flex-wrap:wrap;align-items:center;gap:0 1rem;max-width:100%;min-width:0}
+footer .project-links a{display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;color:inherit;text-decoration:underline;text-underline-offset:.18em}
+footer .project-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}

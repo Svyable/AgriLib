@@ -12,16 +12,31 @@ class Site(HTMLParser):
         super().__init__()
         self.ids = set()
         self.refs = []
+        self.project_links = []
+        self.in_project_links = False
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "nav" and attrs.get("class") == "project-links":
+            assert attrs.get("aria-label") == "Project links"
+            self.in_project_links = True
+        if tag == "a" and self.in_project_links:
+            self.project_links.append(attrs.get("href"))
         if "id" in attrs:
             assert attrs["id"] not in self.ids, attrs["id"]
             self.ids.add(attrs["id"])
         for attr in ("href", "src"):
             if attr in attrs:
                 self.refs.append(attrs[attr])
+    def handle_endtag(self, tag):
+        if tag == "nav":
+            self.in_project_links = False
 site = Site()
 site.feed((ROOT / "index.html").read_text())
+assert site.project_links == [
+    "https://github.com/Svyable/AgriLib",
+    "https://github.com/Svyable",
+    "https://svyable.github.io/LibLib/galaxy/",
+]
 for ref in site.refs:
     u = urlsplit(ref)
     if not u.scheme and u.path in ("", "./"):
