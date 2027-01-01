@@ -28,7 +28,7 @@ def check_off(locator):
     assert locator.evaluate("e => getComputedStyle(e).animationName") == "none"
 
 def check_home_motion(page, width):
-    mark = page.locator(".brand .mark")
+    mark = page.locator("header .brand .mark")
     expect(mark).to_be_visible()
     assert mark.evaluate("e => e.complete && e.naturalWidth > 0")
     expect(page.locator(".landscape svg")).to_be_visible()
