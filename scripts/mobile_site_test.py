@@ -129,8 +129,22 @@ def check_page(page, url, path, width):
         return
     footer = page.locator("footer a.liblib-link")
     expect(footer).to_be_visible()
-    expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
-    expect(footer).to_have_text("Explore LibLib ↗")
+    if path == "":
+        expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/galaxy/")
+        expect(footer).to_have_text("Explore the Svyable galaxy")
+        project_links = page.locator("footer .project-links a")
+        assert project_links.all_text_contents() == ["Source", "Sven Hardy Benson", "Explore the Svyable galaxy"]
+        assert project_links.evaluate_all("nodes => nodes.map(a => a.href)") == [
+            "https://github.com/Svyable/AgriLib",
+            "https://github.com/Svyable",
+            "https://svyable.github.io/LibLib/galaxy/",
+        ]
+        for link in project_links.all():
+            expect(link).to_be_visible()
+            assert link.bounding_box()["height"] >= 43
+    else:
+        expect(footer).to_have_attribute("href", "https://svyable.github.io/LibLib/")
+        expect(footer).to_have_text("Explore LibLib ↗")
     assert footer.bounding_box()["height"] >= 43
     links = page.locator("header nav a, .nav nav a")
     assert links.count() >= 3
