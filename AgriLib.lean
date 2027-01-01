@@ -46,4 +46,6 @@ public import AgriLib.ReportSpread
 public import AgriLib.TailCertificate
 public import AgriLib.Endpoint
 public import AgriLib.Calibration
+public import AgriLib.Logistics.PrefixFreight
+public import AgriLib.SoilCrops.DensityDispersion
 public import AgriLib.DistrictBudget
