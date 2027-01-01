@@ -205,8 +205,8 @@
       "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
       "axioms": [
         "propext",
-        "2027-01-01T12:03:03.5391442Z  Classical.choice",
-        "2027-01-01T12:03:03.5391641Z  Quot.sound"
+        "Classical.choice",
+        "Quot.sound"
       ]
     },
     {
@@ -220,8 +220,8 @@
       "sourceSHA256": "da8c109c5a8a240816e515a0ddb2e886b2a8a5ef50ee1b92196f9356c3a388ee",
       "axioms": [
         "propext",
-        "2027-01-01T12:03:03.5392541Z  Classical.choice",
-        "2027-01-01T12:03:03.5392733Z  Quot.sound"
+        "Classical.choice",
+        "Quot.sound"
       ]
     }
   ]
