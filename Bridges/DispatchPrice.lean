@@ -58,6 +58,7 @@ theorem price_forecast_gap (hp : ∀ i, Positive (p i)) {η : I → ℝ} (hη : 
       Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro i _
+    change η i * r i ^ 2 + η i * (r i - v i) ^ 2 - η i * v i ^ 2 = 2 * ν * (r i - v i)
     by_cases hf : μ / η i < c i
     · have hr : r i = ν / η i := by simp [r, priceForecast, hf]
       have hm : η i * r i = ν := by rw [hr, mul_div_assoc', mul_div_cancel_left₀ ν (hη i).ne']
