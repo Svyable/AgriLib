@@ -38,7 +38,8 @@ def check(work):
     env = dict(os.environ)
     env["LEAN_PATH"] = str(work) + os.pathsep + env["LEAN_PATH"]
     donor = MODULES[-1]
-    original = (MEL / path(donor).with_suffix(".lean")).read_text()
+    original = (Path(".") if donor.startswith("Bridges.") else MEL).joinpath(
+        path(donor).with_suffix(".lean")).read_text()
     client = path(CLIENT).with_suffix(".lean").read_bytes()
     if re.search(rb"\b(sorry|admit|sorryAx|native_decide|unsafe|implemented_by)\b|^\s*(axiom|constant)\s", client, re.M):
         raise RuntimeError("Unsupported declaration or proof escape")
@@ -116,5 +117,19 @@ def check(work):
 
 
 if __name__ == "__main__":
+    with tempfile.TemporaryDirectory() as tmp:
+        check(Path(tmp))
+
+    # Repeat the audit with the irrigation certificate as the donor.
+    MODULES.append(CLIENT)
+    CLIENT = "Bridges.DispatchPrice"
+    DECLARATIONS = [
+        "priceForecast",
+        "price_forecast_change",
+        "price_forecast_gap",
+        "price_forecast_certificate",
+        "two_station_repricing"
+    ]
+    REMOVE = "dispatch_certificate"
     with tempfile.TemporaryDirectory() as tmp:
         check(Path(tmp))
