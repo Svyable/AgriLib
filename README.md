@@ -13,6 +13,7 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 | Establish a stand | Least seed quantity that achieves a target expected stand across a specified range of germination and conditional survival | [Seed Desk](https://svyable.github.io/AgriLib/seed.html) |
 | Deliver a marketable harvest | Feasibility and least input for separate parcel contracts, after grading and loss | [Yield Desk](https://svyable.github.io/AgriLib/yield.html) |
 | Allocate water | Pump, electricity, budget and delivery constraints | [Irrigation plan](docs/irrigation.md) |
+| Plant whole fields | How little margin is lost by not splitting fields under several limits, with resource prices that prove it | [Whole fields](Bridges/WholeFields.md) |
 | Withstand dry dates | Minimum opening stock and storage capacity | [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html) |
 | Fund a crop forecast | Cost of additional reports, credit constraints and risk | [Report Budget](https://svyable.github.io/AgriLib/report-budget.html) |
 | Cover minimum nutrition | Feasibility, a lower bound on repair cost and an attaining example | [Nutrition explorer](https://svyable.github.io/AgriLib/#explore) |
