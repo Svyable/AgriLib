@@ -16,10 +16,10 @@ python3 - "$out" <<'PY'
 import re,sys,pathlib
 out=pathlib.Path(sys.argv[1])
 s=pathlib.Path('Bridges/PooledReports.lean').read_text()
-assert not re.search(r'\b(sorry|admit|native_decide|unsafe|implemented_by|axiom)\b',s)
+assert not re.search(r'\b(sorry|admit|sorryAx|native_decide|unsafe|implemented_by|axiom|constant)\b',s)
 ns=re.search(r'^namespace (\S+)',s,re.M)[1]
 names=re.findall(r'^(?:public )?(?:theorem|def) (\w+)',s,re.M)
-assert {'common_price','gain_upper','flags_attain'} <= set(names)
+assert {'common_price','crosses_cap','gain_upper','flags_attain'} <= set(names)
 audit=['import PooledReports'] + ['#print axioms '+ns+'.'+n for n in names]
 (out/'ReportAudit.lean').write_text('\n'.join(audit)+'\n')
 PY
@@ -48,5 +48,6 @@ if LEAN_PATH="$out/control:$LEAN_PATH" lean -R Bridges -DautoImplicit=false Brid
   echo "Missing MEL theorem went undetected"
   exit 1
 fi
-grep -F 'expect_mixture' "$out/control.log"
+use=$(grep -n 'FinDist.expect_mixture' Bridges/PooledReports.lean | cut -d: -f1)
+grep -F "PooledReports.lean:$use:" "$out/control.log" | grep -Ei 'unknown|invalid field' | grep -F 'expect_mixture'
 echo "Negative control passed"

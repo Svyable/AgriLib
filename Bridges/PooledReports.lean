@@ -4,6 +4,8 @@ module
 public import AgriLib.ReportDual
 public import MathEconLib.Probability.FinDist.Expect
 import Mathlib.Data.Fintype.Prod
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Tactic.Linarith
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -105,6 +107,46 @@ def gain {Y : Type*} [Fintype Y] [DecidableEq Y] (msg : D → S → Y) : ℝ :=
   ∑ i, (pooledDownside (prior i).pmf (x i) (t i) (fun s => (r i s,msg i s)) -
     pooledDownside (prior i).pmf (x i) (t i) (r i))
 
+/-- Pay once for each label refined in a district. -/
+theorem draw_bound (A : Finset (D × B)) {Y : Type*} [Fintype Y] [DecidableEq Y]
+    (msg : D → S → Y) (legal : ∀ i, Admissible (r i) (localMenu A i) (msg i)) :
+    gain prior x t r msg ≤ A.sum (item prior x t r) := by
+  unfold gain
+  rw [← split_total (item prior x t r) A]
+  exact sum_le_sum fun i _ =>
+    gain_le (prior i).pmf (x i) (t i) (r i) _ (prior i).nonneg (msg i) (legal i)
+
+/-- Strict improvement over the pooled hard cap forces positive mass both
+above and below it. This includes nonoptimal, correlated lotteries. -/
+theorem crosses_cap (c : D × B → ℝ) (K : ℝ) (hc : ∀ j, 0 ≤ c j) (hk : 0 ≤ K)
+    (d : FinDist P) (menu : P → Finset (D × B))
+    {Y : Type*} [Fintype Y] [DecidableEq Y] (msg : P → D → S → Y)
+    (legal : ∀ a ∈ d.support, ∀ i, Admissible (r i) (localMenu (menu a) i) (msg a i))
+    (fit : d.expect (fun a => (menu a).sum c) ≤ K)
+    (strict : budgetValue (item prior x t r) c univ.toList K <
+      d.expect (fun a => gain prior x t r (msg a))) :
+    (∃ a ∈ d.support, (menu a).sum c < K) ∧ (∃ b ∈ d.support, K < (menu b).sum c) := by
+  let v := item prior x t r
+  let H := budgetValue v c univ.toList K
+  have high : ∃ b ∈ d.support, K < (menu b).sum c := by
+    by_contra! bounded
+    apply not_le_of_gt strict
+    refine (d.expect_mono_of_support _ (fun _ => H) ?_).trans_eq (d.expect_const H)
+    intro a ha
+    exact (draw_bound prior x t r (menu a) (msg a) (legal a ha)).trans
+      ((budget_optimal v c hc univ.toList (nodup_toList _) K hk).2
+        (menu a) (by simp) (bounded a ha))
+  refine ⟨?_,high⟩
+  obtain ⟨b,hb,ht⟩ := high
+  by_contra! floor
+  have pos : 0 < d.pmf b := (mem_filter.mp hb).2
+  have bill : d.expect (fun _ => K) < d.expect (fun a => (menu a).sum c) := by
+    simp only [FinDist.expect_eq_sum_support, smul_eq_mul]
+    exact sum_lt_sum (fun a ha => mul_le_mul_of_nonneg_left (floor a ha) (d.nonneg a))
+      ⟨b,hb,mul_lt_mul_of_pos_left ht pos⟩
+  rw [d.expect_const] at bill
+  exact not_lt_of_ge fit bill
+
 /-- Competing messages may use any finite alphabet in each purchased label. -/
 theorem gain_upper (c : D × B → ℝ) (K p : ℝ) (hp : 0 ≤ p)
     (d : FinDist P) (menu : P → Finset (D × B))
@@ -116,10 +158,7 @@ theorem gain_upper (c : D × B → ℝ) (K p : ℝ) (hp : 0 ≤ p)
   let v := item prior x t r
   refine (d.expect_mono_of_support _ (fun a => (menu a).sum v) ?_).trans
     ((menu_bound d menu v c p hp).trans (add_le_add (mul_le_mul_of_nonneg_left fit hp) le_rfl))
-  intro a ha
-  rw [← split_total v (menu a)]
-  exact sum_le_sum fun i _ =>
-    gain_le (prior i).pmf (x i) (t i) (r i) _ (prior i).nonneg (msg a i) (legal a ha i)
+  exact fun a ha => draw_bound prior x t r (menu a) (msg a) (legal a ha)
 
 /-- A single public coin suffices for an optimal joint purchase. The menus
 differ by at most one district-label pair. The common price supports every
@@ -130,6 +169,8 @@ theorem flags_attain (c : D × B → ℝ) (K : ℝ)
     ∃ (p : ℝ) (d : FinDist Bool) (menu : Bool → Finset (D × B)),
       supportsBudget v c K p ∧
       (menu true = menu false ∨ ∃ j ∉ menu false, menu true = insert j (menu false)) ∧
+      (∀ a i, Admissible (r i) (localMenu (menu a) i)
+        (flag (x i) (t i) (r i) (localMenu (menu a) i))) ∧
       d.expect (fun a => (menu a).sum c) ≤ K ∧
       (0 < p → d.expect (fun a => (menu a).sum c) = K) ∧
       (∀ i, supportsBudget (fun b => v (i,b)) (fun b => c (i,b))
@@ -152,9 +193,10 @@ theorem flags_attain (c : D × B → ℝ) (K : ℝ)
     rw [mix, add_comm]
     exact val
   obtain ⟨localOpt, spend⟩ := common_price d menu v c K p hp.1 fit eq
-  refine ⟨p,d,menu,hp,nest,fit,spend,localOpt,?_⟩
+  refine ⟨p,d,menu,hp,nest,fun _ i => flag_admissible (x i) (t i) (r i) _,fit,spend,localOpt,?_⟩
   have value (a : Bool) : gain prior x t r
       (fun i => flag (x i) (t i) (r i) (localMenu (menu a) i)) = (menu a).sum v := by
+    unfold gain
     rw [← split_total v (menu a)]
     exact sum_congr rfl fun i _ =>
       flag_gain (prior i).pmf (x i) (t i) (r i) _ (prior i).nonneg
