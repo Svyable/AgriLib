@@ -9,6 +9,7 @@ public import AgriLib.WaterTariff
 public import AgriLib.WaterDistribution
 public import AgriLib.Reservoir
 public import AgriLib.WaterPlan
+public import AgriLib.WaterQuota
 public import AgriLib.Cooperative
 public import AgriLib.FarmFinance
 public import AgriLib.Logistics

@@ -11,3 +11,5 @@ public import AgriLib.Reservoir
 public import AgriLibTest.Reservoir
 public import AgriLib.WaterPlan
 public import AgriLibTest.WaterPlan
+public import AgriLib.WaterQuota
+public import AgriLibTest.WaterQuota
