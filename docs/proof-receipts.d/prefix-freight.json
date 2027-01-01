@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "receiptId": "prefix-freight",
+  "proofCommit": "e38ab2b2493a38531687fa3f1fea46627f94f2e5",
+  "ciRun": 53135560994,
+  "ciJob": 164541478719,
+  "verificationSourceCommit": "75e3e82a46ec1da29b1d0ea87232f326502fe5bf",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlibCommit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "auditCount": 6,
+  "namedAuditCount": 9,
+  "sourceTheoremCount": 6,
+  "regressionTheoremCount": 0,
+  "namedDefinitionCount": 3,
+  "nativeDonorAuditCount": 0,
+  "independentFreshReplays": 2,
+  "verification": "Focused exact source 75e3e82a and native pins passed warning-fatal build, named standard-only audits and two fresh module replays for this packet. This integration preserves all four audited leaf blobs; the source commit adds umbrella imports and retains the audit commands. Ordinary integrated PR CI remains a separate gate.",
+  "auditFile": "AgriLibTest/PrefixFreight.lean",
+  "dependencySHA256": {
+    "AgriLib/Logistics/PrefixFreight.lean": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+    "AgriLibTest/PrefixFreight.lean": "172d91cc57adb429f1db52caacb24bb7eae262e1a165ab5fade47285420bd378",
+    "AgriLib/Logistics/LossyRouteInventory.lean": "74986db542fdf431754ab5609b9e4221a9b7c6a8d785922fdf8a51e1a82c3c50",
+    "AgriLib/FarmFinance.lean": "ea077ed142c204509d8dedd056aecc3935f66d4fe0a635f1b83edc5bc81df6dd",
+    "AgriLib/SeasonsStorage.lean": "f64e091d2b9e2fba20d2c7dfec72551c0a27fe64e93c43daa17ab8e47ff8e1b4",
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lakefile.toml": "8d0c8ae7508c2013fd69427593a1cc9cf764e5b17974634a45f6c93f484ce2d9",
+    "lake-manifest.json": "4598e2dd9db7c81541b4aa40f933bd39bd5a8014161567c5b358b05bad541966"
+  },
+  "relatedSeedTasks": [],
+  "elements": [
+    "AgriLib:liquidity-retained-stock"
+  ],
+  "entries": [
+    {
+      "name": "AgriLib.Logistics.prefix_cash_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "The full finite cash-prefix feasibility certificate is exactly the peak bridge requirement.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 31,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.least_prefix_cash",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "The peak bridge requirement is the least feasible opening injection.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 51,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.prefix_cash_antitone",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "Pointwise improved dated receipts cannot increase the minimum bridge.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 60,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.freight_bridge_mono",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "Increasing load with nonnegative distance/rate cannot reduce bridge need.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 79,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.prefix_funded_dispatch_iff",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "Physical dispatch and every cash boundary are jointly feasible exactly under the native interval and least-load certificate.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 105,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "AgriLib.Logistics.least_prefix_funded_dispatch",
+      "kind": "theorem",
+      "role": "source-theorem",
+      "family": "Logistics and liquidity",
+      "summary": "The least feasible dispatch attains the minimum opening bridge.",
+      "file": "AgriLib/Logistics/PrefixFreight.lean",
+      "line": 138,
+      "sourceSHA256": "7c17afa5931b14149c2c490c5dfe3148adb2824b984ad687c0ad403dec882f63",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ]
+}
