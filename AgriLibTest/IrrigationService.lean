@@ -5,6 +5,8 @@ public import AgriLib.IrrigationService
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Linarith
 
+@[expose] public section
+namespace AgriLibTest
 open AgriLib.WaterIrrigation
 
 /-- Even with a full reservoir a half-efficient gate capped at six cannot
@@ -19,3 +21,5 @@ theorem capped_gate (r : ℝ) (hr : 0 ≤ r) :
   constructor
   · intro h; linarith
   · intro h; constructor <;> linarith
+
+end AgriLibTest
