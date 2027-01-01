@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: 0BSD
+name: Whole fields and EnergyLib price certificates
+on:
+  push:
+    branches: [main]
+    paths: &paths ['Bridges/WholeFields*', 'Bridges/check-fields*', 'AgriLib/Production.lean', 'AgriLib/FarmFinance.lean', 'lean-toolchain', 'lakefile.toml', 'lake-manifest.json', '.github/workflows/whole-fields.yml']
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [controls, fresh-replay]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Svyable/EnergyLib
+          ref: a39ca4a73ca9b8eaa97ad9dd4adef1a1e736044f
+          path: .energy
+          persist-credentials: false
+      - name: Exact enumeration control
+        run: |
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          python3 -I Bridges/check-fields.py .energy
+          rm -rf .energy/scripts/__pycache__
+      - name: Build the AgriLib modules
+        shell: bash
+        run: |
+          curl --retry 5 -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lake exe cache get
+          lake build AgriLib.Production AgriLib.FarmFinance
+      - name: Withdraw the donor, break statements, audit and replay
+        run: lake env bash Bridges/check-fields.sh .energy ${{ matrix.part }}
