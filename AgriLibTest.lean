@@ -28,3 +28,4 @@ public import AgriLibTest.CreditLine
 public import AgriLibTest.Lending
 public import AgriLibTest.DownsideReport
 public import AgriLibTest.TailCertificate
+public import AgriLibTest.IrrigationService
