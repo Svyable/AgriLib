@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'Bridges/ResourceCertificate.lean'
+      - 'Bridges/DispatchPrice.lean'
       - 'Bridges/check_dispatch_wear.py'
       - '.github/workflows/dispatch-wear.yml'
       - 'AgriLib/WaterPlan.lean'
@@ -32,7 +33,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
           test "$(git -C vendor/mel rev-parse HEAD)" = "830ae6b911fd687c33b2ab08622a62d09da98cd5"
           cmp lean-toolchain vendor/mel/lean-toolchain
-          git hash-object Bridges/ResourceCertificate.lean vendor/mel/MathEconLib/ForMathlib/Optimization/QuadraticKnapsack.lean
+          git hash-object Bridges/DispatchPrice.lean Bridges/ResourceCertificate.lean vendor/mel/MathEconLib/ForMathlib/Optimization/QuadraticKnapsack.lean
           curl -fsSL --retry 4 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: Build dependencies
