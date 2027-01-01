@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: 0BSD
+name: AgriLib density and freight catalog preflight
+on:
+  push:
+    branches: ['research/density-freight-site-gate']
+    paths: ['.github/workflows/density-freight-site-gate.yml']
+permissions:
+  contents: read
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 0b13417d57230739cfb81dfad321641ce82ed8e6
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exact source and normal catalog validation
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = "0b13417d57230739cfb81dfad321641ce82ed8e6"
+          python3 docs/check_manifest.py
+          python3 docs/check_site.py
+          python3 docs/check_tasks.py
+          python3 docs/test_generator.py
+          node --test scripts/impact-receipts.test.mjs
+          node --check docs/app.js
+          python3 docs/package_site.py --output "$RUNNER_TEMP/pages" --commit "0b13417d57230739cfb81dfad321641ce82ed8e6"
+          node docs/test_site.js "$RUNNER_TEMP/pages/catalog.json"
+          node docs/test_tasks.js "$RUNNER_TEMP/pages/catalog.json" "$RUNNER_TEMP/pages/tasks.json"
