@@ -31,6 +31,30 @@ def priceForecast (η c : I → ℝ) (μ ν : ℝ) (i : I) : ℝ :=
 
 variable [Fintype I] (p : I → Data) (ds : I → List Day) (b : I → ℕ)
 
+/-- One can price the whole volume change at the average of the two
+marginal prices, even when the resulting quote later fails the cap test. -/
+theorem price_forecast_change (η c : I → ℝ) (hη : ∀ i, 0 < η i) (μ ν : ℝ) :
+    let u := clipped η c μ
+    let r := priceForecast η c μ ν
+    cost η r - cost η u = (μ + ν) * ((∑ i, r i) - ∑ i, u i) := by
+  intro u r
+  unfold cost
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
+  change η i * r i ^ 2 - η i * u i ^ 2 = (μ + ν) * (r i - u i)
+  by_cases hf : μ / η i < c i
+  · have hu : u i = μ / η i := min_eq_right hf.le
+    have hr : r i = ν / η i := by simp [r, priceForecast, hf]
+    have hm : η i * u i = μ := by rw [hu, mul_div_assoc', mul_div_cancel_left₀ μ (hη i).ne']
+    have hn : η i * r i = ν := by rw [hr, mul_div_assoc', mul_div_cancel_left₀ ν (hη i).ne']
+    linarith only [congrArg (fun z : ℝ => z * (r i - u i)) hm,
+      congrArg (fun z : ℝ => z * (r i - u i)) hn]
+  · have hu : u i = c i := min_eq_left (le_of_not_gt hf)
+    have hr : r i = c i := by simp [r, priceForecast, hf]
+    rw [hr, hu]
+    ring
+
 /-- The quoted wear plus three charges is a lower bound for every plan.
 The first charge prices the squared overflows of the quote, the second
 the squared diversions from the re-clipped schedule, the last any surplus. -/

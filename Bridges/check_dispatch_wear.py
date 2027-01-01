@@ -125,6 +125,7 @@ if __name__ == "__main__":
     CLIENT = "Bridges.DispatchPrice"
     DECLARATIONS = [
         "priceForecast",
+        "price_forecast_change",
         "price_forecast_gap",
         "price_forecast_certificate",
         "two_station_repricing"
