@@ -1,0 +1,3130 @@
+{
+  "schemaVersion": 1,
+  "cohort": "arithmetic-tensor-inspired-agri-transfers",
+  "sourceRevision": "a59d521eb3cd43d3bcb83399ee1758bb0ac3078b",
+  "coverage": {
+    "proposed": 100,
+    "verified": 0,
+    "sourcePapersRead": 39
+  },
+  "scope": "Mathematical analogy only. Independently stated finite mathematics; never assumes claims of arithmetic tensor geometry, GRH, Langlands, or empirical crop behavior. No copied source code, priority claim, or clinical/agronomic advice. Every item requires actual declaration-level overlap, source build, named axiom audit and fresh kernel replay before status promotion.",
+  "sourceReading": {
+    "repository": "openai/math",
+    "revision": "c2ab1aacf3956511db957253dc2a81f987ce529a",
+    "license": "Apache-2.0 at pinned LICENSE; no donor code copied",
+    "guide": {
+      "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex",
+      "blobSha": "6b02af4e05f9a09018feee900c18c3d26042a64f",
+      "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/guide/guide.tex"
+    },
+    "papers": [
+      {
+        "paper": "III",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex",
+        "blobSha": "00116dc365da77bdb8b3a66cfd0c850bcfe7c51c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex",
+        "inspirationTheme": "Local returns and discrete residual jumps"
+      },
+      {
+        "paper": "IV",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex",
+        "blobSha": "9f1979ac69181b0b074c399fba1884bea78de129",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex",
+        "inspirationTheme": "Spectral and determinant witnesses"
+      },
+      {
+        "paper": "I",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex",
+        "blobSha": "1b4361951840c2bd1d159df1d93dffa85345a864",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex",
+        "inspirationTheme": "Independent-coordinate tensor operations and finite product accounting"
+      },
+      {
+        "paper": "V",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex",
+        "blobSha": "448144d83c9e23add1bd30d57925782153b9be6d",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex",
+        "inspirationTheme": "Exact integral restrictions and calibrated operators"
+      },
+      {
+        "paper": "VI",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex",
+        "blobSha": "94b4e0d8845b93598d76b9b774f567e139c6dec5",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex",
+        "inspirationTheme": "Compatible realizations and matched local data"
+      },
+      {
+        "paper": "II",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex",
+        "blobSha": "475eff01c98c482f7e3795aba1fc403ea56bba99",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex",
+        "inspirationTheme": "Positive pairings and orthogonal decompositions"
+      },
+      {
+        "paper": "X",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex",
+        "blobSha": "bcbc3f9c1d352ce3648f755d431e5f3f68af2467",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex",
+        "inspirationTheme": "Equivalence of labeled realizations"
+      },
+      {
+        "paper": "X.A",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex",
+        "blobSha": "800368a5b70e2d068b19c5cd88bb6f88bc813589",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex",
+        "inspirationTheme": "Local consistency versus global lift"
+      },
+      {
+        "paper": "IX",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex",
+        "blobSha": "34d3b7fd07b76dc99c2912c2657f060d11c41294",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex",
+        "inspirationTheme": "Local residues, connections and signed constraints"
+      },
+      {
+        "paper": "XI",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex",
+        "blobSha": "9fc0bf139d9809d56e0dcb9d1488342548883c25",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex",
+        "inspirationTheme": "Detecting independent classes through affine differences"
+      },
+      {
+        "paper": "VII.B",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "blobSha": "4dde236342422f5c112d537c18bc63baac5ed46a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "inspirationTheme": "Specialization preserving previous relations"
+      },
+      {
+        "paper": "VII.A",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex",
+        "blobSha": "a7cbfc0112d0708d882d78c09e6e41502da955aa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex",
+        "inspirationTheme": "Disjoint measurement products and lattice modifications"
+      },
+      {
+        "paper": "VIII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "blobSha": "f403de0b671500cff4f2b6994497a3266dda8b63",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "inspirationTheme": "Structure-preserving transfer and functorial operations"
+      },
+      {
+        "paper": "XVI.A",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex",
+        "blobSha": "cb9cda4115cfce7964679d31911dffbcc7ee121f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex",
+        "inspirationTheme": "Least supporting certificate degree"
+      },
+      {
+        "paper": "VII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex",
+        "blobSha": "27c8e97a09d198a0f6e877bd590ff0ece7bbee5a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex",
+        "inspirationTheme": "Spectral constraints extracted from operator data"
+      },
+      {
+        "paper": "XII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex",
+        "blobSha": "6200c7ab67a04d22ac24f9e4ed37f25496c71558",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex",
+        "inspirationTheme": "Dimensions of independent solutions modulo invisible directions"
+      },
+      {
+        "paper": "XIV",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "blobSha": "c66c2618bfba02eae85ccf165ae5ef4fefb14ef9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "inspirationTheme": "Pairings and quadratic measurements"
+      },
+      {
+        "paper": "XV.B",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex",
+        "blobSha": "53c55ed81306b9174bd94e2d9281eb4e8dfa57db",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex",
+        "inspirationTheme": "Common bases for signed measurements"
+      },
+      {
+        "paper": "XV",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex",
+        "blobSha": "90df6438120a5afdbd4081dfe6a32b36a79494e7",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex",
+        "inspirationTheme": "Determinant factorization and global volumes"
+      },
+      {
+        "paper": "XVI.B",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex",
+        "blobSha": "972c3cec467f9a3ae44893987a1a55f39b1b94b5",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex",
+        "inspirationTheme": "One simultaneous realization and local compatibility"
+      },
+      {
+        "paper": "XIII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex",
+        "blobSha": "d2cd8e680751f245148137c189276296a502e2fa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex",
+        "inspirationTheme": "Relaxing conditions at specified locations"
+      },
+      {
+        "paper": "XIX",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex",
+        "blobSha": "79e176ed5d4d911eb57e7c20e6d8ec3bebaa5592",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex",
+        "inspirationTheme": "Transfer preserving local boundary information"
+      },
+      {
+        "paper": "XV.A",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex",
+        "blobSha": "77971808d581b4363010e11838417be73be429d9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex",
+        "inspirationTheme": "Signed evaluations and orientations"
+      },
+      {
+        "paper": "XXII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex",
+        "blobSha": "60ba707021b2937e8145aa1649dfd83f602c4799",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex",
+        "inspirationTheme": "Realization under symmetry-compatible constraints"
+      },
+      {
+        "paper": "XVI.D",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex",
+        "blobSha": "e789b348585e4b704fd0596875b3641922c9ee8b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex",
+        "inspirationTheme": "Composition of mixed extensions"
+      },
+      {
+        "paper": "XVIII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "blobSha": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "inspirationTheme": "Orthogonal components and energy accounting"
+      },
+      {
+        "paper": "XX",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex",
+        "blobSha": "f550239b539cb34215221990f77a8863a050b33b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex",
+        "inspirationTheme": "Recovering spectral data from one count"
+      },
+      {
+        "paper": "XVI.C",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex",
+        "blobSha": "897fefbf6fda08e00c9b7f0238fab1e9268eeeaf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex",
+        "inspirationTheme": "Tensor inclusion and realization of product classes"
+      },
+      {
+        "paper": "XVI",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex",
+        "blobSha": "37874ad0759803331505f7ddc7673e9446653d66",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex",
+        "inspirationTheme": "Supporting subobjects and sparse representatives"
+      },
+      {
+        "paper": "XXI",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex",
+        "blobSha": "6c087853c9b6e5b4ea8f3a2b7d615e48eb521dce",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex",
+        "inspirationTheme": "Local tests for global properties"
+      },
+      {
+        "paper": "XXIV",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex",
+        "blobSha": "05d2fbd32527fe286f9349fa90a3dc42fd4141cf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex",
+        "inspirationTheme": "Reducing an assertion to sufficient tests"
+      },
+      {
+        "paper": "XXVII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex",
+        "blobSha": "8dc5be5625202e7b160f241f8810b869a0999573",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex",
+        "inspirationTheme": "Ordered spectral refinements and independent coordinates"
+      },
+      {
+        "paper": "XVII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex",
+        "blobSha": "6d8f56882ae74f4d1e74d156beb717202fb5c1f3",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex",
+        "inspirationTheme": "Characterization by smaller generating objects"
+      },
+      {
+        "paper": "XXIII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex",
+        "blobSha": "146e738f98986e523cd67ee6364113e01301fcfd",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex",
+        "inspirationTheme": "Transfer and weighted multiplicity"
+      },
+      {
+        "paper": "XXIX",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "blobSha": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "inspirationTheme": "Agreement across comparison systems and invariants"
+      },
+      {
+        "paper": "XXV",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex",
+        "blobSha": "bd48cc97ef8c3f2f3fc1b8bbd4fef2b5eff15edc",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex",
+        "inspirationTheme": "Integral packets and lifting obstructions"
+      },
+      {
+        "paper": "XXVIII",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex",
+        "blobSha": "0cfb2d80dcb3dbe025e6e3b6594aca46ddd19160",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex",
+        "inspirationTheme": "Forgetting interior data and retaining boundary maps"
+      },
+      {
+        "paper": "XXVI.A",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex",
+        "blobSha": "ba2b24c9e2edd4806395abec521cb79b50dea08f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex",
+        "inspirationTheme": "Integral weights in exceptional cases"
+      },
+      {
+        "paper": "XXVI",
+        "path": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex",
+        "blobSha": "a544e1d297458ecdd759c8e02bd750e41f5c199c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex",
+        "inspirationTheme": "Integral cochains and shared eigenspace data"
+      }
+    ]
+  },
+  "overlapPolicy": {
+    "status": "proposed only; check declaration dependency before implementing",
+    "activePRs": [
+      {
+        "number": 7,
+        "title": "Grain staging under unresolved warnings and optimal message design",
+        "excluded": "new warning dispatch/message optimization",
+        "url": "https://github.com/Svyable/AgriLib/pull/7"
+      },
+      {
+        "number": 8,
+        "title": "Physical value of bandwidth for grain dispatch under ambiguous warnings",
+        "excluded": "new robust channel design/bandwidth optimum",
+        "url": "https://github.com/Svyable/AgriLib/pull/8"
+      }
+    ],
+    "otherCohorts": [
+      "MOL-A001–100 is a separate native-original design ledger; no seed-task ID is reassigned.",
+      "ATC EnergyLib/WaveLib share finite graph, matrix, orthogonal pairings, product and recursion primitives. One shared mathematical proof receives one credit; agriculture-specific verified consumer may receive a separate client receipt, not a duplicate theorem claim.",
+      "Existing native reserve and tariff theorems remain prerequisites; where a claim reduces to a shared result, use a client or retire the duplicate."
+    ]
+  },
+  "targets": [
+    {
+      "id": "ATC-A001",
+      "status": "proposed",
+      "title": "Minimum identifying stock measurements",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XI",
+        "theme": "Detecting independent classes through affine differences",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex",
+        "sourceBlob": "9fc0bf139d9809d56e0dcb9d1488342548883c25",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "Adequate",
+        "observedHeader": "def Adequate (A : Matrix N F ℝ) (r : N → ℝ) (u x : F → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "For finite real observations Mx and nutrient row a, a·x is determined on all x iff a annihilates ker M; equivalently a lies in row span over ℝ. If operating domain has interior, difference vectors can be scaled into it.",
+      "falsifier": "M=(1,1), a=(1,0): (1,0),(0,1) share report.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "Use finite matrix linear maps over ℝ and the row-space/kernel annihilator theorem. State exact forward by x−y; reverse take x=v,y=0; prove interior box witness via positive finite minimum margin/scale. Use unweighted 2-stock example; no statistical conclusion.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A002",
+      "status": "proposed",
+      "title": "Calibration-preserving soil cores",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "VII.B",
+        "theme": "Specialization preserving previous relations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "sourceBlob": "4dde236342422f5c112d537c18bc63baac5ed46a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "organicMatterStock",
+        "observedHeader": "noncomputable def organicMatterStock (area depth density fraction : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "Given known common area/depth/density factors, a linear aggregation of uncertain fractions is determined by reported linear rows iff its coefficient is in their real row span; express identifying coefficient vector λ and bound reading-error propagation by Σ abs(λ_i) ε_i for bounded errors ε_i≥0.",
+      "falsifier": "Two equal aggregate readings hide unequal field stocks under unequal weights.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A003",
+      "status": "proposed",
+      "title": "Two calibrated balances identify seepage and evaporation separately",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "V",
+        "theme": "Exact integral restrictions and calibrated operators",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex",
+        "sourceBlob": "448144d83c9e23add1bd30d57925782153b9be6d",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterIrrigation.lean",
+        "blobSha": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+        "declaration": "waterBalance",
+        "observedHeader": "noncomputable def waterBalance (opening inflow rain release evaporation seepage : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean"
+      },
+      "targetAndHypotheses": "For known 2×2 loss signatures and two exact balance residuals, full rank iff every real loss pair is uniquely determined; determinant zero provides a nonzero kernel pair; restrict positive loss by interior perturbation.",
+      "falsifier": "Rows (1,1),(2,2) identify total only.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A004",
+      "status": "proposed",
+      "title": "Compatible yield sensors on shared support",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "VI",
+        "theme": "Compatible realizations and matched local data",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex",
+        "sourceBlob": "94b4e0d8845b93598d76b9b774f567e139c6dec5",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Yield.lean",
+        "blobSha": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+        "declaration": "marketableOutput",
+        "observedHeader": "noncomputable def marketableOutput (grossYield area gradeFraction lossFraction : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean"
+      },
+      "targetAndHypotheses": "Given finite exact linear sensors A_i on same real state vector, each supplied factorization A_i=C_i M is compatible with common latent report M. Characterize jointly identifiable linear yield targets by ker stacked A_i, and prove a common report is fully recoverable from the joint readout iff ker stacked A_i=ker M. Separate a compatible factorization from actual recoverability.",
+      "falsifier": "A1 measures first coordinate; A2 second; total requires both.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A005",
+      "status": "proposed",
+      "title": "Dimension of unobservable resource exchanges",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XII",
+        "theme": "Dimensions of independent solutions modulo invisible directions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex",
+        "sourceBlob": "6200c7ab67a04d22ac24f9e4ed37f25496c71558",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "inputRequirement",
+        "observedHeader": "noncomputable def inputRequirement {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For finite matrix of resource intensity A, null-space dimension equals number of activity directions minus rank A; two feasible vectors in an interior box can differ along every kernel direction by sufficiently small scale.",
+      "falsifier": "One resource row (1,1), two activities; swap invisible.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A006",
+      "status": "proposed",
+      "title": "Equivalent report alphabets up to relabeling",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "X",
+        "theme": "Equivalence of labeled realizations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex",
+        "sourceBlob": "bcbc3f9c1d352ce3648f755d431e5f3f68af2467",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportCover.lean",
+        "blobSha": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+        "declaration": "minimum_report",
+        "observedHeader": "theorem minimum_report (hd : 0 ≤ d) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCover.lean"
+      },
+      "targetAndHypotheses": "Two finite reports with equal fibres on active positive-support states admit unique bijection between image alphabets intertwining reports; not necessarily bijection of full label sets.",
+      "falsifier": "Unused third label on one alphabet invalidates full-label bijection.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A007",
+      "status": "proposed",
+      "title": "Factorized farm cash observations",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XV",
+        "theme": "Determinant factorization and global volumes",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex",
+        "sourceBlob": "90df6438120a5afdbd4081dfe6a32b36a79494e7",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "cropRevenue",
+        "observedHeader": "noncomputable def cropRevenue {C : Type*} [Fintype C] (sold price : C → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For finite price and sales vectors over field×crop, product weights a_i b_j give the same aggregate as two sequential weighted sums; mixed unit-price matrices factor this way iff all 2×2 minors vanish and a pivot is nonzero.",
+      "falsifier": "Identity 2×2 has rank2, cannot use one product price.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A008",
+      "status": "proposed",
+      "title": "Finite moments identify a small yield histogram",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XX",
+        "theme": "Recovering spectral data from one count",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex",
+        "sourceBlob": "f550239b539cb34215221990f77a8863a050b33b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "meanReturn",
+        "observedHeader": "noncomputable def meanReturn {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "On n distinct known yields, first n power sums k=0…n−1 of finite masses uniquely determine all masses via invertible Vandermonde. Show first n−1 insufficient for n≥2 when an interior normalized mass vector exists.",
+      "falsifier": "Support 0,1,2 with equal first moment but different masses.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "For distinct support t_i and p,q: if Σ_i p_i t_i^k=Σ_i q_i t_i^k for all k<n, use Lagrange polynomial L_j(t_i)=δᵢⱼ of degree<n to sum and deduce p_j=q_j. For n≥2, rank-nullity supplies nonzero kernel of first n−1 moment rows; constant row gives mass zero. Interior probability vector plus sufficiently small signed perturbation produces two distinct valid laws.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A009",
+      "status": "proposed",
+      "title": "Two-step sufficient nutrient test",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XXIV",
+        "theme": "Reducing an assertion to sufficient tests",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex",
+        "sourceBlob": "05d2fbd32527fe286f9349fa90a3dc42fd4141cf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "Adequate",
+        "observedHeader": "def Adequate (A : Matrix N F ℝ) (r : N → ℝ) (u x : F → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "If all nutrient rows are nonnegative combinations of two certified rows and each required amount is at most the same combination of their thresholds, checking the two rows implies all; converse when originals include both.",
+      "falsifier": "A missing noncombination row (0,1) defeated by stock(1,0).",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A010",
+      "status": "proposed",
+      "title": "Exact consistency of multiple assay systems",
+      "theme": "identification",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "nutrientBalance",
+        "observedHeader": "noncomputable def nutrientBalance (initial added mineralized removed leached : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "Given two linear calibration matrices on same nutrient vector, a linear change of readings both ways on their images exists iff their kernels coincide. A target valid under either is then valid under the other.",
+      "falsifier": "A=(1,1), B=(1,0) equal rank but different kernels.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A011",
+      "status": "proposed",
+      "title": "Within-and-between yield variance",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "II",
+        "theme": "Positive pairings and orthogonal decompositions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex",
+        "sourceBlob": "475eff01c98c482f7e3795aba1fc403ea56bba99",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnVariance",
+        "observedHeader": "noncomputable def returnVariance {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For finite normalized nonnegative law and positive-mass cell means, total variance equals weighted within-region variance plus variance of cell means; zero-mass cells contribute zero irrespective of chosen means.",
+      "falsifier": "Two different deterministic regions can each have zero within variance but positive global variance.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A012",
+      "status": "proposed",
+      "title": "Orthogonal projection of paired crop shocks",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XVIII",
+        "theme": "Orthogonal components and energy accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "sourceBlob": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnCovariance",
+        "observedHeader": "noncomputable def returnCovariance {S : Type*} [Fintype S] (weight x y : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For centered yield vectors and a nonzero centered common signal, least squares projection residual is orthogonal and norm² splits; coefficient unique under positive weighted signal energy.",
+      "falsifier": "Zero signal makes coefficient arbitrary.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A013",
+      "status": "proposed",
+      "title": "Volume-weighted soil-core dispersion identity",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XIV",
+        "theme": "Pairings and quadratic measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "sourceBlob": "c66c2618bfba02eae85ccf165ae5ef4fefb14ef9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "bulkDensity",
+        "observedHeader": "noncomputable def bulkDensity (dryMass coreVolume : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For core volumes v_i>0 and densities d_i=m_i/v_i, pooled density equals volume-weighted mean; Σ v_i(d_i−d̄)²=(1/Σv)Σ_{i<j}v_iv_j(d_i−d_j)².",
+      "falsifier": "Equal-volume mean incorrect for volumes1,3 densities1,3.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "For nonempty finite cores v_i>0, V=Σv_i, d_i=m_i/v_i. Prove Σv_i d_i=Σm_i and weighted identity 2V Σv_i(d_i−d̄)^2=Σ_i,j v_i v_j(d_i−d_j)^2 by expansion. Zero iff all densities equal. Negative/zero weights outside physical formula.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A014",
+      "status": "proposed",
+      "title": "Signed delivery error orthogonal split",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "II",
+        "theme": "Positive pairings and orthogonal decompositions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex",
+        "sourceBlob": "475eff01c98c482f7e3795aba1fc403ea56bba99",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterDistribution.lean",
+        "blobSha": "4ee62e1528a9a1e61ade1206c67f7f09ff42bef4",
+        "declaration": "district_error_decomposition",
+        "observedHeader": "theorem district_error_decomposition :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterDistribution.lean"
+      },
+      "targetAndHypotheses": "With weights w_i>0, residual error vector e decomposes into constant weighted mean and deviations, Σw_i e_i²=(Σw_i)ē²+Σw_i(e_i−ē)². Separate deficit metric; no hydraulic meaning.",
+      "falsifier": "Errors +1,−1 have net zero yet positive squared error.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A015",
+      "status": "proposed",
+      "title": "Two-way balanced farmland variance",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XVIII",
+        "theme": "Orthogonal components and energy accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "sourceBlob": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnVariance",
+        "observedHeader": "noncomputable def returnVariance {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For complete rectangular table x_ij with uniform weights, double-center interaction r=x−rowmean−colmean+grandmean orthogonal to row and column components; exact sum squares split.",
+      "falsifier": "Missing a cell invalidates uniform rectangular identity.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "On finite nonempty rows and columns, define grand, row, column means and centered components. Show sums of each centered component and row/column interaction marginals zero. Expand cross terms, exact norm² split with multiplicities #rows/#cols. 2×2 checkerboard has pure interaction, constant table pure grand.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A016",
+      "status": "proposed",
+      "title": "Weighted nutrient distance to equal-coverage line",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XIV",
+        "theme": "Pairings and quadratic measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "sourceBlob": "c66c2618bfba02eae85ccf165ae5ef4fefb14ef9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/NutritionData.lean",
+        "blobSha": "5d85029fa9e26724f264211003f22bb27f94ec97",
+        "declaration": "weightedShortage",
+        "observedHeader": "noncomputable def weightedShortage {N F : Type*} [Fintype N] [Fintype F] (A : Matrix N F ℝ) (r :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean"
+      },
+      "targetAndHypotheses": "For positive supplied weights and coverage vector c, nearest constant in weighted squared error is weighted mean; residual zero iff all c equal. This concerns dispersion not adequacy.",
+      "falsifier": "Constant c=0 has zero dispersion but unmet demand.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A017",
+      "status": "proposed",
+      "title": "Incremental explained variance of orthogonal assays",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XVIII",
+        "theme": "Orthogonal components and energy accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "sourceBlob": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnCovariance",
+        "observedHeader": "noncomputable def returnCovariance {S : Type*} [Fintype S] (weight x y : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For pairwise weighted-orthonormal finite centered signals, squared norm reduction from adding projections equals sum squared correlations; residual nonnegative bounds sum.",
+      "falsifier": "Duplicate identical signal counted twice can exceed total energy.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A018",
+      "status": "proposed",
+      "title": "Weighted soil-stratum orthogonal contrast",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "II",
+        "theme": "Positive pairings and orthogonal decompositions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex",
+        "sourceBlob": "475eff01c98c482f7e3795aba1fc403ea56bba99",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/II/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "rootWaterCapacity",
+        "observedHeader": "noncomputable def rootWaterCapacity (depth fieldCapacity wilting : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For stratum depths and positive area weights, contrast vector with zero weighted sum has zero pairing with common level; variance of two centered stratified offsets adds iff their cross covariance zero.",
+      "falsifier": "Aligned offsets have nonzero cross term.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A019",
+      "status": "proposed",
+      "title": "Orthogonal present-value stress factors",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XIV",
+        "theme": "Pairings and quadratic measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "sourceBlob": "c66c2618bfba02eae85ccf165ae5ef4fefb14ef9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "discountedFarmProfit",
+        "observedHeader": "noncomputable def discountedFarmProfit (netProfit : ℕ → ℝ) (discount : ℝ) (horizon : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "Using supplied positive time weights, orthogonal cash perturbations add in weighted squared magnitude, but discounted net profit linear and can cancel. Provide independent witnesses for both notions.",
+      "falsifier": "Equal opposite shocks cancel NPV, not individual squared exposure.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A020",
+      "status": "proposed",
+      "title": "Projection rank lowers residual under nested signal spaces",
+      "theme": "quadratic pairing",
+      "inspiration": {
+        "paper": "XVIII",
+        "theme": "Orthogonal components and energy accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "sourceBlob": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnVariance",
+        "observedHeader": "noncomputable def returnVariance {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "Finite weighted orthonormal basis of nested observable subspaces: enlargement cannot increase LS residual, exact improvement sum of squares of added coordinates; equality iff new correlations vanish.",
+      "falsifier": "Adding collinear measurement improves no fit.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A021",
+      "status": "proposed",
+      "title": "Redundant nutrient constraints certificate",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XIII",
+        "theme": "Relaxing conditions at specified locations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex",
+        "sourceBlob": "d2cd8e680751f245148137c189276296a502e2fa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "Adequate",
+        "observedHeader": "def Adequate (A : Matrix N F ℝ) (r : N → ℝ) (u x : F → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "For finite raw inequalities A x≥r and x≥0, a proposed row is redundant with explicit nonnegative combination and slack coefficient; if a negative coefficient allowed implication can fail.",
+      "falsifier": "From x≥1 cannot imply −x≥−1.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A022",
+      "status": "proposed",
+      "title": "Relaxing a pump constraint with active-set certificate",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XIII",
+        "theme": "Relaxing conditions at specified locations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex",
+        "sourceBlob": "d2cd8e680751f245148137c189276296a502e2fa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterPlan.lean",
+        "blobSha": "d2d2d4d1c55a88d97f1274991876766b3c0dd026",
+        "declaration": "CanRun",
+        "observedHeader": "def CanRun (q : ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterPlan.lean"
+      },
+      "targetAndHypotheses": "For scalar feasible nonnegative runs q with finite upper caps, deleting one cap yields unchanged set iff it is at least minimum remaining cap (assuming nonempty retained caps).",
+      "falsifier": "Caps2,5 delete2 increases allowable range.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A023",
+      "status": "proposed",
+      "title": "Sparse primal witnesses for added nutrient availability",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XVI",
+        "theme": "Supporting subobjects and sparse representatives",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex",
+        "sourceBlob": "37874ad0759803331505f7ddc7673e9446653d66",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "repair_cost_certificate",
+        "observedHeader": "theorem repair_cost_certificate (A : Matrix N F ℝ) (r : N → ℝ) (u z x c : F → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "Given finite candidate nonnegative additions z and m-dimensional effective nutrient constraint A z≥d, any feasible conic representation can be reduced along dependence to at most m+1 nonzero additions preserving nutrient and total cost.",
+      "falsifier": "Without preserving cost, same nutrients may hide expensive substitute.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "Let columns z_i=(A_i,c_i)∈ℝ^(m+1), coefficients λ≥0. Among representations of the same joint nutrient/cost vector choose support minimal (finite subsets). If support>m+1, get nonzero linear dependence supported there, orient coefficient positive and subtract min_{h_i>0}λ_i/h_i times dependence. Nonnegativity preserved, support strictly smaller. No optimizer existence assumed.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A024",
+      "status": "proposed",
+      "title": "Minimal assay support for removal target",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XVI.A",
+        "theme": "Least supporting certificate degree",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex",
+        "sourceBlob": "cb9cda4115cfce7964679d31911dffbcc7ee121f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "nutrientRemoval",
+        "observedHeader": "noncomputable def nutrientRemoval {N : Type*} [Fintype N] (harvest : ℝ) (content : N → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For a target row a and finite sensor rows, least support size of any row-combination representation equals least number of readings identifying a on full real domain (empty support allowed for a=0).",
+      "falsifier": "Two coordinate rows both needed for target (1,1).",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A025",
+      "status": "proposed",
+      "title": "Information quotient under binding targets",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XII",
+        "theme": "Dimensions of independent solutions modulo invisible directions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex",
+        "sourceBlob": "6200c7ab67a04d22ac24f9e4ed37f25496c71558",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportBudget.lean",
+        "blobSha": "d944cedf4a5e8716b1776552628dc1907c144dac",
+        "declaration": "gain_le",
+        "observedHeader": "theorem gain_le (hw : ∀ i, 0 ≤ w i) (msg : S → Y) (ha : Admissible r A msg) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportBudget.lean"
+      },
+      "targetAndHypotheses": "For linear report A and target B, dimension of target ambiguity equals rank stacked(A,B)−rank A; zero exactly when B factors through report. Distinguish rank of B itself.",
+      "falsifier": "A and B same rank1 but independent rows give ambiguity1.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A026",
+      "status": "proposed",
+      "title": "Invisible offset cycles from paired balance records",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XI",
+        "theme": "Detecting independent classes through affine differences",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex",
+        "sourceBlob": "9fc0bf139d9809d56e0dcb9d1488342548883c25",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "nutrientBalance",
+        "observedHeader": "noncomputable def nutrientBalance (initial added mineralized removed leached : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "Known affine balance laws y=A x+b; if same b for two states, difference satisfies AΔx=0 exactly. Prove unique recovery up to kernel without treating unknown b as known.",
+      "falsifier": "Unknown common offset defeats intercept identification.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A027",
+      "status": "proposed",
+      "title": "Independent finite cut constraints",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "X.A",
+        "theme": "Local consistency versus global lift",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex",
+        "sourceBlob": "800368a5b70e2d068b19c5cd88bb6f88bc813589",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Sharing.lean",
+        "blobSha": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+        "declaration": "shares",
+        "observedHeader": "def shares (a : I → Farm) (L : I → I → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean"
+      },
+      "targetAndHypotheses": "For transfer imbalance vectors on a connected undirected graph with signed unrestricted edges, any vector of total zero is divergence of a tree flow; independent cut rows rank n−1; no nonnegative/capacity claim.",
+      "falsifier": "Two disconnected components, imbalance+1 in one,−1 other impossible.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A028",
+      "status": "proposed",
+      "title": "Finite prime-like modality restrictions",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XVI.B",
+        "theme": "One simultaneous realization and local compatibility",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex",
+        "sourceBlob": "972c3cec467f9a3ae44893987a1a55f39b1b94b5",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "organicMatterStock",
+        "observedHeader": "noncomputable def organicMatterStock (area depth density fraction : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For two exact readings of same coordinate vector through different linear maps, common consistency iff concatenated data lies in image of stacked map; if one full column rank, test every other map using its reconstructed x.",
+      "falsifier": "Full rank each but conflicting reading makes no common x.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A029",
+      "status": "proposed",
+      "title": "Reduced independent test basis",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XXVI",
+        "theme": "Integral cochains and shared eigenspace data",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex",
+        "sourceBlob": "a544e1d297458ecdd759c8e02bd750e41f5c199c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportCover.lean",
+        "blobSha": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+        "declaration": "packing_lower",
+        "observedHeader": "theorem packing_lower [DecidableEq B] (a : Finset S)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCover.lean"
+      },
+      "targetAndHypotheses": "For finite tests that are real vectors in a finite-dimensional space, select basis subset with same row span; all linear target-identifiability questions unchanged though cardinality drops.",
+      "falsifier": "Same cardinality not enough if independent row dropped.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A030",
+      "status": "proposed",
+      "title": "Feasible finite resource exchanges on a face",
+      "theme": "constraint support",
+      "inspiration": {
+        "paper": "XVI.C",
+        "theme": "Tensor inclusion and realization of product classes",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex",
+        "sourceBlob": "897fefbf6fda08e00c9b7f0238fab1e9268eeeaf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "productionFeasible",
+        "observedHeader": "noncomputable def productionFeasible {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For a feasible activity vector with strictly positive slack on inactive constraints, directions in kernel of active equalities preserve feasibility for sufficiently small signed perturbation (finite margins).",
+      "falsifier": "At boundary x=0, signed perturbation cannot violate nonnegativity.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A031",
+      "status": "proposed",
+      "title": "Closed route multiplier and traversal invariance",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "III",
+        "theme": "Local returns and discrete residual jumps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex",
+        "sourceBlob": "00116dc365da77bdb8b3a66cfd0c850bcfe7c51c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "routeDelivered",
+        "observedHeader": "noncomputable def routeDelivered (shipped retention : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For cyclic path with nonnegative retention factors, each starting point has same product after one full traversal; r≤1 and initial stock>0, closure iff all factors=1.",
+      "falsifier": "One route retention1/2 blocks positive stock closure.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A032",
+      "status": "proposed",
+      "title": "Potential-free path cost iff cycle sums vanish",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "IX",
+        "theme": "Local residues, connections and signed constraints",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex",
+        "sourceBlob": "34d3b7fd07b76dc99c2912c2657f060d11c41294",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "hubBalance",
+        "observedHeader": "noncomputable def hubBalance {R : Type*} [Fintype R] (opening : ℝ) (inbound outbound : R → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For connected bidirected graph and antisymmetric signed edge costs, existence of node potential difference equal to every edge cost iff all closed walk sums zero. Construct from a root path.",
+      "falsifier": "Triangle costs 1,1,1 around orientation has sum3.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A033",
+      "status": "proposed",
+      "title": "Tree route unique signed transfer",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "X.A",
+        "theme": "Local consistency versus global lift",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex",
+        "sourceBlob": "800368a5b70e2d068b19c5cd88bb6f88bc813589",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Sharing.lean",
+        "blobSha": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+        "declaration": "receipt",
+        "observedHeader": "def receipt (f : I → I → ℝ) (i : I) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean"
+      },
+      "targetAndHypotheses": "For signed flows on finite rooted tree, specified net receipts with zero total determine unique edge values equal to subtree sums. No capacities/nonnegative direction implied.",
+      "falsifier": "Cycle permits arbitrary circulation and destroys uniqueness.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "Finite rooted tree with real signed flows and target b summing0. Direct edge child→parent; assign flow on edge equal negative sum of desired receipts on child subtree. Summing conservation proves receipt b; leaf/subtree cut proves uniqueness. Explicit orientation and tree hypothesis; triangle circulation counterexample. Consume shared graph API if available.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A034",
+      "status": "proposed",
+      "title": "Cycle circulation raises gross haul without net delivery",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "IV",
+        "theme": "Spectral and determinant witnesses",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex",
+        "sourceBlob": "9f1979ac69181b0b074c399fba1884bea78de129",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "shipmentMassDistance",
+        "observedHeader": "noncomputable def shipmentMassDistance {R : Type*} [Fintype R] (shipped distance : R → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For nonnegative physical route loads and positive distances, adding a positive directed circulation preserves node net balances but strictly increases total mass-distance.",
+      "falsifier": "Zero distance on all cycle edges gives no strict rise.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A035",
+      "status": "proposed",
+      "title": "Coarse partition of signed hub balances",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "X",
+        "theme": "Equivalence of labeled realizations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex",
+        "sourceBlob": "bcbc3f9c1d352ce3648f755d431e5f3f68af2467",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Sharing.lean",
+        "blobSha": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+        "declaration": "shares",
+        "observedHeader": "def shares (a : I → Farm) (L : I → I → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean"
+      },
+      "targetAndHypotheses": "Summing net receipts over disjoint farm blocks cancels signed internal transfers exactly; coarse feasibility alone not fine feasibility.",
+      "falsifier": "Two farms in same block, separate deficits hidden by internal net.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A036",
+      "status": "proposed",
+      "title": "Transport bill invariant under lossless subdivision",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "VIII",
+        "theme": "Structure-preserving transfer and functorial operations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "sourceBlob": "f403de0b671500cff4f2b6994497a3266dda8b63",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "procurementBill",
+        "observedHeader": "noncomputable def procurementBill {S : Type*} [Fintype S] (amount unitPrice shippingFee : S → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "With linear cost per delivered unit-distance, zero fixed fee and equal quantity along two serial route legs, combined bill equals direct total distance cost; fixed fees/retention break equality.",
+      "falsifier": "Two legs fixed fee1 each vs one fee1.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A037",
+      "status": "proposed",
+      "title": "Periodic storage fixed stock and phase sensitivity",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "III",
+        "theme": "Local returns and discrete residual jumps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex",
+        "sourceBlob": "00116dc365da77bdb8b3a66cfd0c850bcfe7c51c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SeasonsStorage.lean",
+        "blobSha": "a942381a229798c89bf3ca3366be2085debc69d3",
+        "declaration": "retainedStock",
+        "observedHeader": "noncomputable def retainedStock (stock retention : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SeasonsStorage.lean"
+      },
+      "targetAndHypotheses": "For a finite nonempty repeating schedule s_next=r_t s+h_t, 0≤r_t≤1, net additive h_t≥0, compose one full period as Ps+H with P=∏r_t and H weighted retained inputs. If P<1, unique periodic opening s*=H/(1−P)≥0 and period-to-period error P^k(s−s*); if P=1, fixed openings exist iff H=0. Intermediate capacity checks still required.",
+      "falsifier": "One-period retention1/2, input1 gives fixed2; the same net input with retention1 has no fixed stock.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A038",
+      "status": "proposed",
+      "title": "Reservoir balance cochain exactness",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "IX",
+        "theme": "Local residues, connections and signed constraints",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex",
+        "sourceBlob": "34d3b7fd07b76dc99c2912c2657f060d11c41294",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Reservoir.lean",
+        "blobSha": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+        "declaration": "carry_balance",
+        "observedHeader": "theorem carry_balance (s i rain q e seep : ℝ) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean"
+      },
+      "targetAndHypotheses": "For lossless net draws on finite cyclic dates, periodic stock satisfying differences exists iff total draw zero, unrestricted signed stock. With stock≥0 choose shift to make nonnegative, min capacity range of prefixes.",
+      "falsifier": "Total draw nonzero gives no cyclic stock regardless opening.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A039",
+      "status": "proposed",
+      "title": "Reachability classes and pooled grain transfer",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "XVII",
+        "theme": "Characterization by smaller generating objects",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex",
+        "sourceBlob": "6d8f56882ae74f4d1e74d156beb717202fb5c1f3",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Sharing.lean",
+        "blobSha": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+        "declaration": "shares",
+        "observedHeader": "def shares (a : I → Farm) (L : I → I → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean"
+      },
+      "targetAndHypotheses": "In an undirected farm graph with arbitrarily large signed capacity, feasible redistribution iff each connected component total surplus covers total need; sum component inequalities, give spanning-tree witness for allocation with free disposal.",
+      "falsifier": "Positive global surplus cannot reach disconnected deficient farm.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A040",
+      "status": "proposed",
+      "title": "Boundary-only stock invariant across internal routing",
+      "theme": "route topology",
+      "inspiration": {
+        "paper": "XXVIII",
+        "theme": "Forgetting interior data and retaining boundary maps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex",
+        "sourceBlob": "0cfb2d80dcb3dbe025e6e3b6594aca46ddd19160",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "hubBalance",
+        "observedHeader": "noncomputable def hubBalance {R : Type*} [Fintype R] (opening : ℝ) (inbound outbound : R → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For any finite directed multigraph with conserved lossless flows, summing stock changes over farms in a subset equals imports minus exports across boundary plus external change; exact identity by orientation, parallel routes allowed.",
+      "falsifier": "Lossy internal shipment makes cancellation fail.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A041",
+      "status": "proposed",
+      "title": "Two-resource inverse and determinant sign",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "IV",
+        "theme": "Spectral and determinant witnesses",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex",
+        "sourceBlob": "9f1979ac69181b0b074c399fba1884bea78de129",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "inputRequirement",
+        "observedHeader": "noncomputable def inputRequirement {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For two activities with independent two-resource columns, exact resource budget saturation yields unique x by Cramer. Nonnegative feasibility iff resulting coordinates nonnegative; negative determinant changes inequality orientation.",
+      "falsifier": "Matrix identity with negative budget component no nonnegative solution.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A042",
+      "status": "proposed",
+      "title": "Separable field allocation rank reduction",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "VII.A",
+        "theme": "Disjoint measurement products and lattice modifications",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex",
+        "sourceBlob": "a7cbfc0112d0708d882d78c09e6e41502da955aa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops/LandMatching.lean",
+        "blobSha": "bb6973399f2f9ac19488caa9b40e175634b3436e",
+        "declaration": "matchingArea",
+        "observedHeader": "def matchingArea (mixtureArea : ℝ) (soleYield mixtureYield : C → ℝ) (c : C) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops/LandMatching.lean"
+      },
+      "targetAndHypotheses": "If sole yields factored a_i b_crop with positive factors, total production of a crop across fields depends only on weighted area Σ a_i area_i,c. Construct aggregate without claiming local availability.",
+      "falsifier": "Unequal a_i prevents unweighted area from preserving output.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A043",
+      "status": "proposed",
+      "title": "Two rotations indistinguishable by mean but not moments",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "IV",
+        "theme": "Spectral and determinant witnesses",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex",
+        "sourceBlob": "9f1979ac69181b0b074c399fba1884bea78de129",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Yield.lean",
+        "blobSha": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+        "declaration": "rotationAverageYield",
+        "observedHeader": "noncomputable def rotationAverageYield {C : Type*} [Fintype C] (area cropYield : C → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean"
+      },
+      "targetAndHypotheses": "For two crop categories with known distinct yields, total area and area-weighted yield identify areas uniquely; with three categories and just these two measurements a positive interior allocation has a nonzero null perturbation.",
+      "falsifier": "Three yields0,1,2; allocations(1,0,1),(0,2,0).",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A044",
+      "status": "proposed",
+      "title": "Sharp core density error under two interval calibrations",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "V",
+        "theme": "Exact integral restrictions and calibrated operators",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex",
+        "sourceBlob": "448144d83c9e23add1bd30d57925782153b9be6d",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "bulkDensity",
+        "observedHeader": "noncomputable def bulkDensity (dryMass coreVolume : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For nonnegative mass interval [m−ε,m+ε] with m≥ε≥0 and positive volume interval [v−δ,v+δ] with v>δ≥0, density lies exactly between (m−ε)/(v+δ) and (m+ε)/(v−δ), attained by opposite endpoints; interval dependencies may narrow.",
+      "falsifier": "If v=δ, upper denominator zero and no finite upper bound for positive mass.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A045",
+      "status": "proposed",
+      "title": "Exact serial interest product comparison",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "XV",
+        "theme": "Determinant factorization and global volumes",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex",
+        "sourceBlob": "90df6438120a5afdbd4081dfe6a32b36a79494e7",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "capitalizedDebt",
+        "observedHeader": "noncomputable def capitalizedDebt (principal rate : ℝ) (periods : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For two nonnegative rates r,s and fixed total, (1+r)(1+s) changes with allocation; equal rates maximize product via squared gap, with fixed principal>0.",
+      "falsifier": "Same total rates(0,2) vs(1,1) gives3 vs4.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A046",
+      "status": "proposed",
+      "title": "Signed cashflow present-value cancellation roots",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "XV.B",
+        "theme": "Common bases for signed measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex",
+        "sourceBlob": "53c55ed81306b9174bd94e2d9281eb4e8dfa57db",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "discountedFarmProfit",
+        "observedHeader": "noncomputable def discountedFarmProfit (netProfit : ℕ → ℝ) (discount : ℝ) (horizon : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For finite polynomial discounted profit P(d)=Σ a_t d^t, if all coefficients nonnegative and one positive, P(d)>0 for d>0. Negative coefficient permits positive roots; two-date exact root case.",
+      "falsifier": "Cashflow(−1,2) root1/2.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A047",
+      "status": "proposed",
+      "title": "Calibration common-mode preservation",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "VII.B",
+        "theme": "Specialization preserving previous relations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "sourceBlob": "4dde236342422f5c112d537c18bc63baac5ed46a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterIrrigation.lean",
+        "blobSha": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+        "declaration": "uniformityCoefficient",
+        "observedHeader": "noncomputable def uniformityCoefficient {P : Type*} [Fintype P] (actual target : P → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean"
+      },
+      "targetAndHypotheses": "For nonzero positive total target, simultaneous positive rescaling actual and target preserves relative L1 uniformity coefficient; additive offset preserving difference changes denominator.",
+      "falsifier": "Add1 to each target and actual increases apparent uniformity.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A048",
+      "status": "proposed",
+      "title": "Ordered pivot identification of scarce production",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "VII",
+        "theme": "Spectral constraints extracted from operator data",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex",
+        "sourceBlob": "27c8e97a09d198a0f6e877bd590ff0ece7bbee5a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "inputRequirement",
+        "observedHeader": "noncomputable def inputRequirement {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For finite lower-triangular resource matrix with all diagonal positive, back-substitution obtains unique real allocation; if one pivot zero, determinant zero, uniqueness not guaranteed. Nonnegativity requires separate checks.",
+      "falsifier": "Diagonal zero in 2×2 allows arbitrary last activity.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A049",
+      "status": "proposed",
+      "title": "Gram determinant identifies perfect correlation",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "XV.A",
+        "theme": "Signed evaluations and orientations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex",
+        "sourceBlob": "77971808d581b4363010e11838417be73be429d9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnCovariance",
+        "observedHeader": "noncomputable def returnCovariance {S : Type*} [Fintype S] (weight x y : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "Weighted centered covariance matrix of two outcomes has nonnegative determinant; under positive support and both variances positive, zero iff proportional centered outcomes on support. Sign of proportionality recorded.",
+      "falsifier": "Outcomes x=(−1,1),y=(1,−1) perfect negatively correlated.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "With normalized nonnegative weights and positive variances, define centered x,y, b=Cov/Var x. Exact weighted residual Σw(y−bx)^2=Var y−Cov²/Var x. Thus Gram determinant ≥0, equality iff y=bx on every positive weight state. Include zero-weight residual exception and negative perfect correlation witness.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A050",
+      "status": "proposed",
+      "title": "Equivalent price bases preserve all feasible revenue",
+      "theme": "coordinate algebra",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "cropRevenue",
+        "observedHeader": "noncomputable def cropRevenue {C : Type*} [Fintype C] (sold price : C → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For two price vectors, identical revenue for every activity in linear subspace iff their difference orthogonal to that subspace; choose separate prices outside. Nonempty interior full-space implies equality.",
+      "falsifier": "Equal total price does not ensure cropwise revenue equality.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A051",
+      "status": "proposed",
+      "title": "Positive-negative margin cancellation decomposition",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XV.A",
+        "theme": "Signed evaluations and orientations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex",
+        "sourceBlob": "77971808d581b4363010e11838417be73be429d9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "contributionMargin",
+        "observedHeader": "noncomputable def contributionMargin {C : Type*} [Fintype C] (sold salePrice unitCost : C → ℝ) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For finite signed contribution margins x_i, sum positives minus sum negatives equals total and gross absolute sum equals their sum; zero net iff positive and negative masses equal, not each zero.",
+      "falsifier": "Margins+10,−10 net0 gross20.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A052",
+      "status": "proposed",
+      "title": "Signed flux bound under common unknown bias",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "IX",
+        "theme": "Local residues, connections and signed constraints",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex",
+        "sourceBlob": "34d3b7fd07b76dc99c2912c2657f060d11c41294",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/IX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "nutrientBalance",
+        "observedHeader": "noncomputable def nutrientBalance (initial added mineralized removed leached : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For measured finite field residuals e_i=b+a_i with unknown common offset, all pairwise differences equal a_i−a_j; if known Σw_i a_i=0 and positive total weights, b weighted mean of e and a uniquely identified. Without zero-sum calibration, common shift invisible.",
+      "falsifier": "e=(1,2) allows b=0,a=(1,2) or b=1,a=(0,1).",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A053",
+      "status": "proposed",
+      "title": "Cost-share inner product residual certificate",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XIV",
+        "theme": "Pairings and quadratic measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex",
+        "sourceBlob": "c66c2618bfba02eae85ccf165ae5ef4fefb14ef9",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Cooperative.lean",
+        "blobSha": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+        "declaration": "proportionalCostShare",
+        "observedHeader": "noncomputable def proportionalCostShare {H : Type*} [Fintype H] (bill : ℝ) (weight : H → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean"
+      },
+      "targetAndHypotheses": "If positive weights set proportional shares s_i=Bw_i/Σw, then for any alternative t with same total, Σ(t_i−s_i)^2/w_i equals Σt_i²/w_i−B²/Σw, unique minimum.",
+      "falsifier": "Zero weight requires zero-share restriction; division otherwise undefined conceptually.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "For finite nonempty positive weights w and B≥0, let W=Σw, s_i=Bw_i/W. Expand Σ(t_i−s_i)^2/w_i; cross term is 2BΣt_i/W=2B²/W when Σt=B. Equality iff each t=s; native proportional share is feasible nonnegative. Nonpositive weights excluded.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A054",
+      "status": "proposed",
+      "title": "Orientation reversal of signed route ledger",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XV.B",
+        "theme": "Common bases for signed measurements",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex",
+        "sourceBlob": "53c55ed81306b9174bd94e2d9281eb4e8dfa57db",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XV.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "hubBalance",
+        "observedHeader": "noncomputable def hubBalance {R : Type*} [Fintype R] (opening : ℝ) (inbound outbound : R → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "Reverse every directed route and negate signed flow; divergence stays identical coordinatewise, so balance feasibility invariant; physical unsigned shipment cost not identified by divergence.",
+      "falsifier": "Reverse direction without negating flow reverses net.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A055",
+      "status": "proposed",
+      "title": "Nested interval cashflow inclusion-exclusion",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XVI.D",
+        "theme": "Composition of mixed extensions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex",
+        "sourceBlob": "e789b348585e4b704fd0596875b3641922c9ee8b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "cashBalancePrefix",
+        "observedHeader": "noncomputable def cashBalancePrefix (opening : ℝ) (netCash : ℕ → ℝ) (periods : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For cash prefix sums P, interval net cash [a,b)=P(b)−P(a). Overlapping intervals obey inclusion-exclusion, and two interval sums do not generally recover their overlap.",
+      "falsifier": "Cash on three dates: (0,1,0) and (1,0,1) same adjacent pair sums.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A056",
+      "status": "proposed",
+      "title": "Signed shadow coefficients across lower and upper nutrient tests",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XIII",
+        "theme": "Relaxing conditions at specified locations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex",
+        "sourceBlob": "d2cd8e680751f245148137c189276296a502e2fa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/NutritionData.lean",
+        "blobSha": "5d85029fa9e26724f264211003f22bb27f94ec97",
+        "declaration": "mealRangePenalty",
+        "observedHeader": "noncomputable def mealRangePenalty (nutrient low high deficiencyWeight excessWeight : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean"
+      },
+      "targetAndHypotheses": "Represent interval constraints l≤Ax≤u by signed differences of nonnegative multipliers; derive scalar bill l·p−u·q≤(p−q)·Ax. Equality iff complementary slacks vanish.",
+      "falsifier": "Negative multiplier breaks weak bill certificate.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A057",
+      "status": "proposed",
+      "title": "Finite block transport lowers local shortage exactly",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XIX",
+        "theme": "Transfer preserving local boundary information",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex",
+        "sourceBlob": "79e176ed5d4d911eb57e7c20e6d8ec3bebaa5592",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterIrrigation.lean",
+        "blobSha": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+        "declaration": "allocationDeficit",
+        "observedHeader": "noncomputable def allocationDeficit {F : Type*} [Fintype F] (needs allocated : F → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean"
+      },
+      "targetAndHypotheses": "For partition into blocks, sum local deficits minus deficits of block aggregate equals Σ_block min(block deficit,block surplus); proof consumes existing allocationDeficit_gap independently in each block. Equality iff no block has simultaneous positive shortage and surplus. No transfer capacity assumption for accounting identity.",
+      "falsifier": "Two farms in one block with residual+1,−1 hide one shortage.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A058",
+      "status": "proposed",
+      "title": "Instrument disagreement localizes a balance jump",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "III",
+        "theme": "Local returns and discrete residual jumps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex",
+        "sourceBlob": "00116dc365da77bdb8b3a66cfd0c850bcfe7c51c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/III/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterIrrigation.lean",
+        "blobSha": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+        "declaration": "waterBalance",
+        "observedHeader": "noncomputable def waterBalance (opening inflow rain release evaporation seepage : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean"
+      },
+      "targetAndHypotheses": "If two independent balance ledgers measure same scalar stock and each reading bounded by ε_i, their compatible true stock intervals intersect iff absolute disagreement ≤ε1+ε2. Under fixed inflow/outflow and one unknown extra loss, translate intersection exactly into extra-loss interval.",
+      "falsifier": "Readings0 and3, errors1 each, no compatible stock.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A059",
+      "status": "proposed",
+      "title": "Gross crop shock energy versus net cancellation",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XVIII",
+        "theme": "Orthogonal components and energy accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex",
+        "sourceBlob": "8c626d50e016679eb5540eca6f50fe12193a6530",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnCovariance",
+        "observedHeader": "noncomputable def returnCovariance {S : Type*} [Fintype S] (weight x y : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For finite shocks per state, (Σx_i)²=Σx_i²+Σ_{i≠j}x_ix_j; expected cross term bounded below by negative gross squared exposure. If native MEL signed exposure theorem available consume it, not reprove; client uses crop revenue stress.",
+      "falsifier": "x=(10,−10) net0 gross200.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A060",
+      "status": "proposed",
+      "title": "Exact scale-normalized cash comparison",
+      "theme": "signed balance",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "discountedFarmProfit",
+        "observedHeader": "noncomputable def discountedFarmProfit (netProfit : ℕ → ℝ) (discount : ℝ) (horizon : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "Positive currency conversion rescales every amount and leaves sign of discounted profit invariant; a common absolute threshold must scale too. Distinguish invariant rank from numeric value.",
+      "falsifier": "Profit1 threshold2 becomes 10 vs2 after only profit conversion.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A061",
+      "status": "proposed",
+      "title": "Permutation covariance of member budgets",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "VIII",
+        "theme": "Structure-preserving transfer and functorial operations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "sourceBlob": "f403de0b671500cff4f2b6994497a3266dda8b63",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Cooperative.lean",
+        "blobSha": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+        "declaration": "cooperativePool",
+        "observedHeader": "noncomputable def cooperativePool {H : Type*} [Fintype H] (memberCash memberReserve : H → ℝ) : ℝ",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean"
+      },
+      "targetAndHypotheses": "For bijective member relabeling, cooperative pool and every relabeled proportional share invariant/covariant; non-bijective map can duplicate cash.",
+      "falsifier": "Duplicating one member doubles its capacity incorrectly.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A062",
+      "status": "proposed",
+      "title": "Group-orbit averaging preserves land feasibility",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "X",
+        "theme": "Equivalence of labeled realizations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex",
+        "sourceBlob": "bcbc3f9c1d352ce3648f755d431e5f3f68af2467",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/X/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "landUseSlack",
+        "observedHeader": "noncomputable def landUseSlack {C : Type*} [Fintype C] (availableArea : ℝ) (plantedArea : C → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "If finite permutation group acts on crops and convex linear caps/area restrictions and all componentwise bounds invariant, average of feasible allocations over orbit remains feasible and group-fixed; no strict convexity assumption.",
+      "falsifier": "Nonconvex exactly one crop allocations average invalid.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A063",
+      "status": "proposed",
+      "title": "Exchange allocation with pairwise convex cost certificate",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXII",
+        "theme": "Realization under symmetry-compatible constraints",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex",
+        "sourceBlob": "60ba707021b2937e8145aa1649dfd83f602c4799",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "productionFeasible",
+        "observedHeader": "noncomputable def productionFeasible {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For symmetric identical two-farm activity caps and strictly convex separable quadratic cost a(x²+y²), fixed total q≥0, equal allocation uniquely minimizes cost when feasible; gap a(x−y)²/2. Consume existing native resource feasibility under explicit equal capacities.",
+      "falsifier": "Caps 1 and3, q4: equal split infeasible despite unequal plan.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A064",
+      "status": "proposed",
+      "title": "Symmetry of matched crop allocations",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXIII",
+        "theme": "Transfer and weighted multiplicity",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex",
+        "sourceBlob": "146e738f98986e523cd67ee6364113e01301fcfd",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops/LandMatching.lean",
+        "blobSha": "bb6973399f2f9ac19488caa9b40e175634b3436e",
+        "declaration": "MatchesMixture",
+        "observedHeader": "def MatchesMixture (mixtureArea : ℝ) (soleYield mixtureYield planted : C → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops/LandMatching.lean"
+      },
+      "targetAndHypotheses": "If crop permutations preserve sole/mixture yield pairs, matching constraints equivariant and unique componentwise minimum invariant along orbits. If symmetric costs also supplied, invariant minimizer exact.",
+      "falsifier": "Two otherwise symmetric crop labels with unequal sole yields require unequal matching areas.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A065",
+      "status": "proposed",
+      "title": "Cheapest matching of shipped loads to tariffs",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "VIII",
+        "theme": "Structure-preserving transfer and functorial operations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "sourceBlob": "f403de0b671500cff4f2b6994497a3266dda8b63",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "routeCost",
+        "observedHeader": "noncomputable def routeCost (shipped distance costPerMassDistance fixedFee : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For two loads x≤y and two nonnegative linear unit haul rates a≤b, assigning larger load to lower rate saves (y−x)(b−a); fixed route fees unchanged if both used. Extend by finite exchange to sorted opposite matching, equal ties.",
+      "falsifier": "Same-order pairing x1,y3,a1,b2 costs7; opposite costs5.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A066",
+      "status": "proposed",
+      "title": "Cyclic rotation exposure with time-varying yields",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XVII",
+        "theme": "Characterization by smaller generating objects",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex",
+        "sourceBlob": "6d8f56882ae74f4d1e74d156beb717202fb5c1f3",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Yield.lean",
+        "blobSha": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+        "declaration": "rotationAverageYield",
+        "observedHeader": "noncomputable def rotationAverageYield {C : Type*} [Fintype C] (area cropYield : C → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean"
+      },
+      "targetAndHypotheses": "On cyclic dates with area fixed and crop/time output table invariant under simultaneous shift, total rotation yield invariant under rotation; no invariance for arbitrary crop-only rotation.",
+      "falsifier": "Two dates, weather favors only first crop on first date.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A067",
+      "status": "proposed",
+      "title": "Symmetry-projected delivery improves L1 deviation",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXI",
+        "theme": "Local tests for global properties",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex",
+        "sourceBlob": "6c087853c9b6e5b4ea8f3a2b7d615e48eb521dce",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterIrrigation.lean",
+        "blobSha": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+        "declaration": "uniformityCoefficient",
+        "observedHeader": "noncomputable def uniformityCoefficient {P : Type*} [Fintype P] (actual target : P → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean"
+      },
+      "targetAndHypotheses": "For positive target total and equal targets within each block, average deliveries within blocks preserves total and cannot increase absolute deviations, by triangle inequality; strictness iff opposite signs coexist within a block.",
+      "falsifier": "Unequal targets (1,3), exact actual(1,3) averaging worsens error.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A068",
+      "status": "proposed",
+      "title": "Household type aggregation sufficiency",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXIV",
+        "theme": "Reducing an assertion to sufficient tests",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex",
+        "sourceBlob": "05d2fbd32527fe286f9349fa90a3dc42fd4141cf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/NutritionData.lean",
+        "blobSha": "5d85029fa9e26724f264211003f22bb27f94ec97",
+        "declaration": "sharedMealDemand",
+        "observedHeader": "noncomputable def sharedMealDemand {H F : Type*} [Fintype H] (portions : H → ℝ) (recipe : F → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean"
+      },
+      "targetAndHypotheses": "If household permutations preserve identical recipe and nutrient target per served portion, total meal demand depends on total portions within each type, not allocation. Individual adequacy still needs separate serving evidence.",
+      "falsifier": "One household receives all two portions, total feed appears adequate but other hungry.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A069",
+      "status": "proposed",
+      "title": "Coordinate price symmetry and equal exposure",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXIII",
+        "theme": "Transfer and weighted multiplicity",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex",
+        "sourceBlob": "146e738f98986e523cd67ee6364113e01301fcfd",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "cropRevenue",
+        "observedHeader": "noncomputable def cropRevenue {C : Type*} [Fintype C] (sold price : C → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "If price scenarios are equally weighted and invariant under crop swap, swap of allocations preserves expected revenue and variance; midpoint preserves mean and reduces variance by quarter variance of revenue difference.",
+      "falsifier": "Unequal scenario weights break mean invariance.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A070",
+      "status": "proposed",
+      "title": "Unit-change covariance of irrigation energy",
+      "theme": "symmetry",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterPlan.lean",
+        "blobSha": "d2d2d4d1c55a88d97f1274991876766b3c0dd026",
+        "declaration": "energyFor",
+        "observedHeader": "def energyFor (q : ℝ) : ℝ := pumpEnergy p.density p.gravity q p.head p.efficiency",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterPlan.lean"
+      },
+      "targetAndHypotheses": "For specified positive volume and head conversion factors, transform density/gravity/unit-energy constants consistently so numerical energy transforms by prescribed unit factor; derive formal algebraic identity rather than hydrological assertion.",
+      "falsifier": "Changing only volume units without coefficient scales energy spuriously.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A071",
+      "status": "proposed",
+      "title": "Integer packet ceiling and seed surplus",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "V",
+        "theme": "Exact integral restrictions and calibrated operators",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex",
+        "sourceBlob": "448144d83c9e23add1bd30d57925782153b9be6d",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/V/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "seedRequirement",
+        "observedHeader": "noncomputable def seedRequirement (area targetStand germination : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "For positive integer seeds per packet P and integer target N, least packets with Pk≥N is ceil division; surplus in [0,P−1] for N>0. Distinct from biological germination threshold.",
+      "falsifier": "N=5,P=2: floor gives4 seeds, short1.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A072",
+      "status": "proposed",
+      "title": "Integral batch split overhead",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXV",
+        "theme": "Integral packets and lifting obstructions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex",
+        "sourceBlob": "bd48cc97ef8c3f2f3fc1b8bbd4fef2b5eff15edc",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "minimumTruckCount",
+        "observedHeader": "noncomputable def minimumTruckCount (required capacity : ℕ) : ℕ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For nonnegative integer quantities x,y and positive truck capacity C, ceil(x/C)+ceil(y/C)−ceil((x+y)/C)∈{0,1}; derive exact condition both remainders positive and their sum≤C. No fractional truck claim.",
+      "falsifier": "x=y=1,C=2 gives overhead1.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A073",
+      "status": "proposed",
+      "title": "Divisible servings and synchronized batch counts",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "VII.A",
+        "theme": "Disjoint measurement products and lattice modifications",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex",
+        "sourceBlob": "a7cbfc0112d0708d882d78c09e6e41502da955aa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/NutritionData.lean",
+        "blobSha": "5d85029fa9e26724f264211003f22bb27f94ec97",
+        "declaration": "servingCost",
+        "observedHeader": "noncomputable def servingCost (batchCost batchServings portions : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean"
+      },
+      "targetAndHypotheses": "For positive integer recipe batch size a and delivery crate size b, minimum positive number of servings simultaneously divisible by both is lcm(a,b); positive constraints, zero handled separately.",
+      "falsifier": "a=4,b=6, product24 not minimum12.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A074",
+      "status": "proposed",
+      "title": "Integer inventory under integral lossless schedule",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXVI",
+        "theme": "Integral cochains and shared eigenspace data",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex",
+        "sourceBlob": "a544e1d297458ecdd759c8e02bd750e41f5c199c",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/GrainReserve.lean",
+        "blobSha": "53458fc6ba1335de6279b6d88b85c3be6f5791fa",
+        "declaration": "coversSchedule",
+        "observedHeader": "def coversSchedule : List (ℝ × ℝ × ℝ) → ℝ → Prop",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/GrainReserve.lean"
+      },
+      "targetAndHypotheses": "When all net harvest/withdrawal amounts are integers and retention1, least opening reserve is integer and equals maximal nonnegative integer deficit prefix. Client depends on existing reserve theorem with exact cast.",
+      "falsifier": "Retention4/5 and due1 at first date give opening threshold5/4 despite integral due.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A075",
+      "status": "proposed",
+      "title": "Residue obstruction to exact fortified batch target",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXVIII",
+        "theme": "Forgetting interior data and retaining boundary maps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex",
+        "sourceBlob": "0cfb2d80dcb3dbe025e6e3b6594aca46ddd19160",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "Adequate",
+        "observedHeader": "def Adequate (A : Matrix N F ℝ) (r : N → ℝ) (u x : F → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "For integer nutrient addition coefficients and nonnegative integer batches, gcd of coefficients divides exact required added nutrient, so failure certifies infeasibility. Converse not claimed.",
+      "falsifier": "Coefficients4,6 target2 divisible by gcd but unattainable nonnegative.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A076",
+      "status": "proposed",
+      "title": "Exact rational germination count compatibility",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXV",
+        "theme": "Integral packets and lifting obstructions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex",
+        "sourceBlob": "bd48cc97ef8c3f2f3fc1b8bbd4fef2b5eff15edc",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "emergedPlants",
+        "observedHeader": "noncomputable def emergedPlants (seedCount germination survival : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "If a supplied deterministic total emergence fraction p/q reduced with q>0 (germination×survival), counted emerged n=(p/q) seeds is integral iff q divides integral seed count. This is exact bookkeeping only, not a stochastic germination law.",
+      "falsifier": "p/q=2/3, seeds2 gives noninteger4/3.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A077",
+      "status": "proposed",
+      "title": "Least simultaneous trip threshold with cargo groups",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XVI.A",
+        "theme": "Least supporting certificate degree",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex",
+        "sourceBlob": "cb9cda4115cfce7964679d31911dffbcc7ee121f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "minimumTruckCount",
+        "observedHeader": "noncomputable def minimumTruckCount (required capacity : ℕ) : ℕ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "For identical positive capacity C, independent product-separated loads need Σceil(q_i/C) trucks; shared loading with divisible units needs ceil(Σq_i/C). Integer indivisibility of whole loads can invalidate shared lower bound attainment.",
+      "falsifier": "Three indivisible unit loads size2,C=3 total6 needs3 not2.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A078",
+      "status": "proposed",
+      "title": "Exact smallest monetary unit under rational rate",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "VII.B",
+        "theme": "Specialization preserving previous relations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "sourceBlob": "4dde236342422f5c112d537c18bc63baac5ed46a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "simpleLoanRepayment",
+        "observedHeader": "noncomputable def simpleLoanRepayment (principal rate : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For integral principal P, rational rate a/b>0 reduced and exact minor-unit repayment P(1+a/b), integer repayment iff b divides P; rounded billing an explicit different policy.",
+      "falsifier": "P=1, rate1/2 gives1.5 units.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A079",
+      "status": "proposed",
+      "title": "Lattice crop rotation grid coarsening",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXVII",
+        "theme": "Ordered spectral refinements and independent coordinates",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex",
+        "sourceBlob": "8dc5be5625202e7b160f241f8810b869a0999573",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/SoilCrops.lean",
+        "blobSha": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+        "declaration": "landUseSlack",
+        "observedHeader": "noncomputable def landUseSlack {C : Type*} [Fintype C] (availableArea : ℝ) (plantedArea : C → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean"
+      },
+      "targetAndHypotheses": "If planting plots measured in integer units and larger grid step g divides each allocation, sums divisible by g. Exact area equality with a nonmultiple total impossible independent of real feasibility.",
+      "falsifier": "Total5, all plot blocks2 cannot fill exactly.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A080",
+      "status": "proposed",
+      "title": "Integral cash ledger balance parity",
+      "theme": "integer arithmetic",
+      "inspiration": {
+        "paper": "XXVI.A",
+        "theme": "Integral weights in exceptional cases",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex",
+        "sourceBlob": "ba2b24c9e2edd4806395abec521cb79b50dea08f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVI.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "periodCashAfter",
+        "observedHeader": "noncomputable def periodCashAfter (opening receipts operatingExpense capitalExpense debtService :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For integral cash receipt/expense records in known modulus p, final balance residue equals opening plus sum signed residues; if claimed balance differs residue it is impossible; residue agreement insufficient for exact record consistency.",
+      "falsifier": "Amounts1 and3 share parity but differ actual cash.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A081",
+      "status": "proposed",
+      "title": "Product finite scenario expectation factorization",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "I",
+        "theme": "Independent-coordinate tensor operations and finite product accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex",
+        "sourceBlob": "1b4361951840c2bd1d159df1d93dffa85345a864",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "meanReturn",
+        "observedHeader": "noncomputable def meanReturn {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For independent finite probability weights p_i q_j and separable yield/revenue term x_i y_j, expectation factors E_p x E_q y. General joint law need not factor.",
+      "falsifier": "Perfectly correlated binary outcomes mean product1/2 vs1/4.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A082",
+      "status": "proposed",
+      "title": "Kronecker resource separability",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "VII.A",
+        "theme": "Disjoint measurement products and lattice modifications",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex",
+        "sourceBlob": "a7cbfc0112d0708d882d78c09e6e41502da955aa",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.A/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Production.lean",
+        "blobSha": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+        "declaration": "inputRequirement",
+        "observedHeader": "noncomputable def inputRequirement {R C : Type*} [Fintype C] (intensity : R → C → ℝ) (activity :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean"
+      },
+      "targetAndHypotheses": "For rectangular resource pairs and activity pair weights A_{ri}B_{sj}, input under rank-one plan x_i y_j equals (Ax)_r(By)_s; characterize general plan by linear expansion, not product assumption.",
+      "falsifier": "Identity plan matrix cannot generally factor rank1.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A083",
+      "status": "proposed",
+      "title": "Product recipe and household scaling covariance",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "VI",
+        "theme": "Compatible realizations and matched local data",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex",
+        "sourceBlob": "94b4e0d8845b93598d76b9b774f567e139c6dec5",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/NutritionData.lean",
+        "blobSha": "5d85029fa9e26724f264211003f22bb27f94ec97",
+        "declaration": "sharedMealDemand",
+        "observedHeader": "noncomputable def sharedMealDemand {H F : Type*} [Fintype H] (portions : H → ℝ) (recipe : F → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean"
+      },
+      "targetAndHypotheses": "If per-household meal recipe is common and portions indexed by household×meal with product allocation u_h v_m, aggregated food requirement separates Σu and recipe-weighted Σv; arbitrary nonseparable recipe can break.",
+      "falsifier": "One household requires different recipe, no common product.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A084",
+      "status": "proposed",
+      "title": "Independent multiplicative crop-grade variance",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "XVI.C",
+        "theme": "Tensor inclusion and realization of product classes",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex",
+        "sourceBlob": "897fefbf6fda08e00c9b7f0238fab1e9268eeeaf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.C/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnVariance",
+        "observedHeader": "noncomputable def returnVariance {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For independent nonnegative yield Y and retention R under product law, Var(YR)=VarY VarR+VarY(ER)^2+VarR(EY)^2. No independence from uncorrelated alone.",
+      "falsifier": "Three-point Y and R=Y² may be uncorrelated yet dependent.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A085",
+      "status": "proposed",
+      "title": "Two-dimensional simultaneous route retention",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "I",
+        "theme": "Independent-coordinate tensor operations and finite product accounting",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex",
+        "sourceBlob": "1b4361951840c2bd1d159df1d93dffa85345a864",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/I/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Logistics.lean",
+        "blobSha": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+        "declaration": "routeDelivered",
+        "observedHeader": "noncomputable def routeDelivered (shipped retention : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean"
+      },
+      "targetAndHypotheses": "If route path factors indexed by independent day and route and factor r_ij=a_i b_j, product over full rectangular traversal factors ∏a_i^m∏b_j^n; exact exponent counts; skipped path differs.",
+      "falsifier": "Omit one route-day factor, exponent formula invalid.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A086",
+      "status": "proposed",
+      "title": "Independent report product alphabet cardinality",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "XVII",
+        "theme": "Characterization by smaller generating objects",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex",
+        "sourceBlob": "6d8f56882ae74f4d1e74d156beb717202fb5c1f3",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportCover.lean",
+        "blobSha": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+        "declaration": "packing_cover",
+        "observedHeader": "theorem packing_cover (hd : 0 ≤ d) (s : Finset S) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCover.lean"
+      },
+      "targetAndHypotheses": "For finite live state product Θ×Ω with reports r,s, image of product report equals Cartesian product of images and has cardinality product. Correlated live subset can shrink image.",
+      "falsifier": "Diagonal live states with two binary reports produce2 not4 labels.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A087",
+      "status": "proposed",
+      "title": "Joint two-point law from marginals and mixed moment",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "XX",
+        "theme": "Recovering spectral data from one count",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex",
+        "sourceBlob": "f550239b539cb34215221990f77a8863a050b33b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "meanReturn",
+        "observedHeader": "noncomputable def meanReturn {S : Type*} [Fintype S] (weight outcome : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For binary indicators X,Y, values m_X,m_Y and q=E(XY) determine all four masses q,m_X−q,m_Y−q,1−m_X−m_Y+q with exact positivity interval max(0,m_X+m_Y−1)≤q≤min(m_X,m_Y).",
+      "falsifier": "Marginals half alone allow joint 0 or1/2.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "On four binary joint masses p00,p01,p10,p11, total1, mX=p10+p11,mY=p01+p11,q=p11. Solve linearly; positivity iff q in stated Fréchet interval. Construct all feasible q explicitly on Fin2×Fin2. Show extreme dependence with equal marginals and no causal conclusion.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A088",
+      "status": "proposed",
+      "title": "Cartesian robust menu reduction across independent resource blocks",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "XXIII",
+        "theme": "Transfer and weighted multiplicity",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex",
+        "sourceBlob": "146e738f98986e523cd67ee6364113e01301fcfd",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "Adequate",
+        "observedHeader": "def Adequate (A : Matrix N F ℝ) (r : N → ℝ) (u x : F → ℝ) : Prop :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "If food decisions and constraints split into disjoint blocks with no shared cap, feasibility iff each block feasible; total min additive cost splits with attained minima. Shared budget requires sum-cost test, not independent tests.",
+      "falsifier": "Two blocks min cost1 each, common cap1, independently feasible but jointly not.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A089",
+      "status": "proposed",
+      "title": "Marginal covariance under additive independent components",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "XVI.D",
+        "theme": "Composition of mixed extensions",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex",
+        "sourceBlob": "e789b348585e4b704fd0596875b3641922c9ee8b",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI.D/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Risk.lean",
+        "blobSha": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+        "declaration": "returnCovariance",
+        "observedHeader": "noncomputable def returnCovariance {S : Type*} [Fintype S] (weight x y : S → ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean"
+      },
+      "targetAndHypotheses": "For product laws with finite moments, covariance of x_i+y_j and u_i+v_j equals Cov(x,u)+Cov(y,v). No duplicate independence cross term.",
+      "falsifier": "Same binary latent variable in both blocks adds cross covariance.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A090",
+      "status": "proposed",
+      "title": "Tensor product of proportional district and time shares",
+      "theme": "finite products",
+      "inspiration": {
+        "paper": "VIII",
+        "theme": "Structure-preserving transfer and functorial operations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex",
+        "sourceBlob": "f403de0b671500cff4f2b6994497a3266dda8b63",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterDistribution.lean",
+        "blobSha": "4ee62e1528a9a1e61ade1206c67f7f09ff42bef4",
+        "declaration": "proportional_delivery",
+        "observedHeader": "theorem proportional_delivery (hn : ∀ i, 0 ≤ n i) (ht : 0 < ∑ i, n i)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterDistribution.lean"
+      },
+      "targetAndHypotheses": "If demand d_it=a_i b_t and total allowed scalar Q, proportional delivery Q d_it/Σd equals sequential district/time proportional allocations, positive totals. General correlated demand not factorizable.",
+      "falsifier": "Diagonal demand matrix with zero off-diagonals produces false delivery if using margins product.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A091",
+      "status": "proposed",
+      "title": "Lexicographic tie breaking for report plans",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXVII",
+        "theme": "Ordered spectral refinements and independent coordinates",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex",
+        "sourceBlob": "8dc5be5625202e7b160f241f8810b869a0999573",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportSelection.lean",
+        "blobSha": "2384e4bcddb48b3beb7eef3dd4676d2ade52bbd4",
+        "declaration": "top_exists",
+        "observedHeader": "theorem top_exists (U : Finset B) (k : ℕ) (hk : k ≤ U.card) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportSelection.lean"
+      },
+      "targetAndHypotheses": "Finite nonempty feasible menu: minimizing primary cost then secondary shortage on primary-optimal subset attains lex minimum; when finite positive primary gap and bounded secondary span, sufficiently small positive scalar weight implements same optimum set.",
+      "falsifier": "Equal weighted sum with large secondary coefficient may select primary-suboptimal.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A092",
+      "status": "proposed",
+      "title": "Finite diagnostic testing of piecewise-affine tariff",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXI",
+        "theme": "Local tests for global properties",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex",
+        "sourceBlob": "6c087853c9b6e5b4ea8f3a2b7d615e48eb521dce",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterTariff.lean",
+        "blobSha": "26ffb887851cf709a8951add29c7582e67cf1b2b",
+        "declaration": "waterBill_le_iff",
+        "observedHeader": "theorem waterBill_le_iff (ha : 0 < a) (hb : 0 < b) (q B L F : ℝ) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterTariff.lean"
+      },
+      "targetAndHypotheses": "Two continuous piecewise-affine scalar tariff functions with supplied common finite breakpoint partition agree on closed interval iff they agree at all endpoints; outside interval no guarantee.",
+      "falsifier": "Agree at outer endpoints but interior kink differs.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A093",
+      "status": "proposed",
+      "title": "Common calibrated fertilizer decision across target menu",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "VII.B",
+        "theme": "Specialization preserving previous relations",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex",
+        "sourceBlob": "4dde236342422f5c112d537c18bc63baac5ed46a",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/VII.B/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/YieldResponse.lean",
+        "blobSha": "b2c51328af0fe69ef36a5d0dbb8a67db21286cf2",
+        "declaration": "fertilizer_threshold",
+        "observedHeader": "theorem fertilizer_threshold {p f k y : ℝ} (hf : 0 ≤ f) (hk : 0 < k) (hy : y < p) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/YieldResponse.lean"
+      },
+      "targetAndHypotheses": "Given positive p,k and finite menu of target levels 0≤y<p, threshold T(y)=ky/(p−y) strictly increases. Bounded closed fertilizer interval [l,u] yields a target decision vector fixed for all f in interval iff no threshold lies in (l,u]; endpoint tie is success. Construct two endpoint differing decisions if any threshold crossed.",
+      "falsifier": "l=T(y) gives all meet; replacing (l,u] by [l,u] falsely reports ambiguity.",
+      "plannedConsumer": {
+        "path": "docs/yield.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/yield.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "proofObligation": "For p,k>0 and finite targets y∈[0,p), native fertilizer threshold gives decision iff T(y)≤f for f≥0. For closed 0≤l≤u, invariance iff no T in (l,u]; if violated l fails and u succeeds. Strictly increasing thresholds follow cross multiplication. Single-target threshold is prior native, not a second credit.",
+      "priority": "first-review"
+    },
+    {
+      "id": "ATC-A094",
+      "status": "proposed",
+      "title": "Finite witness sufficiency for worst allocation error",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXIV",
+        "theme": "Reducing an assertion to sufficient tests",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex",
+        "sourceBlob": "05d2fbd32527fe286f9349fa90a3dc42fd4141cf",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIV/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/WaterDistribution.lean",
+        "blobSha": "4ee62e1528a9a1e61ade1206c67f7f09ff42bef4",
+        "declaration": "allocationDeficit_optimum",
+        "observedHeader": "theorem allocationDeficit_optimum [Nonempty F] (hn : ∀ i, 0 ≤ n i) (s : ℝ) (hs : 0 ≤ s) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterDistribution.lean"
+      },
+      "targetAndHypotheses": "For piecewise-linear deficit on convex hull of finite delivery plans, maximum deficit attained at some listed plan, by convexity. Minimum may be interior, do not reverse claim.",
+      "falsifier": "Plans(0,2),(2,0), demand(1,1), midpoint deficit0 vs1 endpoints.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A095",
+      "status": "proposed",
+      "title": "Stable report classification under exact order embedding",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportCover.lean",
+        "blobSha": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+        "declaration": "minimum_report",
+        "observedHeader": "theorem minimum_report (hd : 0 ≤ d) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCover.lean"
+      },
+      "targetAndHypotheses": "Given injective strictly increasing relabeling of finite score, equality and inequality order preserved; threshold cuts correspond when mapped threshold included, relative numerical error tolerance needn't preserve.",
+      "falsifier": "Scale scores by2 doubles spread, changes fixed tolerance overlap.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A096",
+      "status": "proposed",
+      "title": "Sparse certificate support for overlapping drought intervals",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XVI",
+        "theme": "Supporting subobjects and sparse representatives",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex",
+        "sourceBlob": "37874ad0759803331505f7ddc7673e9446653d66",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XVI/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Reservoir.lean",
+        "blobSha": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+        "declaration": "worst_window",
+        "observedHeader": "theorem worst_window (ds : List Day) (b : ℕ) :",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean"
+      },
+      "targetAndHypotheses": "For a fixed finite drought scenario and arbitrary nonnegative weighted interval demands, remove any selected interval covered pointwise by weighted sum of retained intervals where each date net draw is nonnegative; total bound follows by summing. Distinguish negative refill draw, for which domination fails.",
+      "falsifier": "For draw−1 on an extra covered date, pointwise cover no longer ensures sum inequality.",
+      "plannedConsumer": {
+        "path": "docs/reservoir.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/reservoir.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A097",
+      "status": "proposed",
+      "title": "Integer max-shortfall optimum by threshold feasibility",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXII",
+        "theme": "Realization under symmetry-compatible constraints",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex",
+        "sourceBlob": "60ba707021b2937e8145aa1649dfd83f602c4799",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Cooperative.lean",
+        "blobSha": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+        "declaration": "contributionCapacity",
+        "observedHeader": "noncomputable def contributionCapacity (liquidCash essentialReserve : ℝ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean"
+      },
+      "targetAndHypotheses": "For finite nonempty members with integer demands d_i≥0 and divisible integer service units total B, caps x_i≤d_i, every shortfall≤t iff Σ max(0,d_i−t)≤B (allow unused units). Construct least integer t by bounded search; no transport constraints.",
+      "falsifier": "B=1, demands1,1, t=0 impossible though average shortfall1/2.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed discrete service client; existing page does not yet implement claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A098",
+      "status": "proposed",
+      "title": "Ranking structural nutrient bottleneck independently of units",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXVII",
+        "theme": "Ordered spectral refinements and independent coordinates",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex",
+        "sourceBlob": "8dc5be5625202e7b160f241f8810b869a0999573",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/Nutrition.lean",
+        "blobSha": "e779b50d0b97c551168b27035803493de5bc492d",
+        "declaration": "feasible_iff_fullStock",
+        "observedHeader": "theorem feasible_iff_fullStock (A : Matrix N F ℝ) (r : N → ℝ) (u : F → ℝ)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean"
+      },
+      "targetAndHypotheses": "For positive required quantities and nonnegative stock, maximize relative deficit shortage_j/r_j over finite nonempty nutrients; zero iff feasible by native fullStock. Independent positive per-nutrient unit rescaling of row and requirement preserves normalized deficit and argmax; raw largest deficit not invariant.",
+      "falsifier": "Scale deficit1 of requirement2 by100, while deficit2 of requirement3 unscaled: raw ranking flips while relative ranks unchanged.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A099",
+      "status": "proposed",
+      "title": "Finite strict margin stability of selected report plan",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXVIII",
+        "theme": "Forgetting interior data and retaining boundary maps",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex",
+        "sourceBlob": "0cfb2d80dcb3dbe025e6e3b6594aca46ddd19160",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXVIII/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/ReportSelection.lean",
+        "blobSha": "2384e4bcddb48b3beb7eef3dd4676d2ade52bbd4",
+        "declaration": "budget_optimal",
+        "observedHeader": "theorem budget_optimal (hc : ∀ b, 0 ≤ c b) (l : List B) (hl : l.Nodup)",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportSelection.lean"
+      },
+      "targetAndHypotheses": "For finite nonempty fixed feasible menu, unique objective maximizer separated by positive gap g; perturb every objective by ≤ε with 2ε<g retains unique maximizer. Show g=2ε tie possible.",
+      "falsifier": "Scores1,0, perturb −1/2,+1/2 results tie.",
+      "plannedConsumer": {
+        "path": "docs/report-budget.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/report-budget.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    },
+    {
+      "id": "ATC-A100",
+      "status": "proposed",
+      "title": "Exact equality of prefix ledgers from all threshold tests",
+      "theme": "ordered certificates",
+      "inspiration": {
+        "paper": "XXIX",
+        "theme": "Agreement across comparison systems and invariants",
+        "sourcePath": "preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex",
+        "sourceBlob": "95b6aaea7ba9958efe2ca483823c6eac683bb30f",
+        "url": "https://github.com/openai/math/blob/c2ab1aacf3956511db957253dc2a81f987ce529a/preprints/The-arithmetic-tensor-curve-December-30-2026/XXIX/paper.tex"
+      },
+      "nativePrerequisite": {
+        "path": "AgriLib/FarmFinance.lean",
+        "blobSha": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+        "declaration": "peakBridgeNeed",
+        "observedHeader": "noncomputable def peakBridgeNeed (opening : ℝ) (netCash : ℕ → ℝ) (horizon : ℕ) : ℝ :=",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean"
+      },
+      "targetAndHypotheses": "For finite prefix cash paths, if all comparisons prefix_i≥b agree for every real threshold b and each i, paths equal hence identical dated net flows; peakBridge alone not sufficient.",
+      "falsifier": "Cash paths(1,0) and(0,0) share no bridge need but differ flow.",
+      "plannedConsumer": {
+        "path": "docs/seed.html",
+        "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/docs/seed.html",
+        "status": "proposed client; existing page does not yet implement this claim"
+      },
+      "priority": "later"
+    }
+  ]
+}

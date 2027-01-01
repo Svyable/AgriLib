@@ -1,0 +1,2701 @@
+{
+  "schemaVersion": 1,
+  "cohort": "MOL-A",
+  "library": "Svyable/AgriLib",
+  "sourceCommit": "a59d521eb3cd43d3bcb83399ee1758bb0ac3078b",
+  "status": "100 proposed mathematical contract compositions, zero new proof receipts",
+  "scope": "Independent native two-contract compositions. Existing task catalog and Lean declarations unchanged. Every proposed outcome and boundary control needs native verification before promotion. Desk links are existing consumer entry points, not implemented extensions. No empirical calibration, physical performance, priority, or medical/financial advice.",
+  "sourceAnchors": {
+    "AgriLib/HarvestPlan.lean#contract_budget_iff": {
+      "path": "AgriLib/HarvestPlan.lean",
+      "blob": "c6739e70dad57a8d5b3d6bae461659cb82097eb6",
+      "declaration": "contract_budget_iff",
+      "qualifiedName": "AgriLib.Yield.contract_budget_iff",
+      "line": 45,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/HarvestPlan.lean#L45"
+    },
+    "AgriLib/GrainReserve.lean#coversSchedule_iff": {
+      "path": "AgriLib/GrainReserve.lean",
+      "blob": "53458fc6ba1335de6279b6d88b85c3be6f5791fa",
+      "declaration": "coversSchedule_iff",
+      "qualifiedName": "AgriLib.SeasonsStorage.coversSchedule_iff",
+      "line": 35,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/GrainReserve.lean#L35"
+    },
+    "AgriLib/HarvestPlan.lean#marketable_target_iff": {
+      "path": "AgriLib/HarvestPlan.lean",
+      "blob": "c6739e70dad57a8d5b3d6bae461659cb82097eb6",
+      "declaration": "marketable_target_iff",
+      "qualifiedName": "AgriLib.Yield.marketable_target_iff",
+      "line": 34,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/HarvestPlan.lean#L34"
+    },
+    "AgriLib/WaterPlan.lean#full_service_iff": {
+      "path": "AgriLib/WaterPlan.lean",
+      "blob": "d2d2d4d1c55a88d97f1274991876766b3c0dd026",
+      "declaration": "full_service_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.Station.full_service_iff",
+      "line": 117,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterPlan.lean#L117"
+    },
+    "AgriLib/SoilEstablishment.lean#least_robust_seedRequirement": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "least_robust_seedRequirement",
+      "qualifiedName": "AgriLib.SoilCrops.least_robust_seedRequirement",
+      "line": 133,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L133"
+    },
+    "AgriLib/SoilCrops/LandMatching.lean#matchingArea_le": {
+      "path": "AgriLib/SoilCrops/LandMatching.lean",
+      "blob": "bb6973399f2f9ac19488caa9b40e175634b3436e",
+      "declaration": "matchingArea_le",
+      "qualifiedName": "AgriLib.SoilCrops.matchingArea_le",
+      "line": 52,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops/LandMatching.lean#L52"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#least_dispatch": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "least_dispatch",
+      "qualifiedName": "AgriLib.Logistics.least_dispatch",
+      "line": 120,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L120"
+    },
+    "AgriLib/FarmFinance.lean#peakBridgeNeed": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "peakBridgeNeed",
+      "qualifiedName": "AgriLib.FarmFinance.peakBridgeNeed",
+      "line": 62,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L62"
+    },
+    "AgriLib/Nutrition.lean#repair_cost_certificate": {
+      "path": "AgriLib/Nutrition.lean",
+      "blob": "e779b50d0b97c551168b27035803493de5bc492d",
+      "declaration": "repair_cost_certificate",
+      "qualifiedName": "AgriLib.Nutrition.repair_cost_certificate",
+      "line": 84,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean#L84"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#delivered_bounds": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "delivered_bounds",
+      "qualifiedName": "AgriLib.Logistics.delivered_bounds",
+      "line": 62,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L62"
+    },
+    "AgriLib/WaterPlan.lean#canRun_iff": {
+      "path": "AgriLib/WaterPlan.lean",
+      "blob": "d2d2d4d1c55a88d97f1274991876766b3c0dd026",
+      "declaration": "canRun_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.Station.canRun_iff",
+      "line": 68,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterPlan.lean#L68"
+    },
+    "AgriLib/Cooperative.lean#externalFundingGap": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "externalFundingGap",
+      "qualifiedName": "AgriLib.Cooperative.externalFundingGap",
+      "line": 66,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L66"
+    },
+    "AgriLib/SurplusSales.lean#sale_value": {
+      "path": "AgriLib/SurplusSales.lean",
+      "blob": "389f7501768601dfec6009c3f36a3d4c6d0e1440",
+      "declaration": "sale_value",
+      "qualifiedName": "AgriLib.SeasonsStorage.sale_value",
+      "line": 127,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SurplusSales.lean#L127"
+    },
+    "AgriLib/SoilEstablishment.lean#feasibleNutrientBalance_iff": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "feasibleNutrientBalance_iff",
+      "qualifiedName": "AgriLib.SoilCrops.feasibleNutrientBalance_iff",
+      "line": 78,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L78"
+    },
+    "AgriLib/TailDuality.lean#tail_duality": {
+      "path": "AgriLib/TailDuality.lean",
+      "blob": "e6323026d52c611ea53945b4ead9fffe94aebaa8",
+      "declaration": "tail_duality",
+      "qualifiedName": "AgriLib.Risk.tail_duality",
+      "line": 141,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/TailDuality.lean#L141"
+    },
+    "AgriLib/FarmFinance.lean#debtCoverageMargin": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "debtCoverageMargin",
+      "qualifiedName": "AgriLib.FarmFinance.debtCoverageMargin",
+      "line": 71,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L71"
+    },
+    "AgriLib/ReportCredit.lean#least_credit": {
+      "path": "AgriLib/ReportCredit.lean",
+      "blob": "e1737d91853bc1603492619887a3ea2c922c6ac1",
+      "declaration": "least_credit",
+      "qualifiedName": "AgriLib.Risk.least_credit",
+      "line": 108,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCredit.lean#L108"
+    },
+    "AgriLib/CreditLine.lean#bestLine_tight": {
+      "path": "AgriLib/CreditLine.lean",
+      "blob": "5807a51319c8d996e7920d6eec12698be68b8dd9",
+      "declaration": "bestLine_tight",
+      "qualifiedName": "AgriLib.Risk.bestLine_tight",
+      "line": 72,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/CreditLine.lean#L72"
+    },
+    "AgriLib/Yield.lean#marketableOutput": {
+      "path": "AgriLib/Yield.lean",
+      "blob": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+      "declaration": "marketableOutput",
+      "qualifiedName": "AgriLib.Yield.marketableOutput",
+      "line": 49,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean#L49"
+    },
+    "AgriLib/NutritionData.lean#usableFoodStock": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "usableFoodStock",
+      "qualifiedName": "AgriLib.NutritionData.usableFoodStock",
+      "line": 30,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L30"
+    },
+    "AgriLib/SoilEstablishment.lean#robust_stand_iff": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "robust_stand_iff",
+      "qualifiedName": "AgriLib.SoilCrops.robust_stand_iff",
+      "line": 119,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L119"
+    },
+    "AgriLib/FarmFinance.lean#periodCashAfter": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "periodCashAfter",
+      "qualifiedName": "AgriLib.FarmFinance.periodCashAfter",
+      "line": 44,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L44"
+    },
+    "AgriLib/SoilEstablishment.lean#stand_iff_seedRequirement": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "stand_iff_seedRequirement",
+      "qualifiedName": "AgriLib.SoilCrops.stand_iff_seedRequirement",
+      "line": 108,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L108"
+    },
+    "AgriLib/Production.lean#inputRequirement": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "inputRequirement",
+      "qualifiedName": "AgriLib.Production.inputRequirement",
+      "line": 31,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L31"
+    },
+    "AgriLib/SoilEstablishment.lean#seedRequirement_emerges": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "seedRequirement_emerges",
+      "qualifiedName": "AgriLib.SoilCrops.seedRequirement_emerges",
+      "line": 113,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L113"
+    },
+    "AgriLib/Logistics.lean#delayAdjustedDelivery": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "delayAdjustedDelivery",
+      "qualifiedName": "AgriLib.Logistics.delayAdjustedDelivery",
+      "line": 56,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L56"
+    },
+    "AgriLib/SoilEstablishment.lean#emergedPlants_bounds": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "emergedPlants_bounds",
+      "qualifiedName": "AgriLib.SoilCrops.emergedPlants_bounds",
+      "line": 100,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L100"
+    },
+    "AgriLib/Yield.lean#standYield": {
+      "path": "AgriLib/Yield.lean",
+      "blob": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+      "declaration": "standYield",
+      "qualifiedName": "AgriLib.Yield.standYield",
+      "line": 58,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean#L58"
+    },
+    "AgriLib/Production.lean#laborRequirement": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "laborRequirement",
+      "qualifiedName": "AgriLib.Production.laborRequirement",
+      "line": 59,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L59"
+    },
+    "AgriLib/SoilEstablishment.lean#rootWaterCapacity_nonneg": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "rootWaterCapacity_nonneg",
+      "qualifiedName": "AgriLib.SoilCrops.rootWaterCapacity_nonneg",
+      "line": 41,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L41"
+    },
+    "AgriLib/WaterSupply.lean#grossIrrigationDemand_delivers": {
+      "path": "AgriLib/WaterSupply.lean",
+      "blob": "02a7d468788d654de4fb8879ddf4514a667ab2ad",
+      "declaration": "grossIrrigationDemand_delivers",
+      "qualifiedName": "AgriLib.WaterIrrigation.grossIrrigationDemand_delivers",
+      "line": 43,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterSupply.lean#L43"
+    },
+    "AgriLib/SoilEstablishment.lean#nutrientRemoval_factor": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "nutrientRemoval_factor",
+      "qualifiedName": "AgriLib.SoilCrops.nutrientRemoval_factor",
+      "line": 69,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L69"
+    },
+    "AgriLib/Production.lean#processingOutput": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "processingOutput",
+      "qualifiedName": "AgriLib.Production.processingOutput",
+      "line": 67,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L67"
+    },
+    "AgriLib/SoilCrops/LandMatching.lean#matchingArea_cost_le": {
+      "path": "AgriLib/SoilCrops/LandMatching.lean",
+      "blob": "bb6973399f2f9ac19488caa9b40e175634b3436e",
+      "declaration": "matchingArea_cost_le",
+      "qualifiedName": "AgriLib.SoilCrops.matchingArea_cost_le",
+      "line": 123,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops/LandMatching.lean#L123"
+    },
+    "AgriLib/FarmFinance.lean#contributionMargin": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "contributionMargin",
+      "qualifiedName": "AgriLib.FarmFinance.contributionMargin",
+      "line": 35,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L35"
+    },
+    "AgriLib/FarmFinance.lean#cropRevenue": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "cropRevenue",
+      "qualifiedName": "AgriLib.FarmFinance.cropRevenue",
+      "line": 31,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L31"
+    },
+    "AgriLib/GrainCapacity.lean#fitsStore_iff": {
+      "path": "AgriLib/GrainCapacity.lean",
+      "blob": "b9544c620dde88abbd8483cea5d01c71ef062f84",
+      "declaration": "fitsStore_iff",
+      "qualifiedName": "AgriLib.SeasonsStorage.fitsStore_iff",
+      "line": 42,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/GrainCapacity.lean#L42"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#covers_append": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "covers_append",
+      "qualifiedName": "AgriLib.Logistics.covers_append",
+      "line": 44,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L44"
+    },
+    "AgriLib/GrainReserve.lean#openingReserve_least": {
+      "path": "AgriLib/GrainReserve.lean",
+      "blob": "53458fc6ba1335de6279b6d88b85c3be6f5791fa",
+      "declaration": "openingReserve_least",
+      "qualifiedName": "AgriLib.SeasonsStorage.openingReserve_least",
+      "line": 47,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/GrainReserve.lean#L47"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#finalStock": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "finalStock",
+      "qualifiedName": "AgriLib.Logistics.finalStock",
+      "line": 39,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L39"
+    },
+    "AgriLib/GrainCapacity.lean#openingCeiling": {
+      "path": "AgriLib/GrainCapacity.lean",
+      "blob": "b9544c620dde88abbd8483cea5d01c71ef062f84",
+      "declaration": "openingCeiling",
+      "qualifiedName": "AgriLib.SeasonsStorage.openingCeiling",
+      "line": 19,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/GrainCapacity.lean#L19"
+    },
+    "AgriLib/ControlledRemoval.lean#least_removal": {
+      "path": "AgriLib/ControlledRemoval.lean",
+      "blob": "4f2fe616277a2a488cd57c9d01f61d7e8ded9086",
+      "declaration": "least_removal",
+      "qualifiedName": "AgriLib.SeasonsStorage.least_removal",
+      "line": 135,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ControlledRemoval.lean#L135"
+    },
+    "AgriLib/Logistics.lean#routeCost": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "routeCost",
+      "qualifiedName": "AgriLib.Logistics.routeCost",
+      "line": 35,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L35"
+    },
+    "AgriLib/RemovalValue.lean#expansion_saves": {
+      "path": "AgriLib/RemovalValue.lean",
+      "blob": "c575e3af54167391ac4b6b6dfd98fa8dc7b4912f",
+      "declaration": "expansion_saves",
+      "qualifiedName": "AgriLib.SeasonsStorage.expansion_saves",
+      "line": 64,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/RemovalValue.lean#L64"
+    },
+    "AgriLib/FarmFinance.lean#discountedFarmProfit": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "discountedFarmProfit",
+      "qualifiedName": "AgriLib.FarmFinance.discountedFarmProfit",
+      "line": 67,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L67"
+    },
+    "AgriLib/SurplusSales.lean#sale_and_discard": {
+      "path": "AgriLib/SurplusSales.lean",
+      "blob": "389f7501768601dfec6009c3f36a3d4c6d0e1440",
+      "declaration": "sale_and_discard",
+      "qualifiedName": "AgriLib.SeasonsStorage.sale_and_discard",
+      "line": 110,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SurplusSales.lean#L110"
+    },
+    "AgriLib/Cooperative.lean#cooperativeServiceCoverage": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "cooperativeServiceCoverage",
+      "qualifiedName": "AgriLib.Cooperative.cooperativeServiceCoverage",
+      "line": 72,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L72"
+    },
+    "AgriLib/HarvestPlan.lean#marketable_factor": {
+      "path": "AgriLib/HarvestPlan.lean",
+      "blob": "c6739e70dad57a8d5b3d6bae461659cb82097eb6",
+      "declaration": "marketable_factor",
+      "qualifiedName": "AgriLib.Yield.marketable_factor",
+      "line": 23,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/HarvestPlan.lean#L23"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#dispatch_iff": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "dispatch_iff",
+      "qualifiedName": "AgriLib.Logistics.dispatch_iff",
+      "line": 88,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L88"
+    },
+    "AgriLib/Reservoir.lean#tank_mono": {
+      "path": "AgriLib/Reservoir.lean",
+      "blob": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+      "declaration": "tank_mono",
+      "qualifiedName": "AgriLib.WaterIrrigation.Drought.tank_mono",
+      "line": 121,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean#L121"
+    },
+    "AgriLib/WaterSupply.lean#pumpEnergy_eq_volume_mul": {
+      "path": "AgriLib/WaterSupply.lean",
+      "blob": "02a7d468788d654de4fb8879ddf4514a667ab2ad",
+      "declaration": "pumpEnergy_eq_volume_mul",
+      "qualifiedName": "AgriLib.WaterIrrigation.pumpEnergy_eq_volume_mul",
+      "line": 64,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterSupply.lean#L64"
+    },
+    "AgriLib/WaterTariff.lean#waterBill_mono": {
+      "path": "AgriLib/WaterTariff.lean",
+      "blob": "26ffb887851cf709a8951add29c7582e67cf1b2b",
+      "declaration": "waterBill_mono",
+      "qualifiedName": "AgriLib.WaterIrrigation.waterBill_mono",
+      "line": 35,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterTariff.lean#L35"
+    },
+    "AgriLib/WaterTariff.lean#waterBill_exists_cheaper_split_iff": {
+      "path": "AgriLib/WaterTariff.lean",
+      "blob": "26ffb887851cf709a8951add29c7582e67cf1b2b",
+      "declaration": "waterBill_exists_cheaper_split_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.waterBill_exists_cheaper_split_iff",
+      "line": 128,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterTariff.lean#L128"
+    },
+    "AgriLib/WaterSupply.lean#irrigation_feasible_iff": {
+      "path": "AgriLib/WaterSupply.lean",
+      "blob": "02a7d468788d654de4fb8879ddf4514a667ab2ad",
+      "declaration": "irrigation_feasible_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.irrigation_feasible_iff",
+      "line": 118,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterSupply.lean#L118"
+    },
+    "AgriLib/WaterDistribution.lean#allocationDeficit_eq_zero_iff": {
+      "path": "AgriLib/WaterDistribution.lean",
+      "blob": "4ee62e1528a9a1e61ade1206c67f7f09ff42bef4",
+      "declaration": "allocationDeficit_eq_zero_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.allocationDeficit_eq_zero_iff",
+      "line": 36,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterDistribution.lean#L36"
+    },
+    "AgriLib/WaterSupply.lean#waterUseProductivity_le_iff": {
+      "path": "AgriLib/WaterSupply.lean",
+      "blob": "02a7d468788d654de4fb8879ddf4514a667ab2ad",
+      "declaration": "waterUseProductivity_le_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.waterUseProductivity_le_iff",
+      "line": 84,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterSupply.lean#L84"
+    },
+    "AgriLib/Reservoir.lean#worst_window": {
+      "path": "AgriLib/Reservoir.lean",
+      "blob": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+      "declaration": "worst_window",
+      "qualifiedName": "AgriLib.WaterIrrigation.Drought.worst_window",
+      "line": 226,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean#L226"
+    },
+    "AgriLib/WaterIrrigation.lean#grossIrrigationDemand": {
+      "path": "AgriLib/WaterIrrigation.lean",
+      "blob": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+      "declaration": "grossIrrigationDemand",
+      "qualifiedName": "AgriLib.WaterIrrigation.grossIrrigationDemand",
+      "line": 36,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean#L36"
+    },
+    "AgriLib/Reservoir.lean#least_tank": {
+      "path": "AgriLib/Reservoir.lean",
+      "blob": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+      "declaration": "least_tank",
+      "qualifiedName": "AgriLib.WaterIrrigation.Drought.least_tank",
+      "line": 165,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean#L165"
+    },
+    "AgriLib/Reservoir.lean#need_step": {
+      "path": "AgriLib/Reservoir.lean",
+      "blob": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+      "declaration": "need_step",
+      "qualifiedName": "AgriLib.WaterIrrigation.Drought.need_step",
+      "line": 85,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean#L85"
+    },
+    "AgriLib/WaterDistribution.lean#allocationDeficit_optimum": {
+      "path": "AgriLib/WaterDistribution.lean",
+      "blob": "4ee62e1528a9a1e61ade1206c67f7f09ff42bef4",
+      "declaration": "allocationDeficit_optimum",
+      "qualifiedName": "AgriLib.WaterIrrigation.allocationDeficit_optimum",
+      "line": 160,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterDistribution.lean#L160"
+    },
+    "AgriLib/WaterTariff.lean#waterVolume_nonneg_iff": {
+      "path": "AgriLib/WaterTariff.lean",
+      "blob": "26ffb887851cf709a8951add29c7582e67cf1b2b",
+      "declaration": "waterVolume_nonneg_iff",
+      "qualifiedName": "AgriLib.WaterIrrigation.waterVolume_nonneg_iff",
+      "line": 86,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterTariff.lean#L86"
+    },
+    "AgriLib/WaterSupply.lean#pumpingCost_zero": {
+      "path": "AgriLib/WaterSupply.lean",
+      "blob": "02a7d468788d654de4fb8879ddf4514a667ab2ad",
+      "declaration": "pumpingCost_zero",
+      "qualifiedName": "AgriLib.WaterIrrigation.pumpingCost_zero",
+      "line": 81,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterSupply.lean#L81"
+    },
+    "AgriLib/NutritionData.lean#foodPricesAfterLoss": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "foodPricesAfterLoss",
+      "qualifiedName": "AgriLib.NutritionData.foodPricesAfterLoss",
+      "line": 68,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L68"
+    },
+    "AgriLib/NutritionData.lean#weightedShortage": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "weightedShortage",
+      "qualifiedName": "AgriLib.NutritionData.weightedShortage",
+      "line": 58,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L58"
+    },
+    "AgriLib/Cooperative.lean#householdGap": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "householdGap",
+      "qualifiedName": "AgriLib.Cooperative.householdGap",
+      "line": 32,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L32"
+    },
+    "AgriLib/NutritionData.lean#sharedMealDemand": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "sharedMealDemand",
+      "qualifiedName": "AgriLib.NutritionData.sharedMealDemand",
+      "line": 53,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L53"
+    },
+    "AgriLib/Nutrition.lean#feasible_iff_fullStock": {
+      "path": "AgriLib/Nutrition.lean",
+      "blob": "e779b50d0b97c551168b27035803493de5bc492d",
+      "declaration": "feasible_iff_fullStock",
+      "qualifiedName": "AgriLib.Nutrition.feasible_iff_fullStock",
+      "line": 50,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean#L50"
+    },
+    "AgriLib/Logistics.lean#routeDelivered": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "routeDelivered",
+      "qualifiedName": "AgriLib.Logistics.routeDelivered",
+      "line": 31,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L31"
+    },
+    "AgriLib/Nutrition.lean#infeasible_iff_shortage": {
+      "path": "AgriLib/Nutrition.lean",
+      "blob": "e779b50d0b97c551168b27035803493de5bc492d",
+      "declaration": "infeasible_iff_shortage",
+      "qualifiedName": "AgriLib.Nutrition.infeasible_iff_shortage",
+      "line": 60,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Nutrition.lean#L60"
+    },
+    "AgriLib/NutritionData.lean#nutrientUpperSlack": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "nutrientUpperSlack",
+      "qualifiedName": "AgriLib.NutritionData.nutrientUpperSlack",
+      "line": 34,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L34"
+    },
+    "AgriLib/NutritionData.lean#servingCost": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "servingCost",
+      "qualifiedName": "AgriLib.NutritionData.servingCost",
+      "line": 48,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L48"
+    },
+    "AgriLib/NutritionData.lean#dietBudgetSlack": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "dietBudgetSlack",
+      "qualifiedName": "AgriLib.NutritionData.dietBudgetSlack",
+      "line": 39,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L39"
+    },
+    "AgriLib/NutritionData.lean#mealRangePenalty": {
+      "path": "AgriLib/NutritionData.lean",
+      "blob": "5d85029fa9e26724f264211003f22bb27f94ec97",
+      "declaration": "mealRangePenalty",
+      "qualifiedName": "AgriLib.NutritionData.mealRangePenalty",
+      "line": 63,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/NutritionData.lean#L63"
+    },
+    "AgriLib/Cooperative.lean#proportionalCostShare": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "proportionalCostShare",
+      "qualifiedName": "AgriLib.Cooperative.proportionalCostShare",
+      "line": 56,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L56"
+    },
+    "AgriLib/FarmFinance.lean#cashBalancePrefix": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "cashBalancePrefix",
+      "qualifiedName": "AgriLib.FarmFinance.cashBalancePrefix",
+      "line": 57,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L57"
+    },
+    "AgriLib/Cooperative.lean#contributionCapacity": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "contributionCapacity",
+      "qualifiedName": "AgriLib.Cooperative.contributionCapacity",
+      "line": 41,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L41"
+    },
+    "AgriLib/Cooperative.lean#effectiveGrant": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "effectiveGrant",
+      "qualifiedName": "AgriLib.Cooperative.effectiveGrant",
+      "line": 37,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L37"
+    },
+    "AgriLib/Cooperative.lean#postContributionAffordability": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "postContributionAffordability",
+      "qualifiedName": "AgriLib.Cooperative.postContributionAffordability",
+      "line": 78,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L78"
+    },
+    "AgriLib/FarmFinance.lean#simpleLoanRepayment": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "simpleLoanRepayment",
+      "qualifiedName": "AgriLib.FarmFinance.simpleLoanRepayment",
+      "line": 49,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L49"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#dated_cash_iff": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "dated_cash_iff",
+      "qualifiedName": "AgriLib.Logistics.dated_cash_iff",
+      "line": 159,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L159"
+    },
+    "AgriLib/FarmFinance.lean#capitalizedDebt": {
+      "path": "AgriLib/FarmFinance.lean",
+      "blob": "ae3ed763b1d3db230fd96ae9a9b1aadd27e184d3",
+      "declaration": "capitalizedDebt",
+      "qualifiedName": "AgriLib.FarmFinance.capitalizedDebt",
+      "line": 53,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/FarmFinance.lean#L53"
+    },
+    "AgriLib/Production.lean#fixedVariableCost": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "fixedVariableCost",
+      "qualifiedName": "AgriLib.Production.fixedVariableCost",
+      "line": 46,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L46"
+    },
+    "AgriLib/Production.lean#capacityUtilization": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "capacityUtilization",
+      "qualifiedName": "AgriLib.Production.capacityUtilization",
+      "line": 63,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L63"
+    },
+    "AgriLib/Cooperative.lean#sharedEquipmentBill": {
+      "path": "AgriLib/Cooperative.lean",
+      "blob": "5308b386e239f1f030a1575a44aeb8f21c3070a5",
+      "declaration": "sharedEquipmentBill",
+      "qualifiedName": "AgriLib.Cooperative.sharedEquipmentBill",
+      "line": 51,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Cooperative.lean#L51"
+    },
+    "AgriLib/Production.lean#averageProductionCost": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "averageProductionCost",
+      "qualifiedName": "AgriLib.Production.averageProductionCost",
+      "line": 51,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L51"
+    },
+    "AgriLib/DownsideReport.lean#pooling_gap": {
+      "path": "AgriLib/DownsideReport.lean",
+      "blob": "5717185b2590f04a95dd71035877c6f63f7020f9",
+      "declaration": "pooling_gap",
+      "qualifiedName": "AgriLib.Risk.pooling_gap",
+      "line": 54,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/DownsideReport.lean#L54"
+    },
+    "AgriLib/Risk.lean#shortageProbability": {
+      "path": "AgriLib/Risk.lean",
+      "blob": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+      "declaration": "shortageProbability",
+      "qualifiedName": "AgriLib.Risk.shortageProbability",
+      "line": 45,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean#L45"
+    },
+    "AgriLib/TailCertificate.lean#tail_certificate": {
+      "path": "AgriLib/TailCertificate.lean",
+      "blob": "d9ae887bd59717ce535c552423213f52d3246551",
+      "declaration": "tail_certificate",
+      "qualifiedName": "AgriLib.Risk.tail_certificate",
+      "line": 30,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/TailCertificate.lean#L30"
+    },
+    "AgriLib/Risk.lean#defaultProbability": {
+      "path": "AgriLib/Risk.lean",
+      "blob": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+      "declaration": "defaultProbability",
+      "qualifiedName": "AgriLib.Risk.defaultProbability",
+      "line": 63,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean#L63"
+    },
+    "AgriLib/WaterIrrigation.lean#tieredWaterBill": {
+      "path": "AgriLib/WaterIrrigation.lean",
+      "blob": "3df11b698857fdc5dbc83eb5d8f37279c3b6b691",
+      "declaration": "tieredWaterBill",
+      "qualifiedName": "AgriLib.WaterIrrigation.tieredWaterBill",
+      "line": 68,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterIrrigation.lean#L68"
+    },
+    "AgriLib/DownsideReport.lean#pooled_band_iff": {
+      "path": "AgriLib/DownsideReport.lean",
+      "blob": "5717185b2590f04a95dd71035877c6f63f7020f9",
+      "declaration": "pooled_band_iff",
+      "qualifiedName": "AgriLib.Risk.pooled_band_iff",
+      "line": 167,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/DownsideReport.lean#L167"
+    },
+    "AgriLib/Reservoir.lean#need_mono": {
+      "path": "AgriLib/Reservoir.lean",
+      "blob": "dea698ec2a50f9eeff8e97d6143abcb3f4d949c5",
+      "declaration": "need_mono",
+      "qualifiedName": "AgriLib.WaterIrrigation.Drought.need_mono",
+      "line": 109,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Reservoir.lean#L109"
+    },
+    "AgriLib/RobustTail.lean#robust_tail": {
+      "path": "AgriLib/RobustTail.lean",
+      "blob": "1b8961167ee970f016e16a5723c0e80b643bd4b4",
+      "declaration": "robust_tail",
+      "qualifiedName": "AgriLib.Risk.robust_tail",
+      "line": 60,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/RobustTail.lean#L60"
+    },
+    "AgriLib/Risk.lean#realizedRegret": {
+      "path": "AgriLib/Risk.lean",
+      "blob": "322ac9d15df928ac3ee02940d4bdf538d4a9c03e",
+      "declaration": "realizedRegret",
+      "qualifiedName": "AgriLib.Risk.realizedRegret",
+      "line": 75,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Risk.lean#L75"
+    },
+    "AgriLib/RobustTail.lean#report_minimax": {
+      "path": "AgriLib/RobustTail.lean",
+      "blob": "1b8961167ee970f016e16a5723c0e80b643bd4b4",
+      "declaration": "report_minimax",
+      "qualifiedName": "AgriLib.Risk.report_minimax",
+      "line": 144,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/RobustTail.lean#L144"
+    },
+    "AgriLib/ReportCredit.lean#clears_iff": {
+      "path": "AgriLib/ReportCredit.lean",
+      "blob": "e1737d91853bc1603492619887a3ea2c922c6ac1",
+      "declaration": "clears_iff",
+      "qualifiedName": "AgriLib.Risk.clears_iff",
+      "line": 93,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCredit.lean#L93"
+    },
+    "AgriLib/ReportCredit.lean#liquidity_value": {
+      "path": "AgriLib/ReportCredit.lean",
+      "blob": "e1737d91853bc1603492619887a3ea2c922c6ac1",
+      "declaration": "liquidity_value",
+      "qualifiedName": "AgriLib.Risk.liquidity_value",
+      "line": 138,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCredit.lean#L138"
+    },
+    "AgriLib/CreditLine.lean#line_antitone": {
+      "path": "AgriLib/CreditLine.lean",
+      "blob": "5807a51319c8d996e7920d6eec12698be68b8dd9",
+      "declaration": "line_antitone",
+      "qualifiedName": "AgriLib.Risk.line_antitone",
+      "line": 85,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/CreditLine.lean#L85"
+    },
+    "AgriLib/ReportDual.lean#factor_two": {
+      "path": "AgriLib/ReportDual.lean",
+      "blob": "3fa4666f5584b0ad216f4d46ad4cc6109ace85bf",
+      "declaration": "factor_two",
+      "qualifiedName": "AgriLib.Risk.factor_two",
+      "line": 84,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportDual.lean#L84"
+    },
+    "AgriLib/OptimalReporting.lean#recovery_bound": {
+      "path": "AgriLib/OptimalReporting.lean",
+      "blob": "4c75b06e36dba835c47e8421b172d4a57574282e",
+      "declaration": "recovery_bound",
+      "qualifiedName": "AgriLib.Risk.recovery_bound",
+      "line": 28,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/OptimalReporting.lean#L28"
+    },
+    "AgriLib/ReportBudget.lean#flag_gain": {
+      "path": "AgriLib/ReportBudget.lean",
+      "blob": "d944cedf4a5e8716b1776552628dc1907c144dac",
+      "declaration": "flag_gain",
+      "qualifiedName": "AgriLib.Risk.flag_gain",
+      "line": 81,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportBudget.lean#L81"
+    },
+    "AgriLib/ReportDual.lean#shadow_support": {
+      "path": "AgriLib/ReportDual.lean",
+      "blob": "3fa4666f5584b0ad216f4d46ad4cc6109ace85bf",
+      "declaration": "shadow_support",
+      "qualifiedName": "AgriLib.Risk.shadow_support",
+      "line": 98,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportDual.lean#L98"
+    },
+    "AgriLib/DownsideReport.lean#downside_nonneg": {
+      "path": "AgriLib/DownsideReport.lean",
+      "blob": "5717185b2590f04a95dd71035877c6f63f7020f9",
+      "declaration": "downside_nonneg",
+      "qualifiedName": "AgriLib.Risk.downside_nonneg",
+      "line": 27,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/DownsideReport.lean#L27"
+    },
+    "AgriLib/ReportCover.lean#minimum_report": {
+      "path": "AgriLib/ReportCover.lean",
+      "blob": "e9ec6eeab23a07b6491c76931c48badfa31ae422",
+      "declaration": "minimum_report",
+      "qualifiedName": "AgriLib.Risk.minimum_report",
+      "line": 59,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportCover.lean#L59"
+    },
+    "AgriLib/ReportSelection.lean#budget_optimal": {
+      "path": "AgriLib/ReportSelection.lean",
+      "blob": "2384e4bcddb48b3beb7eef3dd4676d2ade52bbd4",
+      "declaration": "budget_optimal",
+      "qualifiedName": "AgriLib.Risk.budget_optimal",
+      "line": 27,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/ReportSelection.lean#L27"
+    },
+    "AgriLib/OptimalReporting.lean#recovery_attained": {
+      "path": "AgriLib/OptimalReporting.lean",
+      "blob": "4c75b06e36dba835c47e8421b172d4a57574282e",
+      "declaration": "recovery_attained",
+      "qualifiedName": "AgriLib.Risk.recovery_attained",
+      "line": 19,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/OptimalReporting.lean#L19"
+    },
+    "AgriLib/CreditLine.lean#bestLine_exists": {
+      "path": "AgriLib/CreditLine.lean",
+      "blob": "5807a51319c8d996e7920d6eec12698be68b8dd9",
+      "declaration": "bestLine_exists",
+      "qualifiedName": "AgriLib.Risk.bestLine_exists",
+      "line": 43,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/CreditLine.lean#L43"
+    },
+    "AgriLib/DownsideReport.lean#pooled_le_downside": {
+      "path": "AgriLib/DownsideReport.lean",
+      "blob": "5717185b2590f04a95dd71035877c6f63f7020f9",
+      "declaration": "pooled_le_downside",
+      "qualifiedName": "AgriLib.Risk.pooled_le_downside",
+      "line": 77,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/DownsideReport.lean#L77"
+    },
+    "AgriLib/AdaptiveStop.lean#worth_waiting_iff": {
+      "path": "AgriLib/AdaptiveStop.lean",
+      "blob": "536ce761c31a34657e22b8d65c2bfbb2d948cc88",
+      "declaration": "worth_waiting_iff",
+      "qualifiedName": "AgriLib.Risk.StopTree.worth_waiting_iff",
+      "line": 192,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/AdaptiveStop.lean#L192"
+    },
+    "AgriLib/Calibration.lean#antitone": {
+      "path": "AgriLib/Calibration.lean",
+      "blob": "9c5a6740484e1d02530a5d2de314a7ca5c30483d",
+      "declaration": "antitone",
+      "qualifiedName": "AgriLib.Risk.StopTree.Calibration.antitone",
+      "line": 199,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Calibration.lean#L199"
+    },
+    "AgriLib/OddsPrice.lean#budget_price": {
+      "path": "AgriLib/OddsPrice.lean",
+      "blob": "b130fe37a47feaa87cb9dc00be11437ab0bff58b",
+      "declaration": "budget_price",
+      "qualifiedName": "AgriLib.Risk.StopTree.budget_price",
+      "line": 215,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/OddsPrice.lean#L215"
+    },
+    "AgriLib/BayesPrice.lean#bayes_price": {
+      "path": "AgriLib/BayesPrice.lean",
+      "blob": "62300a608f5f467426c48ecef78be0231b64b538",
+      "declaration": "bayes_price",
+      "qualifiedName": "AgriLib.Risk.StopTree.bayes_price",
+      "line": 119,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/BayesPrice.lean#L119"
+    },
+    "AgriLib/OddsExample.lean#budget_factor_iff": {
+      "path": "AgriLib/OddsExample.lean",
+      "blob": "de06c9eac54a49431e5bfb0d761efce531323ae3",
+      "declaration": "budget_factor_iff",
+      "qualifiedName": "AgriLib.Risk.StopTree.Odds.budget_factor_iff",
+      "line": 318,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/OddsExample.lean#L318"
+    },
+    "AgriLib/Calibration.lean#usage": {
+      "path": "AgriLib/Calibration.lean",
+      "blob": "9c5a6740484e1d02530a5d2de314a7ca5c30483d",
+      "declaration": "usage",
+      "qualifiedName": "AgriLib.Risk.StopTree.Calibration.usage",
+      "line": 32,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Calibration.lean#L32"
+    },
+    "AgriLib/AdaptiveStop.lean#cost_exact": {
+      "path": "AgriLib/AdaptiveStop.lean",
+      "blob": "536ce761c31a34657e22b8d65c2bfbb2d948cc88",
+      "declaration": "cost_exact",
+      "qualifiedName": "AgriLib.Risk.StopTree.cost_exact",
+      "line": 64,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/AdaptiveStop.lean#L64"
+    },
+    "AgriLib/RobustTail.lean#information_value": {
+      "path": "AgriLib/RobustTail.lean",
+      "blob": "1b8961167ee970f016e16a5723c0e80b643bd4b4",
+      "declaration": "information_value",
+      "qualifiedName": "AgriLib.Risk.information_value",
+      "line": 174,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/RobustTail.lean#L174"
+    },
+    "AgriLib/WaterTariff.lean#waterBill_split_gain": {
+      "path": "AgriLib/WaterTariff.lean",
+      "blob": "26ffb887851cf709a8951add29c7582e67cf1b2b",
+      "declaration": "waterBill_split_gain",
+      "qualifiedName": "AgriLib.WaterIrrigation.waterBill_split_gain",
+      "line": 100,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/WaterTariff.lean#L100"
+    },
+    "AgriLib/Production.lean#productionFeasible": {
+      "path": "AgriLib/Production.lean",
+      "blob": "6bbe1a402d365c7a83619918057cf319c6ccd687",
+      "declaration": "productionFeasible",
+      "qualifiedName": "AgriLib.Production.productionFeasible",
+      "line": 41,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Production.lean#L41"
+    },
+    "AgriLib/SoilCrops.lean#landUseSlack": {
+      "path": "AgriLib/SoilCrops.lean",
+      "blob": "0362a7ab708ef49d1b1ef0d833063eff59f68305",
+      "declaration": "landUseSlack",
+      "qualifiedName": "AgriLib.SoilCrops.landUseSlack",
+      "line": 73,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilCrops.lean#L73"
+    },
+    "AgriLib/YieldResponse.lean#input_pays_iff": {
+      "path": "AgriLib/YieldResponse.lean",
+      "blob": "b2c51328af0fe69ef36a5d0dbb8a67db21286cf2",
+      "declaration": "input_pays_iff",
+      "qualifiedName": "AgriLib.Yield.input_pays_iff",
+      "line": 149,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/YieldResponse.lean#L149"
+    },
+    "AgriLib/YieldResponse.lean#response_pays_iff": {
+      "path": "AgriLib/YieldResponse.lean",
+      "blob": "b2c51328af0fe69ef36a5d0dbb8a67db21286cf2",
+      "declaration": "response_pays_iff",
+      "qualifiedName": "AgriLib.Yield.response_pays_iff",
+      "line": 153,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/YieldResponse.lean#L153"
+    },
+    "AgriLib/YieldResponse.lean#fertilizer_threshold": {
+      "path": "AgriLib/YieldResponse.lean",
+      "blob": "b2c51328af0fe69ef36a5d0dbb8a67db21286cf2",
+      "declaration": "fertilizer_threshold",
+      "qualifiedName": "AgriLib.Yield.fertilizer_threshold",
+      "line": 69,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/YieldResponse.lean#L69"
+    },
+    "AgriLib/Yield.lean#rotationAverageYield": {
+      "path": "AgriLib/Yield.lean",
+      "blob": "2f0cf3752b05c617ace4a121ab4afff19ec57f83",
+      "declaration": "rotationAverageYield",
+      "qualifiedName": "AgriLib.Yield.rotationAverageYield",
+      "line": 72,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Yield.lean#L72"
+    },
+    "AgriLib/YieldResponse.lean#laborProductivity_scale": {
+      "path": "AgriLib/YieldResponse.lean",
+      "blob": "b2c51328af0fe69ef36a5d0dbb8a67db21286cf2",
+      "declaration": "laborProductivity_scale",
+      "qualifiedName": "AgriLib.Yield.laborProductivity_scale",
+      "line": 164,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/YieldResponse.lean#L164"
+    },
+    "AgriLib/SeasonsStorage.lean#storageCost": {
+      "path": "AgriLib/SeasonsStorage.lean",
+      "blob": "a942381a229798c89bf3ca3366be2085debc69d3",
+      "declaration": "storageCost",
+      "qualifiedName": "AgriLib.SeasonsStorage.storageCost",
+      "line": 55,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SeasonsStorage.lean#L55"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#delivered_compose": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "delivered_compose",
+      "qualifiedName": "AgriLib.Logistics.delivered_compose",
+      "line": 67,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L67"
+    },
+    "AgriLib/SoilEstablishment.lean#landUseSlack_nonneg_iff": {
+      "path": "AgriLib/SoilEstablishment.lean",
+      "blob": "95b146df3a43ea2f0807138faae210ecced3c0d2",
+      "declaration": "landUseSlack_nonneg_iff",
+      "qualifiedName": "AgriLib.SoilCrops.landUseSlack_nonneg_iff",
+      "line": 177,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SoilEstablishment.lean#L177"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#minimumDispatch": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "minimumDispatch",
+      "qualifiedName": "AgriLib.Logistics.minimumDispatch",
+      "line": 72,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L72"
+    },
+    "AgriLib/Logistics/LossyRouteInventory.lean#maximumDispatch": {
+      "path": "AgriLib/Logistics/LossyRouteInventory.lean",
+      "blob": "98f6f85aeb653da38fe92f5cc8162bbc573f690b",
+      "declaration": "maximumDispatch",
+      "qualifiedName": "AgriLib.Logistics.maximumDispatch",
+      "line": 76,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics/LossyRouteInventory.lean#L76"
+    },
+    "AgriLib/Logistics.lean#procurementBill": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "procurementBill",
+      "qualifiedName": "AgriLib.Logistics.procurementBill",
+      "line": 61,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L61"
+    },
+    "AgriLib/Sharing.lean#purchase_le_iff": {
+      "path": "AgriLib/Sharing.lean",
+      "blob": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+      "declaration": "purchase_le_iff",
+      "qualifiedName": "AgriLib.Cooperative.Sharing.purchase_le_iff",
+      "line": 63,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean#L63"
+    },
+    "AgriLib/Logistics.lean#inventoryTransitExposure": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "inventoryTransitExposure",
+      "qualifiedName": "AgriLib.Logistics.inventoryTransitExposure",
+      "line": 67,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L67"
+    },
+    "AgriLib/SeasonsStorage.lean#storageLoss": {
+      "path": "AgriLib/SeasonsStorage.lean",
+      "blob": "a942381a229798c89bf3ca3366be2085debc69d3",
+      "declaration": "storageLoss",
+      "qualifiedName": "AgriLib.SeasonsStorage.storageLoss",
+      "line": 35,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/SeasonsStorage.lean#L35"
+    },
+    "AgriLib/Logistics.lean#deliveryTimeCost": {
+      "path": "AgriLib/Logistics.lean",
+      "blob": "7d2e637f31a57877bdccb9e83364ba7d3ae477d2",
+      "declaration": "deliveryTimeCost",
+      "qualifiedName": "AgriLib.Logistics.deliveryTimeCost",
+      "line": 52,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Logistics.lean#L52"
+    },
+    "AgriLib/Sharing.lean#bill": {
+      "path": "AgriLib/Sharing.lean",
+      "blob": "2ec09ee49d7e5bedafcd1b733a17029ae48968d9",
+      "declaration": "bill",
+      "qualifiedName": "AgriLib.Cooperative.Sharing.bill",
+      "line": 70,
+      "url": "https://github.com/Svyable/AgriLib/blob/a59d521eb3cd43d3bcb83399ee1758bb0ac3078b/AgriLib/Sharing.lean#L70"
+    }
+  },
+  "molecules": [
+    {
+      "id": "MOL-A001",
+      "status": "proposed",
+      "title": "Target stock-funded fertilizer",
+      "contracts": [
+        "AgriLib/HarvestPlan.lean#contract_budget_iff",
+        "AgriLib/GrainReserve.lean#coversSchedule_iff"
+      ],
+      "premises": "positive sale factors, saturation constants and row retentions; nonnegative targets below potential and support ceilings; harvest accounting uses exactly contracted target quantities at their dated rows",
+      "proposedOutcome": "With contracted output quantities as the scheduled harvest, joint feasible fertilizer and opening stock exist iff the native minimum fertilizer budget fits and opening stock≥openingReserve of those rows; extra output is not credited",
+      "falsifier": "Late harvest cannot cover earlier due: opening 0, first due 1, second harvest 2",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A002",
+      "status": "proposed",
+      "title": "Contract and water joint feasibility",
+      "contracts": [
+        "AgriLib/HarvestPlan.lean#marketable_target_iff",
+        "AgriLib/WaterPlan.lean#full_service_iff"
+      ],
+      "premises": "nonnegative target; supplied water-supported yield = α·delivered water, α>0; positive sale factor, saturation constants and delivery efficiency; separate fertilizer and irrigation budgets",
+      "proposedOutcome": "For nonnegative target t, y=t/saleFactor; require y<p, y≤nutrient cap, f≥ky/(p−y), gross water for y≤station limit, and future tank veto; jointly choose minimum fertilizer and diversion",
+      "falsifier": "target y=p is unattainable at any finite fertilizer input",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A003",
+      "status": "proposed",
+      "title": "Least robust seed then land match",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#least_robust_seedRequirement",
+        "AgriLib/SoilCrops/LandMatching.lean#matchingArea_le"
+      ],
+      "premises": "nonnegative mixture area and yields, positive sole yields and positive lower germination/survival; nonnegative per-area stand targets",
+      "proposedOutcome": "For separate sole-crop replacement of a mixture, least total seed is Σ matchingArea_i·stand_i/(g_i s_i); componentwise matching-area witness attains it",
+      "falsifier": "g=0 and positive stand target rules out finite seed",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A004",
+      "status": "proposed",
+      "title": "Two-stage reserve and freight hedge",
+      "contracts": [
+        "AgriLib/Logistics/LossyRouteInventory.lean#least_dispatch",
+        "AgriLib/FarmFinance.lean#peakBridgeNeed"
+      ],
+      "premises": "positive route retention; source and deadline feasibility; fixed route fee and nonnegative affine freight; other dated cash flows independent of shipment",
+      "proposedOutcome": "A least-load shipment L minimizes peakBridgeNeed for entire cash schedule when every shipping-dependent cost is nonnegative and paid at departure; exact bridge is max prefix deficit at L",
+      "falsifier": "negative freight rate reverses monotonicity",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A005",
+      "status": "proposed",
+      "title": "Nutrient repair from retained freight",
+      "contracts": [
+        "AgriLib/Nutrition.lean#repair_cost_certificate",
+        "AgriLib/Logistics/LossyRouteInventory.lean#delivered_bounds"
+      ],
+      "premises": "nonnegative nutrient content and purchase prices; one retention e∈[0,1] per food; edible stock only",
+      "proposedOutcome": "If nutrient j requires δ additional mass and A_ji e_i≤ρ c_i, every gross dispatch repair costs at least δ/ρ for ρ>0",
+      "falsifier": "ignoring e=1/2 overstates delivered nutrients by factor two",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A006",
+      "status": "proposed",
+      "title": "Feasible station powered by cooperative pool",
+      "contracts": [
+        "AgriLib/WaterPlan.lean#canRun_iff",
+        "AgriLib/Cooperative.lean#externalFundingGap"
+      ],
+      "premises": "positive station rates; divisible member contributions capped by verified surplus; choose a shared power budget, no simultaneous use of money",
+      "proposedOutcome": "For fixed q respecting physical, water, and future tank constraints, least outside power funding = max(0,pumpingCost(energyFor q)−pool), attained by proportional-with-cap contributions",
+      "falsifier": "cash below essential reserve cannot be counted as available",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A007",
+      "status": "proposed",
+      "title": "Buyer quota and dated cash rescue",
+      "contracts": [
+        "AgriLib/SurplusSales.lean#sale_value",
+        "AgriLib/FarmFinance.lean#peakBridgeNeed"
+      ],
+      "premises": "removal interval [L,U], nonnegative price/fee, fixed quota K; all sale/disposal settles at a single known date",
+      "proposedOutcome": "Given common other flows, best net sales revenue p min(K,U)−f max(0,L−K) minimizes peakBridgeNeed; prefixes before settlement are unaffected",
+      "falsifier": "sale occurs after an unpaid initial bill; annual surplus cannot meet it",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A008",
+      "status": "proposed",
+      "title": "Fertilizer nutrient export veto",
+      "contracts": [
+        "AgriLib/HarvestPlan.lean#marketable_target_iff",
+        "AgriLib/SoilEstablishment.lean#feasibleNutrientBalance_iff"
+      ],
+      "premises": "positive sale factor, fixed nonnegative per-nutrient content, known chosen gross output z; fertilizer supplies α_j f with α_j≥0; initial/mineralized/leached specified per nutrient",
+      "proposedOutcome": "For proposed f,z related by native yield formula, jointly require marketable target condition and α_j f≥max(0,z content_j+leaching_j−initial_j−mineralized_j) when imports nonnegative; no scalar aggregate substitutes for these componentwise vetoes",
+      "falsifier": "two nutrients with stocks (2,0), demand (1,1) fails despite equal totals",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A009",
+      "status": "proposed",
+      "title": "Risk-limited debt support",
+      "contracts": [
+        "AgriLib/TailDuality.lean#tail_duality",
+        "AgriLib/FarmFinance.lean#debtCoverageMargin"
+      ],
+      "premises": "finite nonnegative probability masses totaling 1; 0<τ≤1; fixed scenario cash C and common debt d (signed algebraic comparison)",
+      "proposedOutcome": "Upper tail mean of loss d−C equals d+tailMean(−C), with an attaining same tail submass; exact maximum common debt under tail cap K is K−tailMean(−C)",
+      "falsifier": "using mean alone fails on equally likely cash 0 and 10 at τ=1/2",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A010",
+      "status": "proposed",
+      "title": "Liquidity-aware report tariff decision",
+      "contracts": [
+        "AgriLib/ReportCredit.lean#least_credit",
+        "AgriLib/CreditLine.lean#bestLine_tight"
+      ],
+      "premises": "finite plan fees; affordable seed; nonnegative credit upper bound J; positive interest r; value in compatible money units",
+      "proposedOutcome": "For attainable target W construct least line R; a line attaining W is feasible iff R≤J, and among lines achieving W the least financing charge is rR; distinguish from unconstrained bestLine maximizing value−tariff",
+      "falsifier": "cheap plan 0 and expensive plan 4 with mean budget2: expected spend alone does not allow line0",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A011",
+      "status": "proposed",
+      "title": "Shared crop transport and usable food",
+      "contracts": [
+        "AgriLib/Yield.lean#marketableOutput",
+        "AgriLib/NutritionData.lean#usableFoodStock"
+      ],
+      "premises": "nonnegative harvest, area, grade, losses in [0,1]; edible fraction and transit retention in [0,1]; grade and edible fractions represent different stages",
+      "proposedOutcome": "Usable mass = grossYield·area·grade·(1−loss)·edible·retention; inverse target feasible iff this product positive and gross yield≥target/(area·grade·(1−loss)·edible·retention)",
+      "falsifier": "zero edible fraction makes positive target impossible",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A012",
+      "status": "proposed",
+      "title": "Seed bill-limited establishment",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#robust_stand_iff",
+        "AgriLib/FarmFinance.lean#periodCashAfter"
+      ],
+      "premises": "nonnegative opening cash, seed unit cost c>0, positive worst germination g and survival s, no other contemporaneous costs except known bill F",
+      "proposedOutcome": "A·stand/(gs) ≤ (cash−F)/c iff a robust stand is affordable; minimum seed bill attained",
+      "falsifier": "F>cash means even zero seed may not be affordable",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A013",
+      "status": "proposed",
+      "title": "Multi-field shared seed cap",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#stand_iff_seedRequirement",
+        "AgriLib/Production.lean#inputRequirement"
+      ],
+      "premises": "positive g_i,s_i, nonnegative A_i·stand_i; divisible seed, one shared inventory",
+      "proposedOutcome": "All target stands feasible iff Σ A_i stand_i/(g_i s_i)≤inventory; exact per-field allocation",
+      "falsifier": "adequate total target count without germination correction underestimates seed",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A014",
+      "status": "proposed",
+      "title": "Seed delivery delay",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#seedRequirement_emerges",
+        "AgriLib/Logistics.lean#delayAdjustedDelivery"
+      ],
+      "premises": "positive survival g,s; retention r∈(0,1]; integer travel periods k; seed shipped divisible",
+      "proposedOutcome": "Shipped seed threshold A·stand/(g s r^k) is exact if delivery occurs before sowing",
+      "falsifier": "r=0,k=1 cannot support positive stand",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A015",
+      "status": "proposed",
+      "title": "Stand-to-harvest lower envelope",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#emergedPlants_bounds",
+        "AgriLib/Yield.lean#standYield"
+      ],
+      "premises": "seed count per area n, g,s∈[0,1], nonnegative individual yield y, y lower bound fixed independently",
+      "proposedOutcome": "Gross yield per area ≥ n g_min s_min y_min whenever all supplied lower bounds hold; simultaneous lower endpoints attain equality",
+      "falsifier": "do not assume y independent of density unless stipulated",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A016",
+      "status": "proposed",
+      "title": "Shared sowing labor cap",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#least_robust_seedRequirement",
+        "AgriLib/Production.lean#laborRequirement"
+      ],
+      "premises": "positive establishment floors; labor hours per seed h_i≥0, no setup costs, divisible operations",
+      "proposedOutcome": "Least sowing time = Σ h_i A_i stand_i/(g_i s_i); exact iff labor cap covers it",
+      "falsifier": "fixed setup 1 hour when n=0 breaks pure linear time",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A017",
+      "status": "proposed",
+      "title": "Soil root moisture to gross irrigation",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#rootWaterCapacity_nonneg",
+        "AgriLib/WaterSupply.lean#grossIrrigationDemand_delivers"
+      ],
+      "premises": "available root water R measured in coherent volume after area scaling; target D≥0, e>0; reservoir water accessible uniformly",
+      "proposedOutcome": "Least gross withdrawal to supplement initial root water is max(0,D−R)/e; check rootWaterCapacity supplies R",
+      "falsifier": "R is depth and D is volume unless converted by area",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A018",
+      "status": "proposed",
+      "title": "Nutrient balance under processing waste",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#nutrientRemoval_factor",
+        "AgriLib/Production.lean#processingOutput"
+      ],
+      "premises": "nonnegative raw crop y and content n; recovery k∈(0,1]; processed output target T; nutrient removed based on raw crop, not processed mass",
+      "proposedOutcome": "Meeting processed target T requires exported nutrient ≥T Σn/k; equality at raw T/k",
+      "falsifier": "recovery 1/2: processing 1 removes nutrient of raw 2",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A019",
+      "status": "proposed",
+      "title": "Finite crop mix profit brake",
+      "contracts": [
+        "AgriLib/SoilCrops/LandMatching.lean#matchingArea_cost_le",
+        "AgriLib/FarmFinance.lean#contributionMargin"
+      ],
+      "premises": "positive sole yields; fixed same mixture outputs; nonnegative sole area cost, fixed variable revenue independent of planted area",
+      "proposedOutcome": "Least matching areas maximize net margin for exact output replacement with nonnegative area costs; extra area cannot improve margin with quantities fixed",
+      "falsifier": "payment for unused planted area reverses objective",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A020",
+      "status": "proposed",
+      "title": "Seed lot quality purchasing",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#robust_stand_iff",
+        "AgriLib/FarmFinance.lean#cropRevenue"
+      ],
+      "premises": "finite independent seed lots with calibrated nonnegative floor efficiency e_i=g_i s_i and per-unit price c_i>0; divisible purchases; no fixed fee",
+      "proposedOutcome": "Cost-minimizing target stand n>0 uses a lot maximizing e_i/c_i, provided best ratio positive; optimum cost n/max_i(e_i/c_i)",
+      "falsifier": "capacity-constrained best lot cannot supply arbitrary target",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A021",
+      "status": "proposed",
+      "title": "Reserve cap with phase-specific loss",
+      "contracts": [
+        "AgriLib/GrainCapacity.lean#fitsStore_iff",
+        "AgriLib/Logistics/LossyRouteInventory.lean#covers_append"
+      ],
+      "premises": "positive row retention; split schedule into prefix and suffix; common no-removal capacity C",
+      "proposedOutcome": "Whole trajectory fits iff prefix fits and suffix fits at finalStock prefix; preserve actual shared boundary, not independently chosen openings",
+      "falsifier": "prefix end 4, suffix opening ceiling 3; separate feasibility misses overflow",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A022",
+      "status": "proposed",
+      "title": "Sequential storage bridge cost",
+      "contracts": [
+        "AgriLib/GrainReserve.lean#openingReserve_least",
+        "AgriLib/FarmFinance.lean#peakBridgeNeed"
+      ],
+      "premises": "storage opening purchase cost p≥0/mass paid initially; nonnegative other opening-dependent expenses; fixed cash flows",
+      "proposedOutcome": "Minimal reserve R also minimizes peak cash bridge; if physical cap is absent, existence iff bridge covers the cash prefix maximum for purchase R",
+      "falsifier": "negative net subsidy per opening mass can favor larger opening",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A023",
+      "status": "proposed",
+      "title": "Terminal stock floor by artificial demand",
+      "contracts": [
+        "AgriLib/GrainReserve.lean#coversSchedule_iff",
+        "AgriLib/Logistics/LossyRouteInventory.lean#finalStock"
+      ],
+      "premises": "positive retentions, nonnegative terminal contract D; append final row (1,0,D)",
+      "proposedOutcome": "CoversSchedule original AND finalStock≥D iff opening≥openingReserve appended; least witness exact",
+      "falsifier": "ignoring last obligation gives zero opening for empty original calendar and D=1",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A024",
+      "status": "proposed",
+      "title": "Ceiling under terminal target",
+      "contracts": [
+        "AgriLib/GrainCapacity.lean#openingCeiling",
+        "AgriLib/Logistics/LossyRouteInventory.lean#finalStock"
+      ],
+      "premises": "positive retentions, 0≤D≤C; no disposal; append (1,0,D)",
+      "proposedOutcome": "Opening interval for terminal stock≥D and storage≤C is [openingReserve appended, openingCeiling original]; appended row cannot increase peak stock",
+      "falsifier": "D>C no feasible solution regardless of money",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A025",
+      "status": "proposed",
+      "title": "Removal and per-unit freight budget",
+      "contracts": [
+        "AgriLib/ControlledRemoval.lean#least_removal",
+        "AgriLib/Logistics.lean#routeCost"
+      ],
+      "premises": "0<r≤1; fixed feasible C,s; nonnegative route rate and distance; all removal shipped same route with no loading cap and same fixed fee",
+      "proposedOutcome": "Least freight bill = fixed+k distance·overflowTotal; attainable by overflow policy",
+      "falsifier": "negative rate can select greater removal instead",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A026",
+      "status": "proposed",
+      "title": "Capacity expansion capital hurdle",
+      "contracts": [
+        "AgriLib/RemovalValue.lean#expansion_saves",
+        "AgriLib/FarmFinance.lean#discountedFarmProfit"
+      ],
+      "premises": "0<retention≤1; feasible C≤D; fixed s; supplied periodic discount δ≥0; disruption-free expansion; per-period independent repeated storage calendar",
+      "proposedOutcome": "Expansion project breaks even iff capital ≤ Σ δ^t (bill_C,t−bill_D,t); attained by overflow policies per calendar, no implied cross-period carry",
+      "falsifier": "independent-period reset invalid if terminal stock linked between years",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A027",
+      "status": "proposed",
+      "title": "Distributed buyer quota pooling",
+      "contracts": [
+        "AgriLib/SurplusSales.lean#sale_and_discard",
+        "AgriLib/Cooperative.lean#cooperativeServiceCoverage"
+      ],
+      "premises": "independent removal intervals [L_i,U_i], one divisible nonnegative shared quota K, no shipping coupling",
+      "proposedOutcome": "Maximum aggregate sales=min(K,ΣU_i), minimum discard=max(0,ΣL_i−K), simultaneously attained; allocate quota across independent ranges",
+      "falsifier": "individual quota caps may prevent selling aggregate quota",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A028",
+      "status": "proposed",
+      "title": "Dated marketable supply option",
+      "contracts": [
+        "AgriLib/HarvestPlan.lean#marketable_factor",
+        "AgriLib/Logistics/LossyRouteInventory.lean#dispatch_iff"
+      ],
+      "premises": "positive route retention, saleFactor>0; source harvest supplied before departure; recipient pre-arrival constraints fixed",
+      "proposedOutcome": "Required purchased gross yield ≥max(0,L+source reserve−existing source stock)/saleFactor provided L within route cap; joint least load and crop quantity",
+      "falsifier": "late source harvest cannot fund dispatch made before arrival",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A029",
+      "status": "proposed",
+      "title": "Future reservoir stress with affordable pumping",
+      "contracts": [
+        "AgriLib/Reservoir.lean#tank_mono",
+        "AgriLib/WaterPlan.lean#full_service_iff"
+      ],
+      "premises": "same station, positive rates, e>0, nonnegative needs, larger stress budget b'≥b",
+      "proposedOutcome": "Feasibility at b' implies feasibility at b; least service deficit nondecreasing where both stationary models feasible",
+      "falsifier": "checking only opening reserve hides tank constraint",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A030",
+      "status": "proposed",
+      "title": "Allotment cost sensitivity",
+      "contracts": [
+        "AgriLib/WaterSupply.lean#pumpEnergy_eq_volume_mul",
+        "AgriLib/WaterTariff.lean#waterBill_mono"
+      ],
+      "premises": "positive unit pump energy α, conversion c, power tariff p, nonnegative two-tier rates; same fixed charges",
+      "proposedOutcome": "Joint bill for q+Δ−bill(q) lies between Δ(αp/c+min(a,b)) and Δ(αp/c+max(a,b)) for Δ≥0",
+      "falsifier": "crossing tier threshold invalidates single old marginal rate",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A031",
+      "status": "proposed",
+      "title": "Two meters versus one pump",
+      "contracts": [
+        "AgriLib/WaterTariff.lean#waterBill_exists_cheaper_split_iff",
+        "AgriLib/WaterPlan.lean#canRun_iff"
+      ],
+      "premises": "identical accounts, a≤b, nonnegative q, split water transferable with shared pump and same reservoir; no extra power fee",
+      "proposedOutcome": "Two-account equal billing split minimizes tariff; station feasibility under shared budget replaces water subcap with inverse min(single bill,two equal bills), physical and tank veto unchanged",
+      "falsifier": "two separate pumps may add another power fee",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A032",
+      "status": "proposed",
+      "title": "Power budget from gross demand",
+      "contracts": [
+        "AgriLib/WaterSupply.lean#irrigation_feasible_iff",
+        "AgriLib/FarmFinance.lean#periodCashAfter"
+      ],
+      "premises": "positive pumping constants and delivery e; fixed independent opening money and other bills O; water fee separate",
+      "proposedOutcome": "Minimum initial cash for full water target is O+pumpingCost(energy at gross required diversion) if physical and other contract caps permit",
+      "falsifier": "ample cash doesn't cure insufficient water",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A033",
+      "status": "proposed",
+      "title": "Irrigation quota from seed-establishment target",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#stand_iff_seedRequirement",
+        "AgriLib/WaterDistribution.lean#allocationDeficit_eq_zero_iff"
+      ],
+      "premises": "nonnegative a_i, target stand t_i, positive g_i,s_i; calibrated minimum water requirement per established plant v_i≥0",
+      "proposedOutcome": "Joint seed and water plan iff seed supply≥Σ a_i t_i/(g_i s_i) and total water≥Σ v_i a_i t_i; choose exact targets, independent resources",
+      "falsifier": "if seed and water interact via changing survival parameter, independent certificates fail",
+      "consumer": {
+        "path": "docs/seed.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A034",
+      "status": "proposed",
+      "title": "Pump loss-adjusted yield productivity",
+      "contracts": [
+        "AgriLib/WaterSupply.lean#waterUseProductivity_le_iff",
+        "AgriLib/Yield.lean#marketableOutput"
+      ],
+      "premises": "positive diversion q and delivery e; nonnegative marketable mass M, no extra consumption",
+      "proposedOutcome": "Marketable water productivity per diversion is e times productivity per delivered water; rankings agree at common e, may reverse at varying e",
+      "falsifier": "two farms same delivered productivity but efficiencies 1 and1/2 yield different gross productivity",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A035",
+      "status": "proposed",
+      "title": "Drought window with pumped mandatory draws",
+      "contracts": [
+        "AgriLib/Reservoir.lean#worst_window",
+        "AgriLib/WaterIrrigation.lean#grossIrrigationDemand"
+      ],
+      "premises": "positive daily efficiency e_t, nonnegative mandatory net irrigation n_t; additive draw row includes gross n/e and supplied other losses/inflows",
+      "proposedOutcome": "Capacity floor equals maximal admissible interval sum of adjusted gross draws; varying e must be included before maximizing window",
+      "falsifier": "demand1 with efficiency1/2 requires gross2 rather than1",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A036",
+      "status": "proposed",
+      "title": "Reservoir break-even transfer fee",
+      "contracts": [
+        "AgriLib/Reservoir.lean#least_tank",
+        "AgriLib/FarmFinance.lean#discountedFarmProfit"
+      ],
+      "premises": "same stress model and supplied monotone capacity cost c≥0; external transfer schedule reduces each admissible draw by known nonnegative amount; no cost interaction",
+      "proposedOutcome": "Capacity savings c(C_old−C_new) bound affordable up-front transfer fee; equality for capacity-only objective",
+      "falsifier": "fee paid each period cannot be compared to one-off capacity savings un-discounted",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A037",
+      "status": "proposed",
+      "title": "Realized drought deficit and district delivery",
+      "contracts": [
+        "AgriLib/Reservoir.lean#need_step",
+        "AgriLib/WaterDistribution.lean#allocationDeficit_optimum"
+      ],
+      "premises": "at one current realized day x,k, successor need known; s≥x+need_tail; add discretionary irrigation q from surplus with e>0",
+      "proposedOutcome": "Minimum immediate farm deficit=max(0,Σn−e(s−x−need_tail)) conditional on realized branch and no other cap; attainable",
+      "falsifier": "before weather revelation q must satisfy worst branch, not realized branch",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A038",
+      "status": "proposed",
+      "title": "Separate water and power fixed fees",
+      "contracts": [
+        "AgriLib/WaterTariff.lean#waterVolume_nonneg_iff",
+        "AgriLib/WaterSupply.lean#pumpingCost_zero"
+      ],
+      "premises": "nonnegative first-block size; strictly positive prices and pump constants; active contract even zero throughput",
+      "proposedOutcome": "Zero-flow affordability iff powerBudget≥powerFee and waterBudget≥waterFee; combined budget variant needs sum, but separate budgets cannot substitute",
+      "falsifier": "budgets (2,0), fees (1,1) total balances yet water account fails",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A039",
+      "status": "proposed",
+      "title": "Lossy food prices and nutrition repair",
+      "contracts": [
+        "AgriLib/NutritionData.lean#foodPricesAfterLoss",
+        "AgriLib/Nutrition.lean#repair_cost_certificate"
+      ],
+      "premises": "positive edible and retained fractions, nonnegative purchase prices and nutrient coefficients; define usable-price vector",
+      "proposedOutcome": "For nutrient j, if A_ji ≤ρ priceAfterLoss_i then repair cost ≥ shortage_j/ρ and raw purchase interpretation exact",
+      "falsifier": "zero retention invalidates inverse usable price",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A040",
+      "status": "proposed",
+      "title": "Weighted deficit and grant budget",
+      "contracts": [
+        "AgriLib/NutritionData.lean#weightedShortage",
+        "AgriLib/Cooperative.lean#householdGap"
+      ],
+      "premises": "nonnegative nutrient weights λ, repairs z, costs c; Σλ_j A_ji≤ρ c_i, ρ>0",
+      "proposedOutcome": "Minimum cash grant to finance any full physical repair ≥max(0,weightedShortage/ρ−spendable cash); no sufficiency without actual basket",
+      "falsifier": "one cheap nutrient leaves another uncovered",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A041",
+      "status": "proposed",
+      "title": "Shared recipes and stock feasibility",
+      "contracts": [
+        "AgriLib/NutritionData.lean#sharedMealDemand",
+        "AgriLib/Nutrition.lean#feasible_iff_fullStock"
+      ],
+      "premises": "fixed nonnegative recipe r and portions h; nonnegative A and food caps u",
+      "proposedOutcome": "Common recipe for all households feasible iff each ingredient total ≤u and each supplied nutrient requirement satisfies (A*recipe)_j per portion; aggregate nutrition alone not enough",
+      "falsifier": "one household receives zero despite adequate aggregate basket",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A042",
+      "status": "proposed",
+      "title": "Food delivery route and deficiency",
+      "contracts": [
+        "AgriLib/Logistics.lean#routeDelivered",
+        "AgriLib/Nutrition.lean#infeasible_iff_shortage"
+      ],
+      "premises": "nonnegative raw stock x and retention e∈[0,1], no initial food else add known stock",
+      "proposedOutcome": "Certificate of physical infeasibility after delivery iff some required nutrient r_j exceeds Σ A_ji e_i x_i; exhibit j, no price inference",
+      "falsifier": "raw food capacity alone can falsely indicate feasible diet",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A043",
+      "status": "proposed",
+      "title": "Lower and upper nutrition bands",
+      "contracts": [
+        "AgriLib/Nutrition.lean#feasible_iff_fullStock",
+        "AgriLib/NutritionData.lean#nutrientUpperSlack"
+      ],
+      "premises": "one food, nonnegative A_j and stock cap u, nonnegative lower/upper requirements with A_j>0 on relevant rows",
+      "proposedOutcome": "Exact feasible interval [max_j r_j/A_j, min(u,min_j U_j/A_j)], with zero-content lower veto; full stock not always safe",
+      "falsifier": "u=3, lower1, upper2: full stock violates upper yet x=1 works",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A044",
+      "status": "proposed",
+      "title": "Budget-slack optimal recipe portions",
+      "contracts": [
+        "AgriLib/NutritionData.lean#servingCost",
+        "AgriLib/NutritionData.lean#dietBudgetSlack"
+      ],
+      "premises": "positive batch servings s, nonnegative batch cost c, fixed other basket cost f, divisible portions n",
+      "proposedOutcome": "Affordable iff c n/s ≤B−f; if c>0 maximum n=s(B−f)/c when B≥f; free batch separate",
+      "falsifier": "B<f fails even n=0",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A045",
+      "status": "proposed",
+      "title": "Repair prices under cooperative billing",
+      "contracts": [
+        "AgriLib/Nutrition.lean#repair_cost_certificate",
+        "AgriLib/Cooperative.lean#externalFundingGap"
+      ],
+      "premises": "nonnegative prices, feasible repair z, one nutrient density price cap ρ>0; independent cash pool P",
+      "proposedOutcome": "External funding lower bound max(0,shortage_j/ρ−P); exact only if an attaining repair reaches price certificate",
+      "falsifier": "expensive second nutrient breaks claimed equality",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A046",
+      "status": "proposed",
+      "title": "Range penalties after delivery loss",
+      "contracts": [
+        "AgriLib/NutritionData.lean#mealRangePenalty",
+        "AgriLib/NutritionData.lean#usableFoodStock"
+      ],
+      "premises": "nonnegative deficiency/excess weights, fixed nutrient density A_j≥0, retained edible mass U",
+      "proposedOutcome": "For one nutrient, penalty as function of gross food stock is convex piecewise-linear with breakpoints low/(A e),high/(A e) for A e>0; characterize zero interval",
+      "falsifier": "zero edible fraction leaves constant deficiency penalty",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A047",
+      "status": "proposed",
+      "title": "Affordability despite adequate stock",
+      "contracts": [
+        "AgriLib/Nutrition.lean#feasible_iff_fullStock",
+        "AgriLib/NutritionData.lean#dietBudgetSlack"
+      ],
+      "premises": "nonnegative A and caps, one nutrient with all food unit prices c_i≥0, divisible purchases, positive A_i for usable foods",
+      "proposedOutcome": "If full stock adequate, least budget via greedy increasing c_i/A_i fractional fill (bounded capacities), not just cheapest price per kg",
+      "falsifier": "cheap food with zero nutrient cannot satisfy requirement",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A048",
+      "status": "proposed",
+      "title": "Farm liquidity and proportional dues",
+      "contracts": [
+        "AgriLib/Cooperative.lean#proportionalCostShare",
+        "AgriLib/FarmFinance.lean#cashBalancePrefix"
+      ],
+      "premises": "finite members, nonnegative weights sum positive, fixed bill B≥0 at date k; member cash flows independent",
+      "proposedOutcome": "Least per-member bridge after scheduled shares=max prefix deficits with that share debited at k; Σ shares=B; no proxy by aggregate cash",
+      "falsifier": "one member insolvent despite aggregate surplus",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A049",
+      "status": "proposed",
+      "title": "Flexible dues with essential reserves",
+      "contracts": [
+        "AgriLib/Cooperative.lean#contributionCapacity",
+        "AgriLib/Cooperative.lean#externalFundingGap"
+      ],
+      "premises": "nonnegative reserves, divisible contributions, arbitrary member cash, bill B≥0",
+      "proposedOutcome": "Least outside funding equals gap and attained e.g. scale capped contributions by min(1,B/pool) when pool>0; zero pool separately",
+      "falsifier": "negative contribution cannot be counted to cover positive bill",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A050",
+      "status": "proposed",
+      "title": "No affordable proportional split despite pool",
+      "contracts": [
+        "AgriLib/Cooperative.lean#proportionalCostShare",
+        "AgriLib/Cooperative.lean#contributionCapacity"
+      ],
+      "premises": "positive total weight, B≥0, nonnegative weights; fixed proportional rule",
+      "proposedOutcome": "Fixed rule all shares feasible iff B≤min_{w_i>0}(cap_i Σw/w_i); zero-weight members no dues; this bound can be below pool",
+      "falsifier": "caps(0,10),equal weights: pool10 but any positive proportional bill fails",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A051",
+      "status": "proposed",
+      "title": "Grant and reserve double counting",
+      "contracts": [
+        "AgriLib/Cooperative.lean#effectiveGrant",
+        "AgriLib/Cooperative.lean#postContributionAffordability"
+      ],
+      "premises": "nonnegative adequate basket cost E, cash c≥0, due d≥0, grant g≥0; grant restricted to pre-contribution householdGap",
+      "proposedOutcome": "Post-contribution affordability iff c−d+effectiveGrant(g,householdGap E c)≥E; grant cannot simultaneously cover dues beyond original gap",
+      "falsifier": "c=E=5, due1, unrestricted grant1 works but restricted effective grant0 fails",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A052",
+      "status": "proposed",
+      "title": "Simple loan and delayed freight",
+      "contracts": [
+        "AgriLib/FarmFinance.lean#simpleLoanRepayment",
+        "AgriLib/Logistics/LossyRouteInventory.lean#dated_cash_iff"
+      ],
+      "premises": "bill B≥0 at departure, later receipt R≥0, cash o≥0, rate i≥0, repay full loan at later date",
+      "proposedOutcome": "Least principal L=max(0,B−o), feasible repayment iff o−B+R≥iL, because later cash o+L−B+R pays (1+i)L; larger loan cannot improve net later margin",
+      "falsifier": "leave repayment out and R=0 falsely shows bridge sufficient",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A053",
+      "status": "proposed",
+      "title": "Compound debt service cap",
+      "contracts": [
+        "AgriLib/FarmFinance.lean#capitalizedDebt",
+        "AgriLib/FarmFinance.lean#debtCoverageMargin"
+      ],
+      "premises": "nonnegative principal P, growth factor 1+r>0, integer n; available terminal cash C≥0 unchanged by borrowing",
+      "proposedOutcome": "Maximum P=C/(1+r)^n yields zero terminal debt margin; compare affordability separate from earlier prefixes",
+      "falsifier": "positive terminal cash doesn't cover an earlier unpaid charge",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A054",
+      "status": "proposed",
+      "title": "Production cost and sale revenue exact profit",
+      "contracts": [
+        "AgriLib/Production.lean#fixedVariableCost",
+        "AgriLib/FarmFinance.lean#cropRevenue"
+      ],
+      "premises": "same finite crop activity x, nonnegative costs c, prices p, all units sold, fixed cost F≥0",
+      "proposedOutcome": "Profit=Σ(p−c)x−F, break-even uniform revenue multiplier λ if Σ p x>0 is (F+Σcx)/Σpx",
+      "falsifier": "zero output denominator needs separate fixed expense case",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A055",
+      "status": "proposed",
+      "title": "Capacity utilization under committed orders",
+      "contracts": [
+        "AgriLib/Production.lean#capacityUtilization",
+        "AgriLib/FarmFinance.lean#contributionMargin"
+      ],
+      "premises": "positive throughput cap K, same output q at margin m>0 per unit, fixed cost F≥0",
+      "proposedOutcome": "Break-even feasible iff F≤mK, minimum utilization F/(mK)",
+      "falsifier": "nonpositive margin cannot repay positive fixed expense",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A056",
+      "status": "proposed",
+      "title": "Idle vs active equipment salvage",
+      "contracts": [
+        "AgriLib/Cooperative.lean#sharedEquipmentBill",
+        "AgriLib/Production.lean#averageProductionCost"
+      ],
+      "premises": "positive output q; specified purchase/maintenance/insurance/salvage net fixed cost F may be signed; linear unit cost c",
+      "proposedOutcome": "Average cost c+F/q decreases iff F>0, increases iff F<0, constant if F=0; no real salvage guarantee",
+      "falsifier": "F negative invalidates economies-of-scale universal claim",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A057",
+      "status": "proposed",
+      "title": "Member coverage and external service purchase",
+      "contracts": [
+        "AgriLib/Cooperative.lean#cooperativeServiceCoverage",
+        "AgriLib/Cooperative.lean#externalFundingGap"
+      ],
+      "premises": "positive total requested, nonnegative quantities; each missing service unit purchasable at uniform price p>0; divisible purchases and one shared eligible cash pool P",
+      "proposedOutcome": "To lift coverage to θ∈[0,1], minimum added service=max(0,θΣrequest−Σmin(request,delivered)); least outside funding=max(0,p times that amount−P) if purchase is uncapped",
+      "falsifier": "oversupply in one member cannot replace missing another",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A058",
+      "status": "proposed",
+      "title": "Price cap and downside insurance",
+      "contracts": [
+        "AgriLib/DownsideReport.lean#pooling_gap",
+        "AgriLib/FarmFinance.lean#debtCoverageMargin"
+      ],
+      "premises": "statewise operating cash X, shared debt D, nonnegative weights; report partitions fixed",
+      "proposedOutcome": "Pooling cash margin before threshold D hides downside by exact cancelled-cell mass; distinction total funding vs every member",
+      "falsifier": "equal weights cash0,2 with D1 gives pooled deficit0 but actual0.5",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A059",
+      "status": "proposed",
+      "title": "Cash bridge event as shortage",
+      "contracts": [
+        "AgriLib/FarmFinance.lean#peakBridgeNeed",
+        "AgriLib/Risk.lean#shortageProbability"
+      ],
+      "premises": "finite scenarios with normalized weights, fixed credit R≥0, dated prefix cash known",
+      "proposedOutcome": "Probability at least one unpaid prefix equals weighted mass of scenarios with peakBridgeNeed>R; event not sum of separate prefix probabilities",
+      "falsifier": "same bad scenario fails two dates, summed probability double counts",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A060",
+      "status": "proposed",
+      "title": "Robust cash shortfall and tail cut",
+      "contracts": [
+        "AgriLib/FarmFinance.lean#peakBridgeNeed",
+        "AgriLib/TailCertificate.lean#tail_certificate"
+      ],
+      "premises": "scenario bridge need X≥0, fixed loss threshold t and 0<τ≤1; normalized law",
+      "proposedOutcome": "Tail risk of liquidity need ≤K iff some common threshold t has t+Σp max(0,X−t)/τ≤K; tail submass supplies lower witness",
+      "falsifier": "scenario-specific thresholds erase shared tail constraint",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A061",
+      "status": "proposed",
+      "title": "Uniform debt margin guarantee",
+      "contracts": [
+        "AgriLib/Risk.lean#defaultProbability",
+        "AgriLib/FarmFinance.lean#debtCoverageMargin"
+      ],
+      "premises": "normalized scenario law p; each scenario's actual due amount is D_i+new principal_i·(1+r_i) with nonnegative principal and rate; cash X_i after all other obligations",
+      "proposedOutcome": "Probability of default on combined repayment equals downside margin sign mass; exact zero iff all positive-mass states cover due amounts; distinguish from net draw interest/penalty charge",
+      "falsifier": "cash equals old D, but positive new principal causes actual repayment failure",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A062",
+      "status": "proposed",
+      "title": "Contingent tariff downside",
+      "contracts": [
+        "AgriLib/WaterIrrigation.lean#tieredWaterBill",
+        "AgriLib/DownsideReport.lean#pooled_band_iff"
+      ],
+      "premises": "strictly positive tier rates, common block L,F; finite scenarios q, nonnegative weights; thresholds in bill interval [a,b]",
+      "proposedOutcome": "Lossless downside reporting on entire bill-threshold interval iff clipped bill amounts equal in each positive-mass cell; inverse thresholds map to clipped q when bill strictly monotone",
+      "falsifier": "flat tariff may collapse different quantities without losing bill risk",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A063",
+      "status": "proposed",
+      "title": "Marketable output downside band",
+      "contracts": [
+        "AgriLib/HarvestPlan.lean#marketable_factor",
+        "AgriLib/DownsideReport.lean#pooled_band_iff"
+      ],
+      "premises": "common positive sale factor k; finite gross yields x_i and positive-mass states; report thresholds [a,b]",
+      "proposedOutcome": "Lossless marketable downside on [ka,kb] iff lossless gross downside on [a,b]; cancellation scales k",
+      "falsifier": "k=0 makes every report lossless despite arbitrary gross yield variation",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A064",
+      "status": "proposed",
+      "title": "Drought stress price and reported tail risk",
+      "contracts": [
+        "AgriLib/Reservoir.lean#need_mono",
+        "AgriLib/RobustTail.lean#robust_tail"
+      ],
+      "premises": "scenario bridge needs x_i=need(ds_i,b), caps c≥0 sum≥1, τ∈(0,1]; fixed scenarios",
+      "proposedOutcome": "Increasing common b raises componentwise loss hence robust tailMean nondecreasing; same capped law set",
+      "falsifier": "if probability caps change with b, monotonicity need not hold",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A065",
+      "status": "proposed",
+      "title": "Lossy freight regret bound",
+      "contracts": [
+        "AgriLib/Logistics.lean#routeDelivered",
+        "AgriLib/Risk.lean#realizedRegret"
+      ],
+      "premises": "fixed shipping x≥0, two retentions e≤E, constant positive output value p, same freight cost",
+      "proposedOutcome": "Revenue regret of lower retention exactly p x(E−e); tail mean with common deterministic x scales tail of retention loss",
+      "falsifier": "different loading amount invalidates isolated comparison",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A066",
+      "status": "proposed",
+      "title": "Threshold policy with repair price",
+      "contracts": [
+        "AgriLib/Nutrition.lean#repair_cost_certificate",
+        "AgriLib/RobustTail.lean#report_minimax"
+      ],
+      "premises": "each action/scenario repair satisfies same nutrient density price certificate; loss table true monetary repair costs, caps admissible",
+      "proposedOutcome": "Pointwise lower table shortage/ρ yields lower bound on every reportValue; never equate bound to true optimum without attaining repairs",
+      "falsifier": "second nutrient makes actual cost higher than lower price table",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A067",
+      "status": "proposed",
+      "title": "Credit cap robustness when plan fees perturbed",
+      "contracts": [
+        "AgriLib/ReportCredit.lean#clears_iff",
+        "AgriLib/ReportCredit.lean#liquidity_value"
+      ],
+      "premises": "finite plans, every fee perturbation bounded by δ≥0 uniformly, same values, affordable seed at original tightened mean K−δ",
+      "proposedOutcome": "Optimum at (K−δ, same relative line L) under original fees ≤ perturbed optimum at (K,L) ≤ original optimum at (K+δ,L); same mixtures transport",
+      "falsifier": "uncertain fees cannot be treated as deterministic under a different state-dependent lottery",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A068",
+      "status": "proposed",
+      "title": "Fee-optimal report credit under linear interest",
+      "contracts": [
+        "AgriLib/ReportCredit.lean#least_credit",
+        "AgriLib/CreditLine.lean#line_antitone"
+      ],
+      "premises": "finite f,g with affordable seed; positive competing interest r<s, upper line J; known target W feasible",
+      "proposedOutcome": "Reserve line chosen by net-value optimizer is antitone with interest; among W-achieving choices minimal line R always unchanged by rate; distinguish objective",
+      "falsifier": "unconstrained net optimum may rationally miss target W",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A069",
+      "status": "proposed",
+      "title": "Hard budget plus liquidity premium",
+      "contracts": [
+        "AgriLib/ReportDual.lean#factor_two",
+        "AgriLib/ReportCredit.lean#clears_iff"
+      ],
+      "premises": "nonnegative independent cell gains/costs, each individual c_i≤K, mean budget K, all subsets plans; hard cap L≥0",
+      "proposedOutcome": "Mean-budget value with hard line lies between deterministic hard-budget optimum H and 2H; exact deterministic fallback exists independently of L",
+      "falsifier": "single indivisible item cost2K gain1 invalidates ratio when H=0",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A070",
+      "status": "proposed",
+      "title": "Expected report repair and downside exposure",
+      "contracts": [
+        "AgriLib/OptimalReporting.lean#recovery_bound",
+        "AgriLib/DownsideReport.lean#pooling_gap"
+      ],
+      "premises": "nonnegative weights and refinement costs, K≥0, independent cell binary flags",
+      "proposedOutcome": "Minimum remaining hidden downside = total original gap−recovery(K), attained; add lower target on remaining hidden risk rather than raw recovery only",
+      "falsifier": "unselected report categories cannot be arbitrarily refined",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A071",
+      "status": "proposed",
+      "title": "Cell gain and cash-feasible procurement",
+      "contracts": [
+        "AgriLib/ReportBudget.lean#flag_gain",
+        "AgriLib/FarmFinance.lean#peakBridgeNeed"
+      ],
+      "premises": "independent flagged cells, known cost timing all at same purchase date, nonnegative costs, fixed other cash flows",
+      "proposedOutcome": "A funded refinement with target gain G exists iff some selected subset gains≥G and cost≤largest prefix-feasible spend at purchase; exact finite frontier",
+      "falsifier": "later reimbursement cannot fund earlier purchase",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A072",
+      "status": "proposed",
+      "title": "Shadow price of an extra bushel guarantee",
+      "contracts": [
+        "AgriLib/ReportDual.lean#shadow_support",
+        "AgriLib/DownsideReport.lean#downside_nonneg"
+      ],
+      "premises": "nonnegative coverage weights, attainable supporting prices at K,K'≥0; v_i=cancelled current threshold",
+      "proposedOutcome": "Expected repair gain improvement ≤p(K'−K), so hidden downside drops by at most same amount; bound may not be tight at new breakpoint",
+      "falsifier": "deterministic optimum jumps and need not support same slope",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A073",
+      "status": "proposed",
+      "title": "Cost band report packing after affine price",
+      "contracts": [
+        "AgriLib/ReportCover.lean#minimum_report",
+        "AgriLib/HarvestPlan.lean#marketable_factor"
+      ],
+      "premises": "positive uniform factor k, desired diameter d≥0; finite gross yield values x",
+      "proposedOutcome": "Minimum report alphabet for marketable yield spread≤d is minimum gross report spread≤d/k; partition proof transfers without additional labels",
+      "falsifier": "varying sale factor across states may break gross partition",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A074",
+      "status": "proposed",
+      "title": "Two report budgets and identical plan sets",
+      "contracts": [
+        "AgriLib/ReportSelection.lean#budget_optimal",
+        "AgriLib/OptimalReporting.lean#recovery_attained"
+      ],
+      "premises": "same independent nonnegative cell gains/costs; two budget caps K1≤K2; purchase can only be selected once",
+      "proposedOutcome": "Optimal gains monotone; no guarantee optimal subset nested. Find deterministic selector switching when one expensive item displaces two cheap ones",
+      "falsifier": "costs (2,2,3), gains (2,2,5), budgets2 and3 require different subset",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A075",
+      "status": "proposed",
+      "title": "Credit against insured downside",
+      "contracts": [
+        "AgriLib/CreditLine.lean#bestLine_exists",
+        "AgriLib/DownsideReport.lean#pooled_le_downside"
+      ],
+      "premises": "finite bundled plans fixed costs f and recovered downside g; monotone tariff with affordable seed, no physical dispatch benefit assumed",
+      "proposedOutcome": "Best net guaranteed decrease achieved at fee breakpoint L and never exceeds total hidden downside minus line tariff when tariff nonnegative",
+      "falsifier": "negative tariff can make net score exceed physical downside recovered",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A076",
+      "status": "proposed",
+      "title": "Adaptive wait with dated expense",
+      "contracts": [
+        "AgriLib/AdaptiveStop.lean#worth_waiting_iff",
+        "AgriLib/FarmFinance.lean#peakBridgeNeed"
+      ],
+      "premises": "bounded-loss StopTree, caps admissible, τ∈(0,1]; every wait action incurs known monetary bill d≥0 at same date, all losses in money",
+      "proposedOutcome": "Wait dominates stop iff d≤native risk-value improvement and peak bridge at d≤available; both independent gates",
+      "falsifier": "later expected benefit doesn't pay waiting fee today",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A077",
+      "status": "proposed",
+      "title": "Calibration budget and fixed inspection fee",
+      "contracts": [
+        "AgriLib/Calibration.lean#antitone",
+        "AgriLib/FarmFinance.lean#discountedFarmProfit"
+      ],
+      "premises": "finite calibration schedules k; same p,q and loss function; fixed per-path worst calibration charge c k; one period",
+      "proposedOutcome": "Minimize optimum(k)+c k over bounded k; optimum antitone but sum may have interior minimum; exact enumerate breakpoints",
+      "falsifier": "assuming always use maximum calibration count fails if all damage equal and c>0",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A078",
+      "status": "proposed",
+      "title": "Odds distortion and credit reserve",
+      "contracts": [
+        "AgriLib/OddsPrice.lean#budget_price",
+        "AgriLib/ReportCredit.lean#least_credit"
+      ],
+      "premises": "nonnegative leaf losses, normalized p, M≥1 path budget, 0<τ≤1; plan benefit certificates converted to money",
+      "proposedOutcome": "Require restarted risk ≤K via sufficient M·V/τ≤K; independent least-credit test for selected plan funding; no necessity for individual model",
+      "falsifier": "using M factor without τ fails with rare high loss",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A079",
+      "status": "proposed",
+      "title": "Post-observation loan pledge",
+      "contracts": [
+        "AgriLib/BayesPrice.lean#bayes_price",
+        "AgriLib/FarmFinance.lean#debtCoverageMargin"
+      ],
+      "premises": "normalized p; 0<τ≤1; restarted cash-loss leaf x bounded below L; common debt d included as loss shift",
+      "proposedOutcome": "With x≥L, sufficient tail debt+loss cap K iff d+L+(V−L)/τ≤K; shifted loss can be used in Bayes bound",
+      "falsifier": "negative leaf without lower anchor invalidates assumed zero floor",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A080",
+      "status": "proposed",
+      "title": "Path budget and cheap early calibration",
+      "contracts": [
+        "AgriLib/OddsExample.lean#budget_factor_iff",
+        "AgriLib/Calibration.lean#usage"
+      ],
+      "premises": "uniform per-update bound K≥1; calibrated updates exact odds factor1, at most d uncalibrated on every path (additional independently proved structural premise), τ∈(0,1]",
+      "proposedOutcome": "Worst guarantee factor ≤K^d/τ via native PathBudget; exact d depends on positions, not simply number of paid calibrations",
+      "falsifier": "calibration allocated to irrelevant late node fails to remove upstream distortion",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A081",
+      "status": "proposed",
+      "title": "Wait-and-observe with inventory timer",
+      "contracts": [
+        "AgriLib/AdaptiveStop.lean#cost_exact",
+        "AgriLib/Logistics/LossyRouteInventory.lean#covers_append"
+      ],
+      "premises": "finite decision tree where every leaf is an already specified schedule; intermediate deadlines must be covered before observation, no retroactive dispatch",
+      "proposedOutcome": "Represent allowed terminal decisions by pruned nonempty feasible-tree alternatives; each branch must preserve its observation-time information and earlier feasibility. Under that exact representation, native cost_exact yields the minimum hinge objective; do not prune using future information",
+      "falsifier": "cheap leaf violates pre-observation shipment deadline",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A082",
+      "status": "proposed",
+      "title": "Robust signal value with fixed billing",
+      "contracts": [
+        "AgriLib/RobustTail.lean#information_value",
+        "AgriLib/WaterTariff.lean#waterBill_split_gain"
+      ],
+      "premises": "finite capped law and report refinement, deterministic billing difference in same money units, no changed loss table/capacity",
+      "proposedOutcome": "Refinement plus a billing split is worthwhile iff deterministic fee plus tariff change ≤old−new (joint payment guaranteed); adapt fee sign explicitly",
+      "falsifier": "if water quantities depend on state, billing difference isn't fixed",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A083",
+      "status": "proposed",
+      "title": "Field crop resource scaling",
+      "contracts": [
+        "AgriLib/Production.lean#productionFeasible",
+        "AgriLib/SoilCrops.lean#landUseSlack"
+      ],
+      "premises": "nonnegative intensities and area; land row intensity1, finite fields; fixed activity proportions x≥0",
+      "proposedOutcome": "Maximum feasible common scale λ=min positive-demand resource ratios cap_r/input_r(x), include land as row; unconstrained if all demands zero and capacities nonnegative",
+      "falsifier": "negative capacity can veto even λ=0",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A084",
+      "status": "proposed",
+      "title": "Joint seed and fertilizer target",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#robust_stand_iff",
+        "AgriLib/HarvestPlan.lean#contract_budget_iff"
+      ],
+      "premises": "positive establishment floors, fertilizer/sale constants, targets nonnegative, water/nutrient vetoes independently met; linear nonnegative seed and fertilizer prices and one joint budget",
+      "proposedOutcome": "Target feasible iff Σ seed cost threshold + Σ field fertilizer cost threshold≤single joint budget when only joint money cap and no separate caps; choose both minima",
+      "falsifier": "positive water/nutrient cap miss cannot be fixed by budget",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A085",
+      "status": "proposed",
+      "title": "Input saving and marketable response",
+      "contracts": [
+        "AgriLib/YieldResponse.lean#input_pays_iff",
+        "AgriLib/HarvestPlan.lean#marketable_factor"
+      ],
+      "premises": "positive area and marketability k; nonnegative marginal gross yield gain Δz; known unit price p and input cost c",
+      "proposedOutcome": "Payoff nonnegative iff p k Δz≥c Δinput; gross before/after units converted exactly",
+      "falsifier": "grade changes between experiments invalidate fixed k",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A086",
+      "status": "proposed",
+      "title": "Delivered crop break-even yield",
+      "contracts": [
+        "AgriLib/YieldResponse.lean#response_pays_iff",
+        "AgriLib/Logistics.lean#routeCost"
+      ],
+      "premises": "known variable input U>0, positive delivered unit price p, route retention e>0, uniform marketability k>0, nonnegative route cost per loaded unit v and fixed fee F",
+      "proposedOutcome": "For positive net unit return p e−v, break-even gross yield increment Δz≥(cU+F)/(k(p e−v)); positive cost cannot be recovered at nonpositive net return",
+      "falsifier": "route cost exceeds delivered unit price",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A087",
+      "status": "proposed",
+      "title": "Fertilizer threshold and unit bill cap",
+      "contracts": [
+        "AgriLib/YieldResponse.lean#fertilizer_threshold",
+        "AgriLib/Production.lean#fixedVariableCost"
+      ],
+      "premises": "positive saturation and target below potential; nonnegative fertilizer prices; fixed baseline bill F",
+      "proposedOutcome": "Least budget to meet finite yield targets = F+Σ c_i k_i y_i/(p_i−y_i) subject to water/nutrient support; targets nonnegative and units per area consistent",
+      "falsifier": "if target equals potential finite dose unavailable",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A088",
+      "status": "proposed",
+      "title": "Rotational net output and nutrient export",
+      "contracts": [
+        "AgriLib/Yield.lean#rotationAverageYield",
+        "AgriLib/SoilEstablishment.lean#nutrientRemoval_factor"
+      ],
+      "premises": "nonnegative areas sum>0, yields, common nutrient concentration vector, coherent gross harvest units",
+      "proposedOutcome": "Aggregate harvested nutrient removal = total area·rotationAverageYield·Σ content; not valid for variable concentration without weighted joint terms",
+      "falsifier": "two plots equal yield, nutrient concentration differs",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A089",
+      "status": "proposed",
+      "title": "Resource scarcity and farm labor productivity",
+      "contracts": [
+        "AgriLib/Production.lean#laborRequirement",
+        "AgriLib/YieldResponse.lean#laborProductivity_scale"
+      ],
+      "premises": "positive base labor, common scale λ>0 of both jobs and harvested amount, fixed task durations, no setup labor",
+      "proposedOutcome": "Marketable labor productivity invariant under proportional scale; exact cap on λ from labor budget",
+      "falsifier": "fixed setup hours break scale invariance",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A090",
+      "status": "proposed",
+      "title": "Cooling fee and harvest loss tradeoff",
+      "contracts": [
+        "AgriLib/SeasonsStorage.lean#storageCost",
+        "AgriLib/Yield.lean#marketableOutput"
+      ],
+      "premises": "positive market price p, fixed harvest area and grade; loss reductions Δl≥0 attributed solely to supplied cooling intervention; incremental bill ΔB≥0",
+      "proposedOutcome": "Break-even cooling iff p·grossYield·area·grade·Δl≥ΔB; no empirical cooling-effect claim",
+      "falsifier": "loss rate change measured in incompatible units breaks amount calculation",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A091",
+      "status": "proposed",
+      "title": "Farm output after route and processing",
+      "contracts": [
+        "AgriLib/Production.lean#processingOutput",
+        "AgriLib/Logistics/LossyRouteInventory.lean#delivered_compose"
+      ],
+      "premises": "all retention and conversion factors in [0,1], no split by-product accounting; output target T≥0",
+      "proposedOutcome": "Sequential processing then transport equivalent to multiplying conversion×recovery×retention; least raw needed T/product for positive product; separate zero case",
+      "falsifier": "one intermediate loss not represented by multiplicative factor breaks formula",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A092",
+      "status": "proposed",
+      "title": "Area restoration budget with known deficit",
+      "contracts": [
+        "AgriLib/SoilEstablishment.lean#landUseSlack_nonneg_iff",
+        "AgriLib/Cooperative.lean#externalFundingGap"
+      ],
+      "premises": "fixed required total area A, available a≥0, nonnegative common rental price p, divisible land extension, eligible surplus pool P",
+      "proposedOutcome": "Least additional lease mass max(0,A−a), least outside cash max(0,p max(0,A−a)−P)",
+      "falsifier": "available land may be unsuitable; common per-area quality assumption essential",
+      "consumer": {
+        "path": "docs/yield.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A093",
+      "status": "proposed",
+      "title": "Route efficiency sensitivity",
+      "contracts": [
+        "AgriLib/Logistics/LossyRouteInventory.lean#minimumDispatch",
+        "AgriLib/Logistics/LossyRouteInventory.lean#maximumDispatch"
+      ],
+      "premises": "positive retention e; nonnegative gap G; fixed nonnegative cap U; recipient earlier schedule feasible",
+      "proposedOutcome": "Critical retention e*=G/U if U>0; feasible iff e≥e*; U=0 requires G=0; under e≤1 identify impossible routes",
+      "falsifier": "a zero upper cap cannot be divided to infer feasibility",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A094",
+      "status": "proposed",
+      "title": "Reserve and procurement opportunity cost",
+      "contracts": [
+        "AgriLib/GrainReserve.lean#openingReserve_least",
+        "AgriLib/Logistics.lean#procurementBill"
+      ],
+      "premises": "positive retention schedule, finite suppliers with per-unit all-in price c_i (shipping fee per unit)≥0, no purchase caps, existing stock S",
+      "proposedOutcome": "Least additional procurement gap max(0,R−S), least bill = gap·min_i c_i (nonempty suppliers); attained at cheapest source",
+      "falsifier": "fixed shipping fee or supplier caps invalidate unit-price selection",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A095",
+      "status": "proposed",
+      "title": "Relay delivery and two source margins",
+      "contracts": [
+        "AgriLib/Sharing.lean#purchase_le_iff",
+        "AgriLib/Logistics/LossyRouteInventory.lean#delivered_compose"
+      ],
+      "premises": "positive local future retention and room at farms, fixed loss factors e1,e2>0, single serial relay, no relay own demand or storage veto beyond route capacities",
+      "proposedOutcome": "Least origin shipment for recipient gap G is G/(e1e2), with second loading G/e2; compare each link rating separately",
+      "falsifier": "relay consumes grain, product-only accounting fails",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A096",
+      "status": "proposed",
+      "title": "Farm transfer and dietary repair charge",
+      "contracts": [
+        "AgriLib/Sharing.lean#purchase_le_iff",
+        "AgriLib/NutritionData.lean#usableFoodStock"
+      ],
+      "premises": "nonnegative retained edible fraction e, grain recipient net need N and separate nutrition stock requirement D, same grain allocated to both claims without double counting",
+      "proposedOutcome": "If identical grain units cover both requirements, minimum purchase=max(N,D/e)−existing available (clipped at0); if distinct allocations use sum, not max",
+      "falsifier": "one unit cannot satisfy two disjoint physical withdrawals",
+      "consumer": {
+        "path": "docs/index.html#explore",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A097",
+      "status": "proposed",
+      "title": "Purchase cap by labor and load limits",
+      "contracts": [
+        "AgriLib/Production.lean#inputRequirement",
+        "AgriLib/Logistics/LossyRouteInventory.lean#dispatch_iff"
+      ],
+      "premises": "positive route retention, nonnegative handling labor h per loaded unit, total handling H≥0; fixed shipment feasibility interval [L,U]",
+      "proposedOutcome": "Add handling constraint x≤H/h for h>0, so exact iff L≤min(U,H/h); h=0 independent veto only if H<0",
+      "falsifier": "using delivered rather than loaded mass underestimates handling",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A098",
+      "status": "proposed",
+      "title": "Shared loss accounting and transit exposure",
+      "contracts": [
+        "AgriLib/Logistics.lean#inventoryTransitExposure",
+        "AgriLib/SeasonsStorage.lean#storageLoss"
+      ],
+      "premises": "nonnegative unit prices and starting mass, fixed sequential retention r,s∈[0,1]; same valuation",
+      "proposedOutcome": "Value lost = p·storageLoss(x,r)+p·storageLoss(xr,s); equals p x(1−rs), not sum of two losses on original stock",
+      "falsifier": "r=s=1/2 yields true 3/4 lost value",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A099",
+      "status": "proposed",
+      "title": "Arrival delay opportunity fee",
+      "contracts": [
+        "AgriLib/Logistics.lean#delayAdjustedDelivery",
+        "AgriLib/Logistics.lean#deliveryTimeCost"
+      ],
+      "premises": "nonnegative shipment x, survival r∈[0,1], integer delay k, supplied unit-hour delay fee v on fixed loaded mass x and period length h; both arrivals before deadline",
+      "proposedOutcome": "Compare two delays k<l: earlier benefit = p x(r^k−r^l)+x(l−k)h v; if same route price and both before deadline, earlier weakly dominates",
+      "falsifier": "destination deadline may make longer infeasible, not just priced",
+      "consumer": {
+        "path": "docs/reservoir.html",
+        "status": "existing desk; proposed extension only"
+      }
+    },
+    {
+      "id": "MOL-A100",
+      "status": "proposed",
+      "title": "Routing zero-price opportunity",
+      "contracts": [
+        "AgriLib/Sharing.lean#bill",
+        "AgriLib/FarmFinance.lean#periodCashAfter"
+      ],
+      "premises": "fixed feasible flow, nonnegative freight and generic grain purchase price; contemporaneous settlement no interest",
+      "proposedOutcome": "Least outside injection for payable sharing bill at cash o is max(0,bill−o); source-specific spending not equivalent to cooperative total unless pooling transfers allowed",
+      "falsifier": "one farm lacks cash and no transfers despite sum liquidity",
+      "consumer": {
+        "path": "docs/report-budget.html",
+        "status": "existing desk; proposed extension only"
+      }
+    }
+  ],
+  "selectionNotes": "Native applied engineering/accounting contracts only: distinct from the ATC-A paper-inspired cohort's rank, tensor, symmetry, spectral, lattice and incidence abstractions. Excluded serial retention, integer truck packet, variance, and generic label-packing overlaps. Existing task IDs A001–A100 are separate from MOL-A001–MOL-A100. Rows intentionally include counterexamples to dropped hypotheses, not claims of worldwide novelty."
+}
