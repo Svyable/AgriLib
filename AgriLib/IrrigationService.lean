@@ -47,6 +47,7 @@ theorem service_iff (hn : ∀ i, 0 ≤ n i) (he : ∀ i, 0 < e i)
     · rwa [← Finset.mul_sum]
     · apply Finset.sum_eq_zero
       intro i _
+      dsimp only
       rw [eq, mul_comm (e i), div_mul_cancel₀ _ (he i).ne', sub_self, max_self]
 
 /-- The most restrictive of the district budget and all gate ratios is attainable.
