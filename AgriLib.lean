@@ -7,6 +7,7 @@ public import AgriLib.HarvestPlan
 public import AgriLib.WaterSupply
 public import AgriLib.WaterTariff
 public import AgriLib.WaterDistribution
+public import AgriLib.CappedIrrigation
 public import AgriLib.Reservoir
 public import AgriLib.WaterPlan
 public import AgriLib.Cooperative
