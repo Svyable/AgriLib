@@ -14,6 +14,7 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 | Deliver a marketable harvest | Feasibility and least input for separate parcel contracts, after grading and loss | [Yield Desk](https://svyable.github.io/AgriLib/yield.html) |
 | Allocate water | Pump, electricity, budget and delivery constraints | [Irrigation plan](docs/irrigation.md) |
 | Share canal water | How much total harvest a fair delivery can cost when a canal cannot serve everyone, and when no fair delivery exists | [Fair canal water](Bridges/FairWater.md) |
+| Spray against a resistant pest | How many days a field stays at or below the damage threshold when it is held there, and when everything that can be killed is killed at once | [Pest containment](Bridges/PestContainment.md) |
 | Plant whole fields | How little margin is lost by not splitting fields under several limits, with resource prices that prove it | [Whole fields](Bridges/WholeFields.md) |
 | Share one well | The one pumping plan that no farm wants to leave, and the least pipe friction that keeps all farms pumping on every schedule | [Shared well](Bridges/SharedWell.md) |
 | Survey a lift with blunders | How many sights repair a misread staff, how well the lift and the pumping energy are then known, and the margin for approving a pump safely | [Surveyed lift](Bridges/SurveyedLift.md) |
