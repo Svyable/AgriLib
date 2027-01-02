@@ -179,4 +179,49 @@ theorem allocationDeficit_optimum [Nonempty F] (hn : ∀ i, 0 ≤ n i) (s : ℝ)
     rw [← ht, max_eq_left (sub_nonpos.mpr hs)]
     exact (allocationDeficit_eq_zero_iff n y).mpr fun j => (hz j (Finset.mem_univ j)).le.trans (hy j)
 
+/-- With divisible deliveries and optional unused water, a shortage target
+must cover both the district supply gap and the sum of local cap shortfalls.
+These two obstructions suffice jointly, even when every need is zero. -/
+theorem capped_delivery_iff [Nonempty F] (cap : F → ℝ)
+    (hn : ∀ i, 0 ≤ n i) (hc : ∀ i, 0 ≤ cap i) (s d : ℝ) (hs : 0 ≤ s) :
+    (∃ y : F → ℝ, (∀ i, 0 ≤ y i ∧ y i ≤ cap i) ∧
+      (∑ i, y i) ≤ s ∧ allocationDeficit n y ≤ d) ↔
+      (∑ i, n i) - s ≤ d ∧ allocationDeficit n cap ≤ d := by
+  constructor
+  · rintro ⟨y, hy, hsum, hd⟩
+    constructor
+    · exact (sub_le_sub_left hsum _).trans
+        ((le_max_right _ _).trans ((allocationDeficit_ge_gap n y).trans hd))
+    · apply le_trans _ hd
+      unfold allocationDeficit
+      exact Finset.sum_le_sum fun i _ =>
+        max_le_max le_rfl (sub_le_sub_left (hy i).2 _)
+  · rintro ⟨hg, hd⟩
+    let m := fun i => min (n i) (cap i)
+    obtain ⟨y, hy, hsum, hopt⟩ := allocationDeficit_optimum m
+      (fun i => le_min (hn i) (hc i)) s hs
+    refine ⟨fun i => min (y i) (cap i),
+      fun i => ⟨le_min (hy i) (hc i), min_le_right _ _⟩,
+      (Finset.sum_le_sum fun i _ => min_le_left (y i) (cap i)).trans hsum.le, ?_⟩
+    have hsplit : allocationDeficit n (fun i => min (y i) (cap i)) =
+        allocationDeficit n cap + allocationDeficit m y := by
+      unfold allocationDeficit m
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [max_def, min_def]
+      split_ifs <;> linarith
+    have htotal : allocationDeficit n cap + (∑ i, m i) = ∑ i, n i := by
+      unfold allocationDeficit m
+      rw [← Finset.sum_add_distrib]
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [max_def, min_def]
+      split_ifs <;> linarith
+    rw [hsplit, hopt]
+    rcases le_total 0 ((∑ i, m i) - s) with h | h
+    · rw [max_eq_right h]
+      linarith only [htotal, hg]
+    · rwa [max_eq_left h, add_zero]
+
 end AgriLib.WaterIrrigation
