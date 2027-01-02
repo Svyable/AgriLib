@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-MODULES = ("WaterSupply", "WaterTariff", "WaterDistribution", "Reservoir", "WaterPlan")
+MODULES = ("WaterSupply", "WaterTariff", "WaterDistribution", "Reservoir", "WaterPlan", "WaterQuota")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

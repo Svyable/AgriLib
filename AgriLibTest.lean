@@ -11,6 +11,7 @@ public import AgriLibTest.WaterTariff
 public import AgriLibTest.WaterDistribution
 public import AgriLibTest.Reservoir
 public import AgriLibTest.WaterPlan
+public import AgriLibTest.WaterQuota
 public import AgriLibTest.Nutrition
 public import AgriLibTest.TailDuality
 public import AgriLibTest.RobustTail
