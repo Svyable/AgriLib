@@ -16,6 +16,7 @@ An open Lean 4 library for the mathematical foundations of agriculture, food sys
 | Plant whole fields | How little margin is lost by not splitting fields under several limits, with resource prices that prove it | [Whole fields](Bridges/WholeFields.md) |
 | Share one well | The one pumping plan that no farm wants to leave, and the least pipe friction that keeps all farms pumping on every schedule | [Shared well](Bridges/SharedWell.md) |
 | Survey a lift with blunders | How many sights repair a misread staff, how well the lift and the pumping energy are then known, and the margin for approving a pump safely | [Surveyed lift](Bridges/SurveyedLift.md) |
+| Lay out a strip trial | Which orders of strips cancel a soil trend, how well the gain of a variety is then known, and how much land to move to it | [Strip trial](Bridges/StripTrial.md) |
 | Withstand dry dates | Minimum opening stock and storage capacity | [Reservoir Desk](https://svyable.github.io/AgriLib/reservoir.html) |
 | Fund a crop forecast | Cost of additional reports, credit constraints and risk | [Report Budget](https://svyable.github.io/AgriLib/report-budget.html) |
 | Cover minimum nutrition | Feasibility, a lower bound on repair cost and an attaining example | [Nutrition explorer](https://svyable.github.io/AgriLib/#explore) |
