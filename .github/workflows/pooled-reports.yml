@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: 0BSD
+name: District allocation with MEL lotteries
+on:
+  pull_request:
+    paths: ['AgriLib/**', 'Bridges/PooledReports.lean', 'Bridges/check-pooled.sh', 'Bridges/check-pooled.py', '.github/workflows/pooled-reports.yml', 'lake-manifest.json', 'lakefile.toml', 'lean-toolchain']
+  push:
+    branches: [main]
+    paths: ['AgriLib/**', 'Bridges/PooledReports.lean', 'Bridges/check-pooled.sh', 'Bridges/check-pooled.py', '.github/workflows/pooled-reports.yml', 'lake-manifest.json', 'lakefile.toml', 'lean-toolchain']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: matheconlib/matheconlib
+          ref: 2c0d693ea541630ad2179f0624014a202db31c18
+          path: .mel
+          persist-credentials: false
+      - name: Build and replay with the pinned MEL FinDist API
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+          curl -fL --retry 4 https://releases.lean-lang.org/lean4/v4.36.0/lean-4.36.0-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          export PATH="$RUNNER_TEMP/lean-4.36.0-linux/bin:$PATH"
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib(\.[[:alnum:]_]+)*)[[:space:]]*$/\2/p' AgriLib/{Risk,DownsideReport,ReportBudget,ReportSelection,OptimalReporting,ExpectedBudget,ReportDual}.lean Bridges/PooledReports.lean .mel/MathEconLib/ForMathlib/WeightedSum.lean .mel/MathEconLib/Probability/FinDist/{Basic,Expect}.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          lake --wfail build AgriLib.ReportDual
+          python3 Bridges/check-pooled.py
+          lake env bash Bridges/check-pooled.sh .mel
